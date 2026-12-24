@@ -66,7 +66,7 @@ test('every panel view ends with one provenance line — dataset · source · da
       assert.ok(t.includes('ชุดข้อมูล CityMETER Arts and Edutainment'), `${where}: dataset`);
       // A record reads as a listing of the register whatever read it was opened from.
       assert.ok(t.includes(`แหล่ง จาก ${SOURCE[name === 'place' ? 'all' : kind]}`), `${where}: source`);
-      assert.ok(t.includes('วันที่ ตรวจแหล่ง 8 พ.ย. 2569 · อ่านทะเบียน 24 ธ.ค. 2569'), `${where}: date — the day the sources were checked and the day the master was read`);
+      assert.ok(t.includes(`วันที่ ตรวจแหล่ง ${name === 'place' ? '8 พ.ย. 2569' : '8 พ.ย. – 25 ธ.ค. 2569'} · อ่านทะเบียน 25 ธ.ค. 2569`), `${where}: date — the days the sources were checked (a listing: its own day) and the day the master was read`);
       assert.ok(/ขอบเขต \S/.test(t), `${where}: boundary`);
       assert.ok(html.includes('<span class="prov-part prov-method"><a href="DATA_METHOD.md"'), `${where}: the method link`);
       assert.equal((html.match(/class="hint panel-foot provenance"/g) || []).length, 1, `${where}: exactly one provenance line`);
@@ -80,16 +80,16 @@ test('every panel view ends with one provenance line — dataset · source · da
 
 test('first screen: both numbers side by side — the listings of the register and how many pass its count rule — then the district finding; never “the country has N”', () => {
   const html = views('all').overview, o = text(html);
-  assert.ok(o.includes('1,307 รายการในทะเบียนวิจัย · 88 รายการผ่านกติกานับ'), o.slice(0, 300));
-  assert.ok(o.includes('อีก 1,219 รายการรอตรวจ · ทุกรายการแสดงพร้อมสถานะ'), 'how many wait');
+  assert.ok(o.includes('1,307 รายการในทะเบียนวิจัย · 100 รายการผ่านกติกานับ'), o.slice(0, 300));
+  assert.ok(o.includes('อีก 1,207 รายการรอตรวจ · ทุกรายการแสดงพร้อมสถานะ'), 'how many wait');
   assert.ok(o.indexOf('1,307 รายการในทะเบียนวิจัย') < o.indexOf('25% ของรายการในกรุงเทพมหานคร'), 'the two numbers come before the finding');
   assert.match(o, /25% ของรายการในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ ?: พระนคร · สัมพันธวงศ์ · ปทุมวัน \( ?63 จาก 255 รายการ\)/, 'the finding with numerator and denominator');
   assert.ok(o.includes('ใกล้รถไฟฟ้า ≤ 500 ม. 3 เขตนี้ 29% 18 จาก 63 รายการที่มีจุดบนแผนที่') && o.includes('เขตอื่น 23% 30 จาก 128 รายการที่มีจุดบนแผนที่'), 'both bases');
   assert.ok(o.includes('อันดับ 1 นอกกรุงเทพมหานคร: อำเภอเมืองเชียงใหม่ เชียงใหม่ 27 รายการ'));
   assert.ok(o.includes('นับในยอดพื้นที่ 1,208 จาก 1,307 รายการ · 99 รายการไม่นับซ้ำในยอดพื้นที่'), 'what the totals add, out of every listing');
   assert.ok(o.includes('มีจุดบนแผนที่ 853 จาก 1,208 รายการ · ทะเบียนเลือกแล้ว 47 · จุดอ้างอิงศูนย์การค้า 26 · ตำแหน่งยังไม่ยืนยัน 780 · อีก 355 รายการระบุได้แค่จังหวัด'), 'the base of everything the map shows, by the kind of point');
-  assert.ok(o.includes('สถานะในทะเบียน') && o.includes('ผ่านกติกานับของทะเบียน 88') && o.includes('รอตรวจ 1,219'), 'the two statuses add up to the headline');
-  assert.ok(o.includes('เหตุที่รอตรวจ') && o.includes('ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป 991') && o.includes('อาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน 485'));
+  assert.ok(o.includes('สถานะในทะเบียน') && o.includes('ผ่านกติกานับของทะเบียน 100') && o.includes('รอตรวจ 1,207'), 'the two statuses add up to the headline');
+  assert.ok(o.includes('เหตุที่รอตรวจ') && o.includes('ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป 973') && o.includes('อาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน 485'));
   assert.ok(o.includes('ยังไม่ระบุจังหวัด 2 รายการ · อยู่ในรายชื่อและตาราง ไม่อยู่ในยอดของจังหวัดใด'), 'the rows without a province are said, in no area');
   assert.ok(o.includes('จังหวัดที่มีรายการมากที่สุด 76 จังหวัด') && o.includes('กรุงเทพมหานคร 255 รายการ'), 'the provinces, by what a total adds');
   assert.ok(o.includes('ประวัติศาสตร์และวัฒนธรรม 756') && o.includes('ประวัติศาสตร์ วัฒนธรรม ชุมชน 711'), 'group and category bars');
@@ -99,17 +99,17 @@ test('first screen: both numbers side by side — the listings of the register a
 
 test('the other two reads: the read’s own number stands against every listing of the register', () => {
   const l = text(views('listed').overview);
-  assert.ok(l.includes('88 รายการผ่านกติกานับของทะเบียน · จาก 1,307 รายการในทะเบียนวิจัย') && l.includes('อีก 1,219 รายการรอตรวจ'), l.slice(0, 300));
-  assert.match(l, /29% ของรายการที่ผ่านกติกานับในกรุงเทพมหานคร อยู่ใน ?เขตปทุมวัน \( ?6 จาก 21 รายการ\)/);
-  assert.ok(l.includes('เขตปทุมวัน 83% 5 จาก 6 รายการที่มีจุดบนแผนที่') && l.includes('เขตอื่น 38% 5 จาก 13 รายการที่มีจุดบนแผนที่'));
+  assert.ok(l.includes('100 รายการผ่านกติกานับของทะเบียน · จาก 1,307 รายการในทะเบียนวิจัย') && l.includes('อีก 1,207 รายการรอตรวจ'), l.slice(0, 300));
+  assert.match(l, /42% ของรายการที่ผ่านกติกานับในกรุงเทพมหานคร อยู่ใน 2 เขตนี้ ?: ปทุมวัน · พระนคร \( ?10 จาก 24 รายการ\)/);
+  assert.ok(l.includes('2 เขตนี้ 70% 7 จาก 10 รายการที่มีจุดบนแผนที่') && l.includes('เขตอื่น 33% 4 จาก 12 รายการที่มีจุดบนแผนที่'));
   assert.ok(l.includes('อันดับ 1 นอกกรุงเทพมหานคร: อำเภอบางละมุง ชลบุรี 5 รายการ'));
-  assert.ok(l.includes('มีจุดบนแผนที่ 54 จาก 88 รายการ · ทะเบียนเลือกแล้ว 47 · จุดอ้างอิงศูนย์การค้า 6 · ตำแหน่งยังไม่ยืนยัน 1 · อีก 34 รายการระบุได้แค่จังหวัด'));
-  assert.ok(!l.includes('นับในยอดพื้นที่ 88 จาก'), 'every listing that passes the count rule is added: no totals line');
+  assert.ok(l.includes('มีจุดบนแผนที่ 66 จาก 100 รายการ · ทะเบียนเลือกแล้ว 47 · จุดอ้างอิงศูนย์การค้า 6 · ตำแหน่งยังไม่ยืนยัน 13 · อีก 34 รายการระบุได้แค่จังหวัด'));
+  assert.ok(!l.includes('นับในยอดพื้นที่ 100 จาก'), 'every listing that passes the count rule is added: no totals line');
   assert.ok(l.includes('สัตว์และพฤกษศาสตร์ 34') && l.includes('สวนสัตว์ สัตว์ป่า ช้าง 21'));
   const r = text(views('review').overview);
-  assert.ok(r.includes('1,219 รายการรอตรวจ · จาก 1,307 รายการในทะเบียนวิจัย') && r.includes('88 รายการผ่านกติกานับ · ทุกรายการที่รอมีเหตุกำกับ'), r.slice(0, 300));
-  assert.ok(r.includes('นับในยอดพื้นที่ 1,120 จาก 1,219 รายการ · 99 รายการไม่นับซ้ำในยอดพื้นที่'));
-  assert.ok(r.includes('เหตุที่รอตรวจ') && r.includes('ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป 991') && r.includes('อาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน 485'), 'the reasons count every listing that waits, as the filter and the default read do');
+  assert.ok(r.includes('1,207 รายการรอตรวจ · จาก 1,307 รายการในทะเบียนวิจัย') && r.includes('100 รายการผ่านกติกานับ · ทุกรายการที่รอมีเหตุกำกับ'), r.slice(0, 300));
+  assert.ok(r.includes('นับในยอดพื้นที่ 1,108 จาก 1,207 รายการ · 99 รายการไม่นับซ้ำในยอดพื้นที่'));
+  assert.ok(r.includes('เหตุที่รอตรวจ') && r.includes('ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป 973') && r.includes('อาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน 485'), 'the reasons count every listing that waits, as the filter and the default read do');
 });
 
 test('district and station panels: ranks, shares, statuses, points by kind, straight-line context, the list with every listing', () => {
@@ -117,13 +117,13 @@ test('district and station panels: ranks, shares, statuses, points by kind, stra
   assert.ok(a.includes('เขตปทุมวัน') && a.includes('อันดับ 4 จาก 320 ทั่วประเทศ · 3 จาก 42 ในกรุงเทพมหานคร'), a.slice(0, 260));
   assert.ok(a.includes('7% ของกรุงเทพมหานคร 18 จาก 255 รายการของกรุงเทพมหานคร'), 'the share tile carries numerator and denominator');
   assert.ok(a.includes('56% ใกล้รถไฟฟ้า 10 จาก 18 รายการที่มีจุดบนแผนที่'));
-  assert.ok(a.includes('ผ่านกติกานับ 6 · รอตรวจ 14'), 'the statuses of every listing in the district');
+  assert.ok(a.includes('ผ่านกติกานับ 7 · รอตรวจ 13'), 'the statuses of every listing in the district');
   assert.ok(a.includes('นับในยอดพื้นที่ 18 จาก 20 รายการ · 2 รายการไม่นับซ้ำในยอดพื้นที่'));
   assert.ok(a.includes('มีจุดบนแผนที่ 18 จาก 18 รายการ · ทะเบียนเลือกแล้ว 3 · จุดอ้างอิงศูนย์การค้า 3 · ตำแหน่งยังไม่ยืนยัน 12'));
   assert.ok(a.includes('ประเภทย่อย') && a.includes('ดูใน CityMETER'));
   assert.equal((html.match(/data-action="select-place"/g) || []).length, 20, 'the list holds every listing, linked rows included');
   const l = text(views('listed').area);
-  assert.ok(l.includes('อันดับ 1 จาก 36 ทั่วประเทศ · 1 จาก 11 ในกรุงเทพมหานคร') && l.includes('29% ของกรุงเทพมหานคร 6 จาก 21 รายการของกรุงเทพมหานคร') && l.includes('83% ใกล้รถไฟฟ้า 5 จาก 6 รายการที่มีจุดบนแผนที่'));
+  assert.ok(l.includes('อันดับ 1 จาก 41 ทั่วประเทศ · 1 จาก 12 ในกรุงเทพมหานคร') && l.includes('29% ของกรุงเทพมหานคร 7 จาก 24 รายการของกรุงเทพมหานคร') && l.includes('86% ใกล้รถไฟฟ้า 6 จาก 7 รายการที่มีจุดบนแผนที่'));
   const s = text(views('all').station);
   assert.ok(s.includes('สถานีสยาม') && s.includes('4 รายการ') && s.includes('500 ม. รอบสถานี'));
   assert.ok(s.includes('SEA LIFE Bangkok Ocean World') && s.includes('ทะเบียนศูนย์การค้า CityMETER 14 ธ.ค. 2569'), 'a venue point names the venue registry in the provenance');
@@ -261,16 +261,16 @@ test('charts: provinces for the country, a province’s districts inside it, are
   for (const a of mx.areas) assert.equal(mx.cells.filter(c => c.areaId === a.id).reduce((s, c) => s + c.value, 0), a.value, 'cells add up to the area');
   const listed = scope('listed').rows;
   const lm = buildChartModel(listed, index, data.groups, {metric: 'listed', level: 'province'});
-  assert.deepEqual([lm.totalAreas, lm.unplacedValue, lm.placedRows, lm.areas[0].id, lm.areas[0].value], [30, 0, 88, 'BKK', 21], 'one filter away: the register’s own count');
+  assert.deepEqual([lm.totalAreas, lm.unplacedValue, lm.placedRows, lm.areas[0].id, lm.areas[0].value], [31, 0, 100, 'BKK', 24], 'one filter away: the register’s own count');
   const bkk = buildChartModel(scope('listed', {province: 'BKK'}).rows, index, data.groups, {metric: 'listed', level: 'district'});
-  assert.deepEqual([bkk.totalAreas, bkk.unplacedValue, bkk.areas[0].name, bkk.areas[0].value], [11, 2, 'ปทุมวัน', 6], 'inside a province: its districts, and the listings placed by province only are said');
+  assert.deepEqual([bkk.totalAreas, bkk.unplacedValue, bkk.areas[0].name, bkk.areas[0].value], [12, 2, 'ปทุมวัน', 7], 'inside a province: its districts, and the listings placed by province only are said');
   const types = detailRanking(listed, {metric: 'listed'});
   assert.equal(types.kind, 'type');
   assert.equal(types.total, 12, 'twelve of the fifteen categories hold a listing that passes the count rule');
   assert.deepEqual([types.items[0].th, types.items[0].count], ['สวนสัตว์ สัตว์ป่า ช้าง', 21]);
   assert.deepEqual(detailRanking(all, {metric: 'all'}).items.slice(0, 2).map(t => [t.id, t.count]), [['history_culture_community', 711], ['art_gallery', 98]]);
   const reasons = detailRanking(scope('review').list, {metric: 'review', ctypes: data.ctypes});
-  assert.deepEqual(reasons.items.slice(0, 3).map(t => [t.id, t.count]), [['access', 991], ['directory', 832], ['duplicate', 485]]);
+  assert.deepEqual(reasons.items.slice(0, 3).map(t => [t.id, t.count]), [['access', 973], ['directory', 820], ['duplicate', 485]]);
   assert.deepEqual(Object.keys(DETAIL_VIEW), ['all', 'listed', 'review']);
 });
 
@@ -349,4 +349,7 @@ test('shares print whole percentages; a non-zero part never prints as 0%; the so
   for (const w of ['CityMETER Transit 31 ต.ค. 2569', 'จุดอ้างอิง OpenStreetMap 29 พ.ย. 2569', 'ตำแหน่งยังไม่ยืนยัน: ตามที่สารบบต้นทางระบุ', 'ทะเบียนศูนย์การค้า CityMETER 14 ธ.ค. 2569', 'คนในทะเบียน: ทะเบียนราษฎร']) assert.ok(p.includes(w), w);
   const bare = text(provenance({meta, unit: unitWords('all')}, 'x'));
   assert.ok(!bare.includes('Transit') && !bare.includes('ตำแหน่งยังไม่ยืนยัน'), 'a source the view does not show is not named');
+  const rounds = {...meta, checkedFrom: '2026-11-08', checkedOn: '2026-12-25'};
+  assert.ok(text(provenance({meta: rounds, unit: unitWords('all')}, 'x')).includes('ตรวจแหล่ง 8 พ.ย. – 25 ธ.ค. 2569'), 'the days of the rounds');
+  assert.ok(text(provenance({meta: rounds, unit: unitWords('all')}, 'x', {checked: '2026-12-25'})).includes('ตรวจแหล่ง 25 ธ.ค. 2569'), 'one listing: its own day');
 });

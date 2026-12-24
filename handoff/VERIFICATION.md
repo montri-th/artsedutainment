@@ -1,5 +1,7 @@
 # CityMETER Arts and Edutainment — verification
 
+**Release 0.1.2 (2026-12-25, cache tag `20261225-r3`):** the register’s later round is in: 100 listings pass its count rule (88 before), 1,207 wait, every listing keeps the day it was last checked. Rebuilt from the export of 2026-12-25 (SHA-256 `e8943754a615dbff57c488ce18a97c59ff8854d2d90bdf3f1c54dab9a294c02e`): `data/arts-edutainment.json` 482,519 bytes, SHA-256 `b91144136d3a2acd517a4d278abab6ae033ae5a98eca6915e51fe73054c3d923`. The count view and the decisions of the register were compared with its rows cell by cell before the build; `scripts/check-withheld.py` passes; `npm test`: 225 pass, 0 fail, 1 skipped. The other listings, their names, points and links are those of 0.1.0. Not verified before publication: the live page.
+
 **Release 0.1.1 (2026-12-25, cache tag `20261225-r2`):** citymeter-shell 0.7.8 (25 files; the picker lists 47 demos) and a mall's whole campus in 3D for the listing in it. `npm test`: 225 pass, 0 fail. The data files are those of release 0.1.0; everything below was recorded for that release unless it says otherwise.
 
 รุ่น 0.1.0 · ตรวจในเครื่อง 25 ธันวาคม 2569 เวลา 01:48–01:56 น. · ยังไม่เผยแพร่ จึงยังไม่มีผลตรวจเว็บจริง (§5 ว่าง)

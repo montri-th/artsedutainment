@@ -2,7 +2,7 @@
 
 Release 0.1.0 (2026-12-25), built at the owner’s request as one of the second round of new demos of the CityMETER demo family. Built from CityMETER · Tourist Destination 0.3.5 (`montri-th/touristdestination` @ `9c922c89e54681979b6de45f4b5d33152fb94df7`, the “places with a status” archetype) on citymeter-shell 0.7.7, following the family’s new-demo guide (STARTER 1.1.2). This file keeps the rules that bind this repository.
 
-Release 0.1.1 (2026-12-25): citymeter-shell 0.7.8: the dataset picker lists this demo and the six others that joined with it; a mall's whole campus in 3D for the listing in it.
+Release 0.1.2 (2026-12-25): twelve more listings pass the register’s count rule (88 → 100) after the register read the places’ own pages; every listing keeps the day it was last checked.
 
 ## Product
 
@@ -58,3 +58,4 @@ Release 0.1.1 (2026-12-25): citymeter-shell 0.7.8: the dataset picker lists this
 - Confirm that the 862 unchecked directory positions may stay on a public page: the master records their source as a research reference, not a publication licence (`DATA_METHOD.md` §8).
 - Decide about the 1,595 withheld rows (`DATA_METHOD.md` §8).
 - Since release 0.1.1 (citymeter-shell 0.7.8, 2026-12-25, at the owner's request) the dataset picker of every demo lists this one and the six others that joined with it — Land: Condominium, Shophouse for Rent, Shophouse for Sale; Location: Market and Food Court; Living: Arts and Edutainment, Park, Temple — and the shell carries `js/shell/venue-campus.js` (a mall's whole campus in 3D). A listing in a mall with a checked site shows every building of that site (`js/shell/venue-campus.js` `installSiteCampus`, `js/app.js` `campusPlaces`); without one the page shows the building the point stands in, as before.
+- Since release 0.1.2 (2026-12-25) a listing carries its own check day (`cols.checked` → `row.checkedOn`; the later of the master’s `checked_on` and `status_checked_on`). `provenance` shows the span of the rounds (`meta.checkedFrom` – `meta.checkedOn`) and, in a listing, its own day. The number that passes the count rule always comes from the master’s count view, never from the demo.

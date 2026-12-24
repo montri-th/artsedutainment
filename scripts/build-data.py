@@ -635,8 +635,12 @@ def main():
     tolerance = float(P['borderToleranceM'])
     near_m, rail_max = float(C['district']['nearM']), float(C['rail']['maxM'])
     cols = OrderedDict((k, []) for k in ('key', 'kind', 'name', 'group', 'type', 'ctype', 'province', 'district', 'admin', 'lat', 'lon', 'point',
-                                         'venue', 'place', 'src', 'ref', 'rail', 'railM', 'rail2', 'rail2M', 'add', 'rel', 'parent'))
+                                         'venue', 'place', 'src', 'ref', 'rail', 'railM', 'rail2', 'rail2M', 'add', 'rel', 'parent', 'checked'))
     lists = {k: ([], {}) for k in ('province', 'district', 'text', 'link', 'ref', 'venue')}
+    # The day the master last checked a row's evidence: it checks in rounds, and a later round writes its day in
+    # `status_checked_on` (every row keeps its own day; the page shows it).
+    day_of = {k: max(day(r.get('checked_on')), day(r.get('status_checked_on'))) for k, r in by_id.items()}
+    checked_days = sorted({day_of[k] for k in by_id if k not in restricted} - {''})
 
     def intern(kind, value):
         lst, idx = lists[kind]
@@ -815,6 +819,7 @@ def main():
         cols['rel'].append(REL.index(relation))
         under = parent_of.get(oid) or site_of_network.get(oid)
         cols['parent'].append(row_at[under] if under else -1)
+        cols['checked'].append(checked_days.index(day_of[oid]) if day_of[oid] else -1)
         report['kind'][kind_id] += 1
         report[f'placed:{kind_id}'][placed or 'none'] += 1
         report[f'admin:{kind_id}'][admin] += 1
@@ -858,7 +863,9 @@ def main():
             name_groups[(re.sub(r'[\s\-–—·.,/"\'’“”()]+', '', cols['name'][i]).casefold(), cols['province'][i])].append(cols['key'][i])
     same_name = [g for g in name_groups.values() if len(g) > 1]
 
-    checked = sorted({day(by_id[k].get('checked_on')) for k in cols['key']} - {''})
+    checked_rows = Counter(cols['checked'])
+    if checked_rows.get(-1):
+        sys.exit(f'{checked_rows[-1]} published rows carry no day of the check')
     point_read = sorted({text(by_id[k].get('point_read_on')) for k, p in zip(cols['key'], cols['point']) if p == 1} - {''})
     point_license = sorted({clean(by_id[k].get('point_license')) for k, p in zip(cols['key'], cols['point']) if p == 1} - {''})
     S = C['statuses']
@@ -879,7 +886,8 @@ def main():
         'dataset': C['datasetName'], 'datasetTh': C['nameTh'], 'registryId': C['registryId'], 'registryRole': f'{C["group"]} · TH',
         'productId': C['productId'], 'datasetKey': C['datasetKey'],
         'master': {'title': C['masterTitle'], 'tab': tabs['stores'], 'exportSha256': master_sha, 'exportedOn': a.read_on, 'rows': len(by_id)},  # no link: the sheet is internal
-        'asOf': C['asOf'], 'checkedOn': checked[-1] if checked else C['asOf'], 'checkedRange': [checked[0], checked[-1]] if checked else [],
+        'asOf': C['asOf'], 'checkedOn': checked_days[-1], 'checkedFrom': checked_days[0],
+        'checkedDays': [{'day': d, 'rows': checked_rows[i]} for i, d in enumerate(checked_days)],
         'readOn': a.read_on, 'builtOn': a.built_on,
         'rows': n, 'listed': listed_n, 'review': review_n,
         'showAll': C['showAll'],

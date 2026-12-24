@@ -1,6 +1,6 @@
 # CityMETER Arts and Edutainment — Developer Handoff
 
-รุ่น 0.1.0 · 25 ธ.ค. 2569 · ทะเบียนวิจัยอ่าน 24 ธ.ค. 2569 · สร้างและตรวจในเครื่องแล้ว ยังไม่เผยแพร่ ณ วันที่ของรุ่นนี้
+รุ่น 0.1.2 · 25 ธ.ค. 2569 · ทะเบียนวิจัยอ่าน 25 ธ.ค. 2569 · สร้างและตรวจในเครื่องแล้ว ยังไม่เผยแพร่ ณ วันที่ของรุ่นนี้
 
 เริ่มอ่าน `handoff/README.md` จากนั้น Product Statement (`PRODUCT_STATEMENT.md` + `handoff/product-statement.json`), Product Brief และ Implementation Plan ในโฟลเดอร์ `handoff` ทั้ง `.md` และ `.json` ใช้คู่กัน ในชุดส่งต่อแบบ zip ไฟล์ทั้งหมดอยู่ใต้ `source/`
 

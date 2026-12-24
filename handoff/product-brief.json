@@ -2,11 +2,11 @@
   "$schema": "./handoff.schema.json",
   "schemaVersion": "1.5.0",
   "productId": "citymeter-arts-edutainment",
-  "productVersion": "0.1.1",
+  "productVersion": "0.1.2",
   "updatedOn": "2026-12-25",
   "documentType": "product-brief",
-  "releaseTag": "20261225-r2",
-  "datasetReadOn": "2026-12-24",
+  "releaseTag": "20261225-r3",
+  "datasetReadOn": "2026-12-25",
   "language": "th (en draft from the Thai)",
   "productName": "CityMETER Arts and Edutainment",
   "repository": "https://github.com/montri-th/artsedutainment",
@@ -34,7 +34,8 @@
   ],
   "changesSince": {
     "0.1.0": "first release, built from CityMETER · Tourist Destination 0.3.5: one register read three ways; every publishable listing shown with its status and every recorded point drawn (an unchecked one as “ตำแหน่งยังไม่ยืนยัน”) at the owner’s request of 2026-12-24; rows with rights conditions published in no form; the area’s context over time from CityMETER · Administrative Area",
-    "0.1.1": "citymeter-shell 0.7.8: the dataset picker lists this demo and the six others that joined with it; a mall's whole campus in 3D for the listing in it"
+    "0.1.1": "citymeter-shell 0.7.8: the dataset picker lists this demo and the six others that joined with it; a mall's whole campus in 3D for the listing in it",
+    "0.1.2": "twelve more listings pass the register’s count rule (88 → 100) after the register read the places’ own pages; every listing keeps the day it was last checked"
   },
   "rowScopes": {
     "scopeAll": "every listing of the read after search · group · category (or reason) · province: lists, the table, the symbols, the status and reason bars, the two numbers of the headline",
@@ -57,9 +58,9 @@
     "model": "js/area-insight.js#summarizeAreaInsight; js/app.js#registerCounts for the headline",
     "filter": "js/model.js#filterRows (kind, search, group, type, province)",
     "defaultSnapshot": {
-      "all": "1,307 รายการในทะเบียนวิจัย · 88 รายการผ่านกติกานับ; 25% ของรายการในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · สัมพันธวงศ์ · ปทุมวัน, 63 จาก 255 รายการ; ใกล้รถไฟฟ้า 29% (18/63) vs 23% (30/128); อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 27 รายการ",
-      "listed": "88 รายการผ่านกติกานับของทะเบียน · จาก 1,307 รายการในทะเบียนวิจัย; 29% ของรายการที่ผ่านกติกานับในกรุงเทพมหานคร อยู่ในเขตปทุมวัน, 6 จาก 21 รายการ; ใกล้รถไฟฟ้า 5/6 vs 5/13; อันดับ 1 นอกกรุงเทพฯ: อำเภอบางละมุง 5 รายการ",
-      "review": "1,219 รายการรอตรวจ · จาก 1,307 รายการในทะเบียนวิจัย; 24% ของรายการรอตรวจในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · สัมพันธวงศ์ · จตุจักร, 56 จาก 234 รายการ; อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 26 รายการ"
+      "all": "1,307 รายการในทะเบียนวิจัย · 100 รายการผ่านกติกานับ; 25% ของรายการในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · สัมพันธวงศ์ · ปทุมวัน, 63 จาก 255 รายการ; ใกล้รถไฟฟ้า 29% (18/63) vs 23% (30/128); อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 27 รายการ",
+      "listed": "100 รายการผ่านกติกานับของทะเบียน · จาก 1,307 รายการในทะเบียนวิจัย; 42% ของรายการที่ผ่านกติกานับในกรุงเทพมหานคร อยู่ใน 2 เขตนี้ — ปทุมวัน · พระนคร, 10 จาก 24 รายการ; ใกล้รถไฟฟ้า 7/10 vs 4/12; อันดับ 1 นอกกรุงเทพฯ: อำเภอบางละมุง 5 รายการ",
+      "review": "1,207 รายการรอตรวจ · จาก 1,307 รายการในทะเบียนวิจัย; 24% ของรายการรอตรวจในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · สัมพันธวงศ์ · จตุจักร, 55 จาก 231 รายการ; อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 24 รายการ"
     },
     "fallbacks": {
       "empty": "ไม่พบ…ตามตัวกรองนี้ + clear filters",
@@ -294,8 +295,8 @@
     "report": "data/build-report.json",
     "rows": 1307,
     "kinds": {
-      "listed": 88,
-      "review": 1219
+      "listed": 100,
+      "review": 1207
     },
     "counts": {
       "masterRows": 2902,
@@ -314,7 +315,7 @@
     "registryId": "research.TH.arts_edutainment",
     "exportSha256": "85db4dfd3ada8e801088627adc2f2141bfa02992818c4b0ea02ce95487f1a47b",
     "sourcesCheckedOn": "2026-11-08",
-    "readOn": "2026-12-24",
+    "readOn": "2026-12-25",
     "builtOn": "2026-12-25",
     "stations": 301,
     "groups": 6,
@@ -422,7 +423,7 @@
     "site": "not published at the date of this document; prepared for GitHub Pages from main /root at https://montri-th.github.io/artsedutainment/",
     "handoff": "dist/CityMETER-ArtsEdutainment-Developer-Handoff.zip (START_HERE.md, RELEASE_RECEIPT.json, evidence/, source/)",
     "liveCheck": "npm run verify:live (after publishing)",
-    "cacheTag": "?v=20261225-r2 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; bump it with package.json version (tests/release.test.js)"
+    "cacheTag": "?v=20261225-r3 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; bump it with package.json version (tests/release.test.js)"
   },
   "namesContract": {
     "th": "the name as the source writes it (a telephone number or a street address a source wrote into a name is removed)",

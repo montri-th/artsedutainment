@@ -2,7 +2,7 @@
   "$schema": "./handoff.schema.json",
   "schemaVersion": "1.5.0",
   "productId": "citymeter-arts-edutainment",
-  "productVersion": "0.1.1",
+  "productVersion": "0.1.2",
   "updatedOn": "2026-12-25",
   "documentType": "product-statement",
   "dataset_id": "research.TH.arts_edutainment",
@@ -83,15 +83,15 @@
     "รหัสพื้นที่เดียวกับ production และครอบครัวเดโม เปิดต่อไป Transit และ Shopping Center ได้",
     "Hypothesis: เมื่อชีตวิจัยตรวจรายการเพิ่ม ยอดที่ผ่านกติกานับเพิ่มในการสร้างข้อมูลรอบถัดไปโดยไม่ต้องแก้หน้า"
   ],
-  "firstFinding": "1,307 รายการในทะเบียนวิจัย · 88 รายการผ่านกติกานับ; 25% ของรายการในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · สัมพันธวงศ์ · ปทุมวัน, 63 จาก 255 รายการ; ใกล้รถไฟฟ้า 29% (18/63) vs 23% (30/128); อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 27 รายการ",
+  "firstFinding": "1,307 รายการในทะเบียนวิจัย · 100 รายการผ่านกติกานับ; 25% ของรายการในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · สัมพันธวงศ์ · ปทุมวัน, 63 จาก 255 รายการ; ใกล้รถไฟฟ้า 29% (18/63) vs 23% (30/128); อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 27 รายการ",
   "data_transparency": {
-    "sources": "The research master “CityMETER Arts and Edutainment Thailand — Research Master” (registry research.TH.arts_edutainment; export of 2026-12-24, SHA-256 85db4dfd…a47b, 2,902 rows; sources checked 2026-11-08) · CityMETER Transit transit-data-2026-10-31-r1 · the CityMETER retail venue registry (2026-12-14) · CityMETER production frames as the demo family publishes them · CityMETER Administrative Area (registered population, context only)",
+    "sources": "The research master “CityMETER Arts and Edutainment Thailand — Research Master” (registry research.TH.arts_edutainment; export of 2026-12-25, SHA-256 e8943754…c02e, 2,902 rows; sources checked 2026-11-08 and 2026-12-25) · CityMETER Transit transit-data-2026-10-31-r1 · the CityMETER retail venue registry (2026-12-14) · CityMETER production frames as the demo family publishes them · CityMETER Administrative Area (registered population, context only)",
     "method": "DATA_METHOD.md §§ 1–12",
     "provenance": "one line per panel view: dataset · source · date · boundary, with the context sources added when the view shows them"
   },
   "known_limitations": [
     "A research register of source observations: not a national census and not a list of places open today.",
-    "Only the 88 listings that pass the register’s count rule are the register’s own count; 1,219 wait for a check.",
+    "Only the 100 listings that pass the register’s count rule are the register’s own count; 1,207 wait for a check.",
     "One place can be listed more than once: the master pairs only some possible duplicates and the page removes none by a name or a distance.",
     "862 of the 947 points are positions a source directory publishes that the register has not checked.",
     "The district of a listing is read from its point at build time; the master itself has not checked districts.",
@@ -115,7 +115,7 @@
   ],
   "hypotheses_to_validate": [
     {
-      "hypothesis": "ผู้อ่านเข้าใจว่า 1,307 คือจำนวนรายการในทะเบียน และ 88 คือจำนวนที่ผ่านกติกานับ ไม่ใช่จำนวนสถานที่ของประเทศ",
+      "hypothesis": "ผู้อ่านเข้าใจว่า 1,307 คือจำนวนรายการในทะเบียน และ 100 คือจำนวนที่ผ่านกติกานับ ไม่ใช่จำนวนสถานที่ของประเทศ",
       "test": "ให้ผู้ใช้ 5 คนอ่านหน้าแรกแล้วอธิบายสองตัวเลขด้วยคำของตัวเอง",
       "criterion": "4 ใน 5 คนอธิบายถูกโดยไม่ต้องเปิดวิธีนับ"
     },

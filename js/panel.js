@@ -70,6 +70,12 @@ export function thaiDate(iso) {
   const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
   return `${d} ${MONTHS[m - 1]} ${y + 543}`;
 }
+/** “8 พ.ย. – 25 ธ.ค. 2569”: the days between which the register checked its rows; one day when they are the same. */
+export function thaiDateRange(from, to) {
+  const a = thaiDate(from), b = thaiDate(to);
+  if (!a || !b || a === b) return b || a;
+  return String(from).slice(0, 4) === String(to).slice(0, 4) ? `${a.replace(/ \d{4}$/, '')} – ${b}` : `${a} – ${b}`;
+}
 
 /** Metric tile with a decorative pictogram; value may be a preformatted string. `detail` (numerator and denominator)
  *  is the tile's title and part of its accessible text. */
@@ -119,9 +125,10 @@ const SOURCE_TH = Object.freeze({
  * The provenance line every view that shows numbers ends with: dataset · source · date · boundary (each part in
  * `data-prov`, its word for screen readers), then the method link. The sources of the points — the ones the register
  * selected, the positions it has not checked, the retail venues — of the rail stations, of the terrain and of the
- * area's context series join the source part when the view shows them.
+ * area's context series join the source part when the view shows them. The date part says when the register checked its
+ * evidence (`checked`: the day of the one listing a view is about; else the days of its rounds) and when it was read.
  */
-export function provenance(ctx = {}, boundary = '', {rail = false, terrain = false, points = false, raw = false, venue = false} = {}) {
+export function provenance(ctx = {}, boundary = '', {rail = false, terrain = false, points = false, raw = false, venue = false, checked = ''} = {}) {
   const meta = ctx.meta || {};
   const unit = ctx.unit || METRICS.all;
   const sources = [SOURCE_TH[unit.id] || SOURCE_TH.all,
@@ -132,7 +139,8 @@ export function provenance(ctx = {}, boundary = '', {rail = false, terrain = fal
     terrain ? `SRTM 30 ม. (2543)${ctx.osmDate ? ` · OSM ${thaiDate(ctx.osmDate)}` : ''}` : '',
     // The area's context series (CityMETER Administrative Area) joins the source part while its section shows.
     ctx.trendSource || ''].filter(Boolean);
-  const date = [meta.asOf ? `ตรวจแหล่ง ${thaiDate(meta.asOf)}` : '', meta.readOn ? `อ่านทะเบียน ${thaiDate(meta.readOn)}` : ''].filter(Boolean).join(' · ');
+  const checkedText = checked ? thaiDate(checked) : thaiDateRange(meta.checkedFrom || meta.asOf || '', meta.checkedOn || meta.asOf || '');
+  const date = [checkedText ? `ตรวจแหล่ง ${checkedText}` : '', meta.readOn ? `อ่านทะเบียน ${thaiDate(meta.readOn)}` : ''].filter(Boolean).join(' · ');
   return `<p class="hint panel-foot provenance"><span class="prov-part" data-prov="dataset">${pic('dataset')}<span class="sr-only">ชุดข้อมูล </span>CityMETER Arts and Edutainment</span> <span class="prov-part" data-prov="source"><span class="sr-only">แหล่ง</span>จาก ${esc(sources.join(' · '))}</span><span class="prov-part" data-prov="date">${pic('date')}<span class="sr-only">วันที่ </span>${esc(date)}</span><span class="prov-part" data-prov="boundary">${pic('area')}<span class="sr-only">ขอบเขต </span>${esc(boundary)}</span><span class="prov-part prov-method"><a href="${METHOD_URL}" target="_blank" rel="noopener">วิธีนับ</a></span></p>`;
 }
 /** Which point sources a set of rows brings to the provenance line. */
@@ -629,7 +637,7 @@ export function renderPlace(d, ctx = {}) {
     ${nearbySection(d.nearby)}
     ${terrain ? `<section class="panel-section terrain-section"><div class="section-heading">${heading('elevation', 'ภูมิประเทศ')}</div>
       <div class="fact-chips terrain-chips" data-terrain-for="${esc(r.id)}"><span class="hint">กำลังอ่านภูมิประเทศ</span></div></section>` : ''}
-    ${provenance({...ctx, unit, trendSource: ''}, d.area ? `${w.area}${d.area.name} ${prov}` : prov || 'ยังไม่ระบุจังหวัด', {rail: Boolean(r.rail || r.railNext), terrain, points: r.point === 'own', raw: r.point === 'raw', venue: r.point === 'venue'})}`;
+    ${provenance({...ctx, unit, trendSource: ''}, d.area ? `${w.area}${d.area.name} ${prov}` : prov || 'ยังไม่ระบุจังหวัด', {rail: Boolean(r.rail || r.railNext), terrain, points: r.point === 'own', raw: r.point === 'raw', venue: r.point === 'venue', checked: r.checkedOn})}`;
 }
 
 /** Terrain chips (js/shell/terrain.js#terrainChips) as fact chips; '' when nothing is known. */
