@@ -1,0 +1,70 @@
+{
+  "artifact": "CityMETER Arts and Edutainment — 3D-first, district-first map of the museums, galleries, science and learning centres, zoos, aquariums, botanic gardens and cultural shows that sources name in the CityMETER research register for Thailand. One register read three ways: every listing (default), the listings that pass the register’s count rule, the listings that wait for a check — each listing labelled with its status and the reasons it waits (0.1.0)",
+  "productVersion": "0.1.0",
+  "updatedOn": "2026-12-25",
+  "ldsVersion": "0.9.7",
+  "release": "v0.9.7-owner.1",
+  "revision": "standalone-0.9.7-r1",
+  "colorSetId": "color-srgb-10",
+  "baseDocumentSha256": "d3085cbc0a50195f1cbf0c77b1d77c0d19b84364daf2948eb367348d65432d96",
+  "locationIntelligenceProfile": "read, not applied to a measure: every read is a count of listings of the register (one row of the research master), so the base count family draws it; li.supply is for capacity and a listing count is not capacity (location-intelligence-profile-lds-0.9.7-r1, sha256 5d4856041709735d3a04d4a510a88b551df86c211fdcab8a0707e8fe7c9efc3b; baseDocument d3085cbc…96). The li.supply LUT stays in js/scales.js only so the parity script keeps checking it",
+  "layoutReference": "https://landometer.com/v3/citymeter",
+  "archetype": "places-with-status: CityMETER · Tourist Destination 0.3.5 (montri-th/touristdestination @ 9c922c89e54681979b6de45f4b5d33152fb94df7); shared shell citymeter-shell 0.7.7",
+  "fontRoles": {
+    "body": "Bai Jamjuree 400/600",
+    "thaiHeadings": "IBM Plex Sans Thai Looped 700",
+    "latinHeadings": "Arvo 700",
+    "dataAndMetrics": "JetBrains Mono 400; tabular numerals",
+    "navigation": "Material Symbols Rounded approved nav-7 subset; FILL 0 / wght 300 / GRAD 0 / opsz 24",
+    "pictograms": "Material Symbols Rounded pictogram subset of the demo family, byte for byte (3540 B, sha256 0e68b6b0207b…): this page adds no glyph; the three reads use dataset (U+F20E) and maps (U+E0C8); owner test exception 2026-10-22; no star glyph"
+  },
+  "colors": {
+    "applied": "assets/theme.css — foundation pairs, semantic states, map roles, dataState (noData, zero), categorical series 1–10 (landometer-series-10-v8 soft fill + ink), count classes, basemap-only tokens; the sibling's bytes",
+    "analytical": "js/scales.js — count for every read (scaleVersion 4ff5c1fb4be71ecd13c48685b38371b528bcd4ce369ce964a75354c2eb4d0980); exact 41-sample LUT; identical HEX on both themes; all 41 samples by rank among the measured nonzero values (buildRamp), legend with every sample and value ticks; numbers on low-contrast samples on a plate; a province or a district without a listing is no_data (hatch, “ยังไม่มี”), never a measured zero — the register is not a national census",
+    "categorical": "js/cues.js — group id → series by stable id: art 1 circle, history 2 square, science 3 triangle, nature 4 diamond, learning 5 cross, show 10 plus; no star (it would read as a rating)",
+    "status": "status is words and position, never a colour of its own: “ผ่านกติกานับ” / “รอตรวจ” with the reasons as text chips; a listing linked to another one is indented under it with the label “ไม่นับซ้ำในยอดพื้นที่” (no coloured rail)",
+    "unverifiedPosition": "the open variant of the group’s own cue — the same shape, the series colour as its stroke, no fill (the family’s no-data variant of a symbol) — with the words “ตำแหน่งยังไม่ยืนยัน”; no new colour and no opacity on a data colour",
+    "parity": "scripts/check-lds-parity.mjs against the LDS base file and the Location Intelligence Profile (handoff/VERIFICATION.md)",
+    "notDistributed": "full LDS library, the Location Intelligence Profile, other analytical families",
+    "context": "stations (CityMETER Transit) as quiet rings: card fill + text-secondary stroke, selected = map.selectedStroke with a dashed 500 m radius; one symbol size for every listing (a listing carries no size); foundation fill for ordinal bars (status, reasons, groups, categories, stations)"
+  },
+  "firstAha": "two numbers side by side — the listings in the research register and how many of them pass the register’s count rule — then the district finding: the share of the leading province’s listings in up to three districts with the most (never cutting a tie, never every district holding listings), the share within 500 m of an operating rail station there against the rest of the province (both bases), and the district with the most outside it; computed per selection and per read; the map opens in the 3D city preset with those districts focused and the rest quiet. Snapshot of this release: 1,307 listings · 88 pass the count rule; 25% of Bangkok’s 255 listings are in Phra Nakhon, Samphanthawong and Pathum Wan (63); outside Bangkok, Mueang Chiang Mai holds 27. Never “Thailand has N”",
+  "countingUnit": "รายการ (a listing: one row of the research master, a source observation). Read switch: ทุกรายการ (default) · ผ่านกติกานับ · รอตรวจ — one register, never added together; an area total adds a listing once and leaves out a possible duplicate, a part of another listing and a network’s entry (they stay visible under that label)",
+  "focusAndQuiet": {
+    "implementation": "app.js focus modes (auto/explicit/none) and row scopes (scopeAll for lists and symbols, scopeRows for totals); map-layers.js filled/quiet/province feature-state; pins.js cue symbols (filled, or open for an unverified position) vs grey context dots; massing.js quiet city tier vs rounded focus tier, see-through front buildings in the building view; stations.js quiet station rings and the selected station radius; shell camera presets and the building view; provinces.js frames below zoom 8 without a จังหวัด filter"
+  },
+  "geometryAndMetricContract": "one row per listing; a symbol only where the register records a point inside the row’s province (2 km tolerance at a border): a reference point the register selected (own), a position a source directory publishes and the register has not checked (raw, “ตำแหน่งยังไม่ยืนยัน”), or the reference point of the retail venue the listing stands in (venue, never the listing’s own position); membership = the production district under the point at build time (row.admin: point · near · province); the province is always the source’s; a listing without a point is in its province and in no district; building camera, building join and Street View only at a selected reference point",
+  "accessibility": [
+    "native form labels and disclosure",
+    "visible focus on every control including pins, area labels and chart marks",
+    "keyboard pin tour (arrow keys) at detail zoom, excluding quiet context dots",
+    "roving tablist for the chart views",
+    "reduced motion respected",
+    "table equivalent for every map view, with the status and the reasons of every listing as text",
+    "categorical shape cues beside colour; an unverified position is an open shape and the words, not a colour; text labels in every legend and list",
+    "empty, map-failure, frame-failure and load-error paths with actions",
+    "Thai labels for the map’s own controls (MapLibre locale)",
+    "read switch as a radio group (arrow keys), its state announced"
+  ],
+  "validation": {
+    "status": "release verification recorded in handoff/VERIFICATION.md",
+    "renderedHarness": "Playwright + MapLibre 5.6.2 served from a local copy; the basemap host is stubbed in the build container (no basemap, no OSM buildings there); 1440×900 and 393×740, Thai and English, light and dark",
+    "scope": "Applied LDS values, fonts and actual rendered interfaces on a local server. No live URL has been checked; no blanket LDS, CVD, native-device or market-completeness claim."
+  },
+  "layoutContract": {
+    "headerPx": 48,
+    "readingPanelWidth": "min(max(300px, 28%), 440px)",
+    "map": "full remaining viewport below header",
+    "chartTray": "collapsible bottom overlay",
+    "mobilePortrait": "full map, five toolbar buttons in one row (วิธีใช้ and Product statement at the top of the sheet); one compact dock at the foot of the map — the two numbers of the register and the finding with its action, over one legend row (read switch | level + no-data swatch over the 41-sample ramp); bottom sheet 56% of the screen with a sticky close, opening on the listing, building, station or area"
+  },
+  "mapContract": {
+    "basemap": "generated at runtime by js/shell/map-style.js on https://tiles.openfreemap.org/planet with --basemap-* tokens",
+    "choropleth": "the listings an area total adds, all 41 samples by rank over the measured nonzero values; beneath the basemap’s first line layer; zoom 8–14.5 (8–12.5 in terrain mode), the selected จังหวัด from zoom 4; EVID-05 measured / no_data (hatch)",
+    "provinces": "the same count per province frame below zoom 8 without a จังหวัด filter, outlines to zoom 12, ink-chip labels to zoom 9, panel list; a district or a province is labelled only with at least one listing under the filters, or when it is the selected area (“–” when it holds none)",
+    "symbols": "focus rows as cue icons of one size per zoom, open for an unverified position; context rows as grey circles ≤ 6 px; HTML pins from zoom 15.5; the pin label is the name · category, with “ตำแหน่งยังไม่ยืนยัน” at an unverified position; stations of CityMETER Transit as quiet clickable rings",
+    "buildings": "the building view (two-point perspective, x-ray) of the drawn building under a selected reference point or nearest within 150 m; never at an unverified position or at a venue’s reference point"
+  },
+  "outboundActions": "js/ask.js — Google Search answered by Google’s AI Overview (listing: what is there · district/station: what to see · overview: the province), Maps per view, Street View only at a reference point the register selected; the answers are never copied into the page",
+  "copy": "short natural Thai: รายการ / ทะเบียนวิจัย / ผ่านกติกานับ / รอตรวจ / เหตุที่รอตรวจ / ตำแหน่งยังไม่ยืนยัน / ไม่นับซ้ำในยอดพื้นที่ / ประเภท / ประเภทย่อย / สถานี / เขต·อำเภอ / ระยะตรง / รอบ ๆ 1 กม.; units on every number; one provenance line per panel view; no listing is called open, verified, official or current; English from the Thai (draft), names from the data’s own English"
+}

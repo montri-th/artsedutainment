@@ -1,0 +1,431 @@
+{
+  "$schema": "./handoff.schema.json",
+  "schemaVersion": "1.5.0",
+  "productId": "citymeter-arts-edutainment",
+  "productVersion": "0.1.0",
+  "updatedOn": "2026-12-25",
+  "documentType": "product-brief",
+  "releaseTag": "20261225-r1",
+  "datasetReadOn": "2026-12-24",
+  "language": "th (en draft from the Thai)",
+  "productName": "CityMETER Arts and Edutainment",
+  "repository": "https://github.com/montri-th/artsedutainment",
+  "liveUrl": "https://montri-th.github.io/artsedutainment/",
+  "publicationStatus": "built and checked locally; not published at the date of this document (handoff/VERIFICATION.md)",
+  "productStatement": "../PRODUCT_STATEMENT.md",
+  "archetype": "places with a status — CityMETER · Tourist Destination 0.3.5 (montri-th/touristdestination @ 9c922c89e54681979b6de45f4b5d33152fb94df7), citymeter-shell 0.7.7",
+  "job": "ศิลปะและแหล่งเรียนรู้ที่แหล่งข้อมูลระบุอยู่ตรงไหน และรายการไหนผ่านกติกานับของทะเบียนแล้ว — ระดับจังหวัดและเขต/อำเภอ",
+  "audiences": [
+    "หน่วยงานวัฒนธรรมและการเรียนรู้ของจังหวัดและ อปท.",
+    "ผู้จัดทัศนศึกษาและโรงเรียน",
+    "ผู้พัฒนาโครงการและผู้บริหารพื้นที่",
+    "ทีมวิจัยของ CityMETER"
+  ],
+  "journey": [
+    "the two numbers of the register and the first Aha (3D city scene, every listing)",
+    "switch the read (ทุกรายการ | ผ่านกติกานับ | รอตรวจ)",
+    "province → provinces’ list, districts",
+    "district → statuses, reasons, groups, categories, stations, every listing with its status",
+    "station → listings within 500 m",
+    "listing → status and reasons, the listing it is linked to, source link, kind of point, nearest stations, around 1 km",
+    "Google next question",
+    "charts / table",
+    "CityMETER Transit (the station) · CityMETER Shopping Center (the venue) · CityMETER production (the area)"
+  ],
+  "changesSince": {
+    "0.1.0": "first release, built from CityMETER · Tourist Destination 0.3.5: one register read three ways; every publishable listing shown with its status and every recorded point drawn (an unchecked one as “ตำแหน่งยังไม่ยืนยัน”) at the owner’s request of 2026-12-24; rows with rights conditions published in no form; the area’s context over time from CityMETER · Administrative Area"
+  },
+  "rowScopes": {
+    "scopeAll": "every listing of the read after search · group · category (or reason) · province: lists, the table, the symbols, the status and reason bars, the two numbers of the headline",
+    "scopeRows": "the rows of scopeAll a total adds (js/model.js#additiveRows: without the listings the master links by id to another published listing — a possible duplicate, a part, a network’s entry): the comparison base of the Aha, the choropleth, the charts by area and every rank",
+    "baseRows": "scopeRows narrowed by the selected เขต/อำเภอ",
+    "rows": "baseRows narrowed by the district focus: counters and symbols with detail",
+    "listRows": "scopeAll narrowed the same way: the lists and the table (a building or station panel shows its own rows)"
+  },
+  "firstAha": {
+    "scope": "scopeRows, with the two numbers of the headline from scopeAll",
+    "measure": "listings of the read (all default | listed | review), each added once",
+    "headline": "“{N} รายการในทะเบียนวิจัย · {M} รายการผ่านกติกานับ” — both numbers under the same filters, always side by side; never “the country has N”",
+    "ranking": "เขต/อำเภอ by listings (then name) inside the home province = the province holding the most listings with a point; up to three and never every district holding listings (N ≤ 3 → top N − 1); never cut through a tie; none left → spread",
+    "headlineTemplate": "{share}% ของ{รายการ|รายการที่ผ่านกติกานับ|รายการรอตรวจ}ใน{home} อยู่ใน {n} {เขต|อำเภอ}นี้ (one district: อยู่ใน{เขต|อำเภอ}{name})",
+    "numerator": "added listings of the focused districts (membership at build time, from the listing’s point of whichever kind)",
+    "denominator": "added listings of the home province in the selection (listings with a district and listings placed in the province only)",
+    "personality": "rail: two bars — share within 500 m (straight line) of an operating CityMETER Transit station among the focus listings with a point vs the rest of the province; both bases in each bar’s title and accessible text, with the words that some points are not verified; hidden when neither side has any",
+    "secondaryFinding": "the district with the most listings outside the home province, and whether it holds more than every district of it",
+    "action": "ดูทุกพื้นที่ · เปรียบเทียบพื้นที่ (charts) · the read switch",
+    "model": "js/area-insight.js#summarizeAreaInsight; js/app.js#registerCounts for the headline",
+    "filter": "js/model.js#filterRows (kind, search, group, type, province)",
+    "defaultSnapshot": {
+      "all": "1,307 รายการในทะเบียนวิจัย · 88 รายการผ่านกติกานับ; 25% ของรายการในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · สัมพันธวงศ์ · ปทุมวัน, 63 จาก 255 รายการ; ใกล้รถไฟฟ้า 29% (18/63) vs 23% (30/128); อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 27 รายการ",
+      "listed": "88 รายการผ่านกติกานับของทะเบียน · จาก 1,307 รายการในทะเบียนวิจัย; 29% ของรายการที่ผ่านกติกานับในกรุงเทพมหานคร อยู่ในเขตปทุมวัน, 6 จาก 21 รายการ; ใกล้รถไฟฟ้า 5/6 vs 5/13; อันดับ 1 นอกกรุงเทพฯ: อำเภอบางละมุง 5 รายการ",
+      "review": "1,219 รายการรอตรวจ · จาก 1,307 รายการในทะเบียนวิจัย; 24% ของรายการรอตรวจในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · สัมพันธวงศ์ · จตุจักร, 56 จาก 234 รายการ; อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 26 รายการ"
+    },
+    "fallbacks": {
+      "empty": "ไม่พบ…ตามตัวกรองนี้ + clear filters",
+      "spread": "every district of the home province holds the same number",
+      "unplaced": "listings placed in the province only, counted apart and said (“ระบุได้แค่จังหวัด”)"
+    }
+  },
+  "countingUnitContract": {
+    "default": "every listing of the register (รายการ)",
+    "alternatives": [
+      "listings that pass the register’s count rule (รายการ)",
+      "listings that wait for a check (รายการ)"
+    ],
+    "words": {
+      "all": "รายการ",
+      "listed": "รายการ",
+      "review": "รายการ"
+    },
+    "rule": "one row = one row of the research master’s 02_STORES that is publishable: a listing, a source observation (never a field-verified place, never a statement that a place is open). The three reads are one register and are never added together; listed + review = all. A total adds a listing once: a possible duplicate, a part of another listing and a network’s entry (linked by id in the master) stay visible and are not added. Rows with rights conditions are in no read.",
+    "switch": "read switch in the panel and radio group in the legend, URL ?m=listed | ?m=review",
+    "shownInFull": "every listing is shown with its status and every recorded point is drawn: at the owner’s request (2026-12-24)"
+  },
+  "metricContract": {
+    "areas": "added listings of the read per เขต/อำเภอ (LDS count)",
+    "provinces": "added listings of the read per province frame (same family)",
+    "eligibility": "none — counts; ties are never cut (firstAha.ranking)",
+    "combined": "Σ focus ÷ the home province’s whole total in the selection (a share, numerator and denominator shown)",
+    "notDrawn": "no per-area or per-person ratio: a count of listings is not a density, a capacity or a demand measure",
+    "ramp": "all 41 samples of the count LUT by rank among the measured nonzero values being read (js/scales.js#buildRamp); map, legend, labels, rank bars and the area chart read one ramp; the matrix has its own ramp over its cells",
+    "everyListing": "the headline’s two numbers, the status bars, the reason bars, the filter options, the lists and the table count every listing of the selection, linked ones included"
+  },
+  "coverageContract": {
+    "covered": "the register is a bounded research subset: an area is covered only where it holds a listing",
+    "states": {
+      "measured": "ramp sample by rank",
+      "no_data": "hatch and “ยังไม่มี” — no listing of the read is placed there under the filters: not covered yet, never a measured zero",
+      "out_of_scope": "not drawn"
+    },
+    "unplaced": "listings without a point keep the source’s province and no district (360), counted apart and said; listings without a province (2) stay in the national list and table"
+  },
+  "categoricalCueContract": {
+    "registry": "landometer-series-10-v8",
+    "bindBy": "group id (js/cues.js#GROUP_SERIES)",
+    "groups": {
+      "art": "series 1 · circle",
+      "history": "series 2 · square",
+      "science": "series 3 · triangle",
+      "nature": "series 4 · diamond",
+      "learning": "series 5 · cross",
+      "show": "series 10 · plus"
+    },
+    "noStar": true,
+    "sizeCue": "none: every listing is one symbol of one size per zoom (js/model.js#pinRadius); quiet context ≤ 6 px radius",
+    "unverifiedPosition": "the open variant of the group’s own cue (same shape, the series colour as stroke, no fill) with the words “ตำแหน่งยังไม่ยืนยัน”; no new colour, no opacity on a data colour",
+    "status": "words and position only (ผ่านกติกานับ · รอตรวจ · the reasons); a linked listing is indented under the listing it is linked to; never a colour of its own, never a coloured rail"
+  },
+  "pointContract": {
+    "own": "the reference point of the OpenStreetMap element or address point the master matched and selected (47): filled symbol; building camera, building join and Street View allowed",
+    "raw": "a position a source directory publishes that the master keeps as evidence and has not selected or checked (862): open symbol, “ตำแหน่งยังไม่ยืนยัน”; no building camera, no join, no Street View; scripts/dataset.json point.raw.draw switches it off",
+    "venue": "the reference point of the CityMETER retail venue the listing stands in, link confirmed by venue id in the master (38): filled symbol; a reference, never the listing’s own position or entrance",
+    "none": "no point (360): in its province’s list, on no district",
+    "province": "a point is drawn only inside the row’s province (2 km tolerance at a border); 5 directory positions in another province and 1 the master marks invalid are not drawn (data/build-report.json)",
+    "precedence": "own → raw → venue"
+  },
+  "rightsContract": {
+    "withheld": "1,595 of the master’s 2,902 rows carry material of a source with rights conditions (scripts/dataset.json restricted): in no file — no id, name, link or point; only the number is published",
+    "minimalFacts": "a listing carries its id, name as the source writes it, group and category, province, status and reasons, one https source link, its point and the kind of point; no telephone, address, e-mail, personal name, operator, hours, description, picture, research note, institution profile or review text",
+    "check": "scripts/check-withheld.py (independent code, reads the export again) through tests/withheld.test.js with CITYMETER_ARTS_MASTER=<export.xlsx>",
+    "contactLinks": "a link whose own text (percent-decoded three times, Thai digits as ASCII digits, zero-width characters removed) carries a telephone number, an e-mail address, a LINE account page or a personal account handle is not published; the listing names the site with the reason (2 listings, 3 links in this release; data `siteOnly`, build report `linksWithheld`)"
+  },
+  "framesContract": {
+    "index": "data/area-index.json — 928 districts and 77 provinces, no geometry (codes, names, production areaSqm, label, bbox)",
+    "frames": "data/frames/{CODE}.json — district outlines per province (77 files), carried unchanged from CityMETER · Tourist Destination 0.3.5",
+    "loading": "the selection’s provinces at once; the provinces under the map at district zoom (≤ 6 per move); never all 77 up front; versioned with the release tag",
+    "failure": "reported and retried on the next request; panels, charts and table never depend on outlines"
+  },
+  "mapFocusContract": {
+    "principle": "detail only for the focused part — the selected district, the station, the listing, the automatic or explicit focus; everything else visible but quiet",
+    "states": {
+      "auto": "default top districts; released when none of them is on screen",
+      "explicit": "focus=a,b,c",
+      "none": "focus=all"
+    },
+    "choropleth": "added listings of the read, 41-sample ramp by rank, under the basemap’s first line layer; zoom 8–14.5; the selected จังหวัด from zoom 4; no_data = hatch",
+    "labels": "a district or a province gets a label only with at least one listing under the filters in force (the search included), or when it is the selected area, which prints “–” when it holds none (js/map-layers.js#labelledAreas, both label hosts); an area at zero keeps its hatch, the legend and the readings beside the map"
+  },
+  "contextContract": {
+    "rail": "CityMETER Transit release transit-data-2026-10-31-r1 (195 operating stations, 106 under construction): nearest operating station ≤ 2 km and nearest station under construction ≤ 2 km per listing with a point, straight line, build time; “ใกล้รถไฟฟ้า” = ≤ 500 m of an operating station",
+    "venues": "the CityMETER retail venue registry as CityMETER · Shopping Center publishes it (2026-12-14): 12 venues referenced by id; the venue’s name and reference point only",
+    "around": "page time: the other added listings within 1 km of a listing, straight line, count + nearest three (js/profile-model.js#nearbyOf)",
+    "trend": "the area’s context over time: registered population by month (2013-01 to 2026-11) of the country, the province or the district in view, read from CityMETER · Administrative Area beside the page (../administrativearea/data/trend/population-pack/<CODE>.json, citymeter-trend-pack/1) with the shared trend module; left out when the file is not there; never visitors, an audience or demand"
+  },
+  "contextActionsContract": {
+    "module": "js/ask.js",
+    "rule": "Google Search (answered by Google’s AI Overview) with the question of the view, Google Maps, Street View only at a reference point the register selected — never at an unverified position or at a venue’s reference point; public names and points only, no internal id leaves the page; the answers are never copied into the page"
+  },
+  "buildingJoinContract": {
+    "buildings": "focus-tier footprints from OpenStreetMap (pieces of one outline cut by tile edges, building:parts, podium + tower grouped); this demo carries no CityMETER building-unit files, so no other building source is drawn",
+    "points": "listings with a selected reference point (own) only; an unverified position and a venue’s reference point never join a building",
+    "rule": "display-time point-in-footprint (js/shell/building-join.js#joinBuildings)",
+    "click": "one listing → the listing; several → the building panel “…ในอาคารนี้”",
+    "neverChanges": "any count, status or district membership",
+    "nearest": "a listing whose point falls in no outline is framed on the nearest drawn building within 150 m — never joined or counted (label “อาคารใกล้หมุด”)"
+  },
+  "interactionContract": {
+    "mapClicks": "focus pin → the building being looked at (x-ray: frame again) → focus building → station → province view district / province frame (below zoom 8) → district",
+    "reframe": "every way into a building view frames it again",
+    "quietDots": "never focusable or clickable",
+    "keyboard": "roving tabindex over HTML pins from zoom 15.5; roving tablist for chart views; arrow keys on the read switch; visible focus everywhere"
+  },
+  "basemapContract": {
+    "generator": "js/shell/map-style.js (no hosted style URL)",
+    "tiles": "https://tiles.openfreemap.org/planet (OpenMapTiles schema)",
+    "palette": "--basemap-* tokens of assets/theme.css; data colours never set there",
+    "water": "basemap-only water and shore tokens, drawn above the district fill and beneath footprints and roads"
+  },
+  "massingContract": {
+    "cityTier": "basemap building extrusions, quiet, faded with distance from the focus",
+    "focusTier": "rounded footprints from z14 OpenStreetMap tiles in the focus regions (the tiles nearest the camera first)",
+    "hostTier": "unused (no host geometry in this product)",
+    "rounding": "roundingRadiusM(zoom)",
+    "enclosure": "encloseOffsetM keeps the rounded shape around the original outline",
+    "buildingSource": "OpenStreetMap everywhere: js/massing.js still carries the family’s second building source, switched off here because the repository holds no building-unit files",
+    "terrain": "fill-extrusions stand on the terrain at their centroid (MapLibre); the building camera fits on the anchor’s ground plane"
+  },
+  "cameraContract": {
+    "presets": {
+      "plan": "pitch 0 (3D off)",
+      "city": "pitch 56 · bearing 28 · fov 36.87 (overview)",
+      "model": "pitch 60 · fov 14 (district; a listing without a selected reference point fits the ground round its point)",
+      "eye": "pitch 75 · fov 24 (the building view: a building, or a listing with a selected reference point)"
+    },
+    "fitting": "fitPitched (overview, district): flat fit, then zoom out until every outline vertex is inside the padded viewport, then in while it still fits",
+    "buildingView": {
+      "module": "js/shell/camera.js#fitBuilding, twoPointBearing; js/app.js#frameFocus",
+      "target": "the open building; for a listing with a selected reference point the building its point falls in, else the drawn building nearest the point within 150 m (PLACE_REACH_M); a camera choice only, never a join, a count or a located-in claim",
+      "notFor": "an unverified position or a venue’s reference point: the map fits the ground round the point",
+      "maxZoom": "21 when the building is known (js/shell/camera.js#BUILDING_MAX_ZOOM)"
+    }
+  },
+  "tileCoverGuard": {
+    "module": "js/shell/maplibre-guard.js (shared shell)",
+    "why": "MapLibre GL JS 5.6.2 can throw while it retains tiles under a pitched camera at a source’s maximum zoom; the guard pads the child list for that version only",
+    "test": "tests/maplibre-guard.test.js",
+    "geojsonMaxzoom": "every GeoJSON source uses maxzoom 24 (js/map-layers.js#GEOJSON_MAXZOOM), two levels above BUILDING_MAX_ZOOM (tests/release.test.js)"
+  },
+  "venueXrayContract": {
+    "module": "js/shell/venue-xray.js (shared shell)",
+    "use": "the building being looked at is drawn over the buildings in front of it, 3D only, zoom ≥ 13; colours are map roles, not data colours; a GL error disables it and the massing highlight keeps drawing"
+  },
+  "breadcrumbContract": {
+    "levels": [
+      "ประเทศไทย",
+      "จังหวัด",
+      "เขต/อำเภอ"
+    ],
+    "productionPath": "/v3/citymeter/{code}/D/{district} — no dataset code: the registry has none for this dataset yet",
+    "demoQuery": "?at=BKK/D/1007",
+    "provinceCodes": "production route codes",
+    "datasetCode": "none yet (js/breadcrumb.js#DATASET is empty); the page’s own address writes d=artsEdutainment, the dataset key of the demo family"
+  },
+  "provinceContract": {
+    "frames": "data/provinces.geojson",
+    "fill": "the read’s added listings below zoom 8 without a province filter",
+    "labels": "ink chips to zoom 9, by the rule of mapFocusContract.labels",
+    "unknown": "2 listings name no province: in the national list and table, labelled “ยังไม่ระบุจังหวัด”, in no province total"
+  },
+  "pictogramContract": {
+    "file": "assets/icons/material-pictogram-300.woff2",
+    "sha256": "0e68b6b0207bf62a5c592dba7dfb5149dceb951e5548c931289192cb1244f52b",
+    "glyphs": [
+      "area",
+      "province",
+      "segment",
+      "venue",
+      "maps",
+      "building",
+      "rail",
+      "distance",
+      "date",
+      "rank",
+      "dataset",
+      "construction",
+      "ai",
+      "streetview",
+      "elevation"
+    ],
+    "reads": {
+      "all": "dataset (U+F20E)",
+      "listed": "maps (U+E0C8)",
+      "review": "dataset (U+F20E)"
+    },
+    "rule": "decorative (aria-hidden); the text carries the meaning; no star; the subset is the demo family’s, byte for byte"
+  },
+  "panel": {
+    "modes": [
+      "overview",
+      "area",
+      "station",
+      "building",
+      "place"
+    ],
+    "actions": [
+      "select-area",
+      "select-place",
+      "select-building",
+      "select-station",
+      "select-province",
+      "filter-group",
+      "filter-type",
+      "set-metric",
+      "back",
+      "explore-top",
+      "clear-focus",
+      "open-charts",
+      "open-table",
+      "clear-filter",
+      "leave-area"
+    ],
+    "models": {
+      "overview": "js/profile-model.js#buildOverview",
+      "area": "buildAreaProfile",
+      "station": "buildStationProfile",
+      "building": "buildBuildingProfile",
+      "place": "buildPlaceDetail (+ nearbyOf)"
+    },
+    "provenance": "exactly one line per view: dataset · source (the research register and each listing’s own source; + the point sources, CityMETER Transit, the venue registry and the trend file when the view shows them) · date (sources checked · master read) · boundary, and “วิธีนับ”",
+    "phoneSheet": "56dvh bottom sheet, sticky close; in the listing, building, station and area modes the dataset heading is visually hidden (kept for screen readers) and the search form is off — the filter chips stay"
+  },
+  "data": {
+    "file": "data/arts-edutainment.json",
+    "report": "data/build-report.json",
+    "rows": 1307,
+    "kinds": {
+      "listed": 88,
+      "review": 1219
+    },
+    "counts": {
+      "masterRows": 2902,
+      "withheld": 1595,
+      "added": 1208,
+      "notAdded": 99,
+      "pointOwn": 47,
+      "pointRaw": 862,
+      "pointVenue": 38,
+      "noPoint": 360,
+      "provinces": 76,
+      "districts": 320,
+      "provincesListed": 30,
+      "districtsListed": 36
+    },
+    "registryId": "research.TH.arts_edutainment",
+    "exportSha256": "85db4dfd3ada8e801088627adc2f2141bfa02992818c4b0ea02ce95487f1a47b",
+    "sourcesCheckedOn": "2026-11-08",
+    "readOn": "2026-12-24",
+    "builtOn": "2026-12-25",
+    "stations": 301,
+    "groups": 6,
+    "types": 15,
+    "reasons": 10,
+    "method": "DATA_METHOD.md",
+    "build": "scripts/build-data.py with scripts/dataset.json"
+  },
+  "visualSystem": {
+    "lds": "Landometer-Design-System-v0.9.7.md (standalone-0.9.7-r1, v0.9.7-owner.1, color-srgb-10, sha256 d3085cbc…96)",
+    "locationIntelligence": "Location-Intelligence-Profile-for-LDS-v0.9.7.md (location-intelligence-profile-lds-0.9.7-r1, sha256 5d485604…3c): read, no measure applied (a count of listings is not a capacity); li.supply parity kept",
+    "parity": "scripts/check-lds-parity.mjs — 124 checks (handoff/VERIFICATION.md)",
+    "themes": "light and dark; analytical HEX identical on both",
+    "fonts": "Bai Jamjuree · IBM Plex Sans Thai Looped · Arvo · JetBrains Mono (assets/lds/build-kit)"
+  },
+  "invariants": [
+    {
+      "id": "A1",
+      "rule": "the headline gives both numbers — the listings of the register and how many pass its count rule — and never says the country has a number of places"
+    },
+    {
+      "id": "A2",
+      "rule": "every listing says its status in words; a listing that waits says every reason the master records"
+    },
+    {
+      "id": "A3",
+      "rule": "no listing is called open, verified, official or current; passing the count rule is a status in the register, not a field verification"
+    },
+    {
+      "id": "A4",
+      "rule": "an area total, a rank, a map colour and the first finding add a listing once; a listing linked by id to another published listing is visible under that label and is never added"
+    },
+    {
+      "id": "A5",
+      "rule": "the three reads are one register: listed + review = all; they are never added together"
+    },
+    {
+      "id": "A6",
+      "rule": "joins are by id only; nothing is joined, merged or removed by a name, a distance or a near spelling"
+    },
+    {
+      "id": "A7",
+      "rule": "membership is the district under the point at build time (row.admin); the province is always the source’s; never re-assigned on screen"
+    },
+    {
+      "id": "A8",
+      "rule": "an unverified position is drawn as the open cue with the words; building camera, building join and Street View only at a selected reference point; a venue’s point is a reference, never the listing’s position"
+    },
+    {
+      "id": "A9",
+      "rule": "missing is never 0: an area without a listing is no_data and gets no map label unless it is the selected area; a listing without a point is in its province and in no district"
+    },
+    {
+      "id": "A10",
+      "rule": "rows with rights conditions are in no file: no id, name, link or point; only their number"
+    },
+    {
+      "id": "A11",
+      "rule": "a listing carries minimal facts only: no telephone, address, e-mail, LINE account, account handle, personal name, description, note, profile or review text — in the text of a link either"
+    },
+    {
+      "id": "A12",
+      "rule": "distances are straight lines; never routes, travel times or catchments; no visitor, sales, capacity, popularity, rating or demand claim anywhere on screen"
+    },
+    {
+      "id": "A13",
+      "rule": "one provenance line per panel view: dataset · source · date · boundary + วิธีนับ"
+    },
+    {
+      "id": "A14",
+      "rule": "colour scales use all 41 LDS samples; the same HEX on both themes; no opacity on a data colour; no star; no decorative bracket or coloured left rail"
+    },
+    {
+      "id": "A15",
+      "rule": "secondary items (credits, counters, badges) never cover the content"
+    }
+  ],
+  "chartContracts": [
+    {
+      "viewKey": "areas",
+      "title": "จังหวัด · เขต/อำเภอ",
+      "question": "พื้นที่ไหนมีรายการมากที่สุด",
+      "encoding": "bars in the map’s ramp colour, top 20 of every ranked area; provinces for the country, the districts of a province inside it",
+      "metric": "added listings of the read",
+      "scope": "scopeRows"
+    },
+    {
+      "viewKey": "mix",
+      "title": "ประเภท",
+      "question": "พื้นที่ที่มีมากเป็นประเภทใด",
+      "encoding": "matrix of the top 12 areas × the six groups, equal cells, 41-sample ramp over the cells; an empty cell is “–” (no listing yet), never a zero",
+      "metric": "added listings per cell",
+      "scope": "scopeRows"
+    },
+    {
+      "viewKey": "types",
+      "title": "ประเภทย่อย · เหตุที่รอตรวจ",
+      "question": "รายการเป็นประเภทย่อยใด · ในการอ่านรอตรวจ: รอเพราะเหตุใด",
+      "encoding": "bars in one neutral fill; a listing can carry several reasons",
+      "metric": "added listings per category; every waiting listing per reason",
+      "scope": "scopeRows (categories) · scopeAll (reasons)"
+    }
+  ],
+  "delivery": {
+    "site": "not published at the date of this document; prepared for GitHub Pages from main /root at https://montri-th.github.io/artsedutainment/",
+    "handoff": "dist/CityMETER-ArtsEdutainment-Developer-Handoff.zip (START_HERE.md, RELEASE_RECEIPT.json, evidence/, source/)",
+    "liveCheck": "npm run verify:live (after publishing)",
+    "cacheTag": "?v=20261225-r1 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; bump it with package.json version (tests/release.test.js)"
+  },
+  "namesContract": {
+    "th": "the name as the source writes it (a telephone number or a street address a source wrote into a name is removed)",
+    "en": "the page’s English comes from the Thai dictionary; a listing’s name stays as the source writes it",
+    "places": "the place a listing says it stands in, as written, without an address or a link; left out when it would name a withheld row"
+  }
+}

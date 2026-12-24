@@ -1,0 +1,42 @@
+# CityMETER · Arts and Edutainment
+
+> Listings of museums, galleries, science and learning centres, zoos, aquariums, botanic gardens and cultural shows in Thailand as sources name them in the CityMETER research register, by province and district (เขต/อำเภอ). Every listing carries its status in the register: it passes the register’s count rule, or it waits for a check and says why. A Landometer CityMETER demo, release 0.1.0 (2026-12-25). Research master read 2026-12-24; its sources were checked 2026-11-08. A research register, not a national census.
+
+What one figure means:
+- listing (รายการ) = one row of the research master: a place or a part of a place as a source names it. A source observation: not a field-verified place, and not a statement that a place is open today.
+- the two numbers of the first screen = every listing of the register (1,307) and the listings that pass its count rule (88); the other 1,219 wait for a check. Never “Thailand has N places”.
+- passes the count rule = the master’s own rule: one count per independently visitable place that its own primary source lists, within the scope the master has accepted. Not a field verification.
+- waits for a check = the master holds the row, with one or more reasons (public visiting not settled, listed by a directory only, possible duplicate or address conflict, part of another place, identity under review, outside the counted scope, planned, historical record, reported closed, province not given).
+- area totals = a listing is added once; 99 listings linked by id to another published listing (a possible duplicate 82, a part 15, a network’s entry 2) stay visible and are not added (1,208 added).
+- one place can be listed more than once: the master pairs only some possible duplicates and the page never removes one by a name or a distance. A count of listings is not a count of places.
+- point = a reference point the register selected (47, filled symbol), the reference point of the retail venue the listing stands in (38, filled symbol, never the listing’s own position), or a position a source directory publishes that the register has not checked (862, open symbol, “position not verified”). 360 listings have no point. No point is an entrance.
+- districts = CityMETER production districts under the listing’s point, decided at build time; the master itself has not checked districts; the province is always the source’s.
+- a province or a district without a listing = not covered yet, never a measured zero.
+- a source named without a link = the address of that page carries contact details (a telephone number or a LINE account; 2 listings), so only the site’s name is given.
+- distances = straight lines between points, not routes, travel times or catchments.
+- the area’s context = registered population by month from CityMETER · Administrative Area: people registered at an address, never visitors or an audience.
+
+Snapshot (release 0.1.0; fixtures, recompute from data):
+- 2,902 rows in the master: 1,307 published listings (88 pass the count rule, 1,219 wait) and 1,595 rows withheld for a rights condition (published in no form).
+- 25% of Bangkok’s 255 listings are in Phra Nakhon (25), Samphanthawong (20) and Pathum Wan (18); 18 of those 63 are within 500 m of an operating rail station, against 30 of 128 listings with a point in the rest of Bangkok; outside Bangkok, Mueang Chiang Mai holds 27.
+- Listings that pass the count rule: 6 of Bangkok’s 21 are in Pathum Wan; 30 provinces and 36 districts hold one.
+- 76 of 77 provinces and 320 of 928 districts hold a listing.
+
+Deep links (https://montri-th.github.io/artsedutainment/ once published; the shared CityMETER address grammar):
+- ?m=listed | ?m=review — read the listings that pass the count rule, or the listings that wait, instead of every listing
+- ?at={province} | ?at={province}/D/{district} — e.g. BKK, CMI, BKK/D/1007 (production codes)
+- ?f.group={group id} · ?f.type={category id, or a reason id in the review read} · ?f.search={text}
+- ?e=place:{id} | ?e=station:{CityMETER Transit station id}
+- ?view={areas|mix|types} · ?lang=en
+
+Data and method:
+- Product statement: PRODUCT_STATEMENT.md — users, problem, claim boundary
+- Data and method: DATA_METHOD.md — sources, the count rule, what a total adds, points, rights, limits
+- Dataset: data/arts-edutainment.json — columnar rows + dictionaries + provenance (meta); data/build-report.json — what the build counted and left out
+- Developer handoff: handoff/START_HERE.md
+
+Map reading: one symbol per listing with a point, one size; colour and shape = the listing’s group (art circle, history square, science triangle, zoos and gardens diamond, learning cross, shows plus); an open symbol = position not verified. Choosing a listing with a selected reference point opens a two-point perspective of the drawn building under its point — a camera choice, not a claim that the listing is in it.
+
+Ask Google: every view links to a Google Search for the question of the view. Google’s answers are not CityMETER data and are never copied into it.
+
+Do not claim from this data: that Thailand has this number of museums or learning places, that a listing is open, verified, official or current, visitor numbers, ticket sales, capacity, quality, popularity, ratings, demand, walking time, catchments, or that a district without a listing has no such place.

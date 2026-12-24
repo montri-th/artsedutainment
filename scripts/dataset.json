@@ -1,0 +1,470 @@
+{
+ "registryId": "research.TH.arts_edutainment",
+ "datasetKey": "artsEdutainment",
+ "productId": "citymeter-arts-edutainment",
+ "datasetName": "CityMETER Arts and Edutainment",
+ "nameEn": "Arts and Edutainment",
+ "nameTh": "ศิลปะและแหล่งเรียนรู้",
+ "group": "Living",
+ "masterTitle": "CityMETER Arts and Edutainment Thailand — Research Master",
+ "asOf": "2026-11-08",
+ "tabs": {
+  "stores": "02_STORES",
+  "counted": "MCP_COUNT_VIEW",
+  "held": "MCP_DECISIONS",
+  "sources": "14_SOURCES",
+  "observations": "17_SOURCE_OBSERVATIONS",
+  "venueLinks": "20_VENUE_LINKS",
+  "closed": "09_CLOSED_STORES",
+  "policy": "MCP_SPATIAL_POLICY",
+  "merge": "18_MERGE_REVIEW"
+ },
+ "id": {
+  "store": "outlet_id",
+  "counted": "id",
+  "held": "id",
+  "closed": "outlet_id"
+ },
+ "counted": {
+  "count_eligibility": [
+   "eligible_bounded_source_listed_metric"
+  ],
+  "status": [
+   "source_listed"
+  ]
+ },
+ "held": {
+  "disposition": [
+   "held"
+  ]
+ },
+ "reasonColumn": "reason_codes",
+ "rolePrefix": "non_independent_or_unsettled_count_role:",
+ "restricted": {
+  "about": "Rows that carry material of a source with rights conditions are not published in any form: not counted, not listed, not named.",
+  "sourceTypes": [
+   "sac_retained_snapshot"
+  ],
+  "sourceKinds": [
+   "sac_retained_snapshot"
+  ],
+  "reasonCodes": [
+   "restricted_SAC_material_excluded_from_projection"
+  ],
+  "hosts": [
+   "sac.or.th"
+  ]
+ },
+ "groups": [
+  {
+   "id": "history",
+   "th": "ประวัติศาสตร์ วัฒนธรรม และพิพิธภัณฑ์เฉพาะทาง",
+   "short": "ประวัติศาสตร์และวัฒนธรรม",
+   "en": "History, culture and specialist museums",
+   "shortEn": "History and culture",
+   "segments": [
+    "history_culture_community",
+    "specialist_collection",
+    "medical_anatomy"
+   ]
+  },
+  {
+   "id": "art",
+   "th": "ศิลปะและการออกแบบ",
+   "short": "ศิลปะและการออกแบบ",
+   "en": "Art and design",
+   "shortEn": "Art and design",
+   "segments": [
+    "art_gallery",
+    "design_creativity",
+    "arts_education_studio"
+   ]
+  },
+  {
+   "id": "science",
+   "th": "วิทยาศาสตร์ ธรรมชาติวิทยา และดาราศาสตร์",
+   "short": "วิทยาศาสตร์",
+   "en": "Science, natural history and astronomy",
+   "shortEn": "Science",
+   "segments": [
+    "science_technology",
+    "natural_history_earth",
+    "astronomy_space"
+   ]
+  },
+  {
+   "id": "nature",
+   "th": "สวนสัตว์ สถานแสดงพันธุ์สัตว์น้ำ และสวนพฤกษศาสตร์",
+   "short": "สัตว์และพฤกษศาสตร์",
+   "en": "Zoos, aquariums and botanic gardens",
+   "shortEn": "Zoos and gardens",
+   "segments": [
+    "zoo_wildlife",
+    "aquarium_marine",
+    "botanical_learning"
+   ]
+  },
+  {
+   "id": "learning",
+   "th": "อุทยานการเรียนรู้และพิพิธภัณฑ์เด็ก",
+   "short": "แหล่งเรียนรู้",
+   "en": "Learning parks and children’s museums",
+   "shortEn": "Learning parks",
+   "segments": [
+    "living_library",
+    "children_discovery"
+   ]
+  },
+  {
+   "id": "show",
+   "th": "การแสดงวัฒนธรรม",
+   "short": "การแสดงวัฒนธรรม",
+   "en": "Cultural shows",
+   "shortEn": "Cultural shows",
+   "segments": [
+    "entertainment_cross_reference"
+   ]
+  }
+ ],
+ "types": [
+  {
+   "id": "history_culture_community",
+   "th": "ประวัติศาสตร์ วัฒนธรรม ชุมชน",
+   "en": "History, culture and community"
+  },
+  {
+   "id": "specialist_collection",
+   "th": "พิพิธภัณฑ์เฉพาะทางและคอลเลกชัน",
+   "en": "Specialist museums and collections"
+  },
+  {
+   "id": "medical_anatomy",
+   "th": "การแพทย์และกายวิภาค",
+   "en": "Medicine and anatomy"
+  },
+  {
+   "id": "art_gallery",
+   "th": "ศิลปะ หอศิลป์ แกลเลอรี",
+   "en": "Art museums and galleries"
+  },
+  {
+   "id": "design_creativity",
+   "th": "การออกแบบและเศรษฐกิจสร้างสรรค์",
+   "en": "Design and creative economy"
+  },
+  {
+   "id": "arts_education_studio",
+   "th": "สตูดิโอสอนศิลปะ",
+   "en": "Art education studios"
+  },
+  {
+   "id": "science_technology",
+   "th": "วิทยาศาสตร์ เทคโนโลยี พลังงาน",
+   "en": "Science, technology and energy"
+  },
+  {
+   "id": "natural_history_earth",
+   "th": "ธรรมชาติวิทยาและธรณีวิทยา",
+   "en": "Natural history and geology"
+  },
+  {
+   "id": "astronomy_space",
+   "th": "ดาราศาสตร์และอวกาศ",
+   "en": "Astronomy and space"
+  },
+  {
+   "id": "zoo_wildlife",
+   "th": "สวนสัตว์ สัตว์ป่า ช้าง",
+   "en": "Zoos, wildlife and elephants"
+  },
+  {
+   "id": "aquarium_marine",
+   "th": "อควาเรียมและการเรียนรู้ทางทะเล",
+   "en": "Aquariums and marine learning"
+  },
+  {
+   "id": "botanical_learning",
+   "th": "สวนพฤกษศาสตร์และการเรียนรู้ธรรมชาติ",
+   "en": "Botanic gardens and nature learning"
+  },
+  {
+   "id": "living_library",
+   "th": "อุทยานการเรียนรู้และห้องสมุดมีชีวิต",
+   "en": "Learning parks and living libraries"
+  },
+  {
+   "id": "children_discovery",
+   "th": "พิพิธภัณฑ์เด็ก",
+   "en": "Children’s museums"
+  },
+  {
+   "id": "entertainment_cross_reference",
+   "th": "การแสดงวัฒนธรรมและธีมพาร์ก",
+   "en": "Cultural shows and theme destinations"
+  }
+ ],
+ "reviewReasons": [
+  {
+   "id": "closed",
+   "th": "แหล่งระบุว่าปิดหรือปิดชั่วคราว",
+   "en": "Reported closed or temporarily closed",
+   "codes": [],
+   "roles": []
+  },
+  {
+   "id": "duplicate",
+   "th": "อาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน",
+   "en": "Possible duplicate or address conflict",
+   "codes": [
+    "unresolved_duplicate_or_address_conflict"
+   ],
+   "roles": []
+  },
+  {
+   "id": "planned",
+   "th": "โครงการหรือยังไม่เปิด",
+   "en": "Planned or not yet open",
+   "codes": [],
+   "roles": [
+    "pipeline",
+    "planned_visit_site_not_in_current_active_count",
+    "planned_site_not_counted",
+    "planned_or_identity_review_site_not_counted"
+   ]
+  },
+  {
+   "id": "historical",
+   "th": "บันทึกย้อนหลัง ไม่นับเป็นสถานที่ของวันนี้",
+   "en": "Historical record",
+   "codes": [
+    "not_current_site_count"
+   ],
+   "roles": [
+    "historical_network_identity_review",
+    "historical_art_space_in_hotel_current_site_unverified",
+    "historical_site_not_counted",
+    "historic_site_access_review_not_counted"
+   ]
+  },
+  {
+   "id": "component",
+   "th": "เป็นส่วนหนึ่งหรือจุดบริการในสถานที่อื่น",
+   "en": "Part of, or a service point inside, another place",
+   "codes": [
+    "possible_overlap_with_museum_master"
+   ],
+   "roles": [
+    "hosted_partner_service_point",
+    "municipal_or_partner_site",
+    "named_institutional_partner_learning_point",
+    "hosted_art_learning_place_candidate_non_additive_to_host_site",
+    "museum_facility_on_shared_campus",
+    "component_non_additive",
+    "component",
+    "host_site_with_multiple_exhibit_components",
+    "hosted_venue",
+    "component_non_additive_to_Hatch_Dome_and_Asiatique_campus",
+    "distinct_museum_facility_in_heritage_precinct",
+    "membership_partner_point",
+    "distinct_museum_facility_in_shared_precinct",
+    "campus",
+    "destination_network_seed_not_counted",
+    "cross_reference_existing_dataset_non_additive",
+    "distinct_gallery_in_host_venue",
+    "host_site_with_multiple_buildings",
+    "separate_youth_unit",
+    "partner_site",
+    "independently_ticketed_component_non_additive",
+    "hosted_art_gallery_component_non_additive"
+   ]
+  },
+  {
+   "id": "scope",
+   "th": "อยู่นอกขอบเขตที่นับ",
+   "en": "Outside the counted scope",
+   "codes": [
+    "scope_not_accepted_for_metric"
+   ],
+   "roles": []
+  },
+  {
+   "id": "province",
+   "th": "แหล่งยังไม่ระบุจังหวัด",
+   "en": "Province not given by the source",
+   "codes": [
+    "province_not_source_established"
+   ],
+   "roles": []
+  },
+  {
+   "id": "directory",
+   "th": "มีในสารบบเท่านั้น ยังไม่มีแหล่งหลักยืนยัน",
+   "en": "Listed by a directory only",
+   "codes": [
+    "primary_row_uses_directory_or_restricted_copy"
+   ],
+   "roles": [
+    "source_site_candidate"
+   ]
+  },
+  {
+   "id": "access",
+   "th": "ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป",
+   "en": "Public visiting not settled",
+   "codes": [
+    "public_visit_access_unsettled"
+   ],
+   "roles": [
+    "public_access_review_site_not_counted",
+    "programme_site_access_unresolved",
+    "non_visit_facility_not_counted",
+    "research_site",
+    "research_facility_access_pending",
+    "seasonal_exhibition_public_access_review",
+    "independent_satellite_programme_site_visit_access_unverified"
+   ]
+  },
+  {
+   "id": "identity",
+   "th": "รอตรวจตัวตนหรือการเปิดบริการ",
+   "en": "Identity or operation under review",
+   "codes": [
+    "operation_or_identity_specific_hold"
+   ],
+   "roles": [
+    "partner_project_site_identity_pending",
+    "camp_identity_meetingpoint_relation_pending",
+    "independent_gallery_candidate_exact_address_unverified",
+    "independent_gallery_location_candidate_not_field_verified"
+   ]
+  }
+ ],
+ "point": {
+  "own": [
+   {
+    "geometry_status": [
+     "osm_element_matched"
+    ],
+    "geometry_role": [
+     "osm_site_reference_point_not_entrance"
+    ]
+   },
+   {
+    "geometry_status": [
+     "address_point_matched"
+    ],
+    "geometry_role": [
+     "address_building_reference_point_not_entrance"
+    ]
+   }
+  ],
+  "raw": {
+   "about": "A point the source directory publishes for the row and the master keeps as evidence without having selected or checked it: drawn as “position not verified”.",
+   "draw": true,
+   "lat": "raw_source_latitude",
+   "lon": "raw_source_longitude",
+   "ref": "coordinate_source_url",
+   "rules": [
+    {
+     "geometry_status": [
+      "raw_source_only"
+     ],
+     "geometry_role": [
+      "directory_provider_point_unselected"
+     ],
+     "map_audit_status": [
+      "not_audited"
+     ]
+    }
+   ]
+  },
+  "rejected": {
+   "about": "A point the master marks as wrong: never drawn.",
+   "rules": [
+    {
+     "geometry_status": [
+      "invalid_provider_coordinate_retained_for_repair"
+     ]
+    }
+   ]
+  },
+  "none": {
+   "about": "No point is recorded for the row.",
+   "rules": [
+    {
+     "geometry_status": [
+      "not_collected"
+     ],
+     "geometry_role": [
+      "not_collected",
+      "unselected"
+     ]
+    }
+   ]
+  },
+  "venue": {
+   "id": "common_retail_venue_ids",
+   "status": "common_retail_venue_link_status",
+   "method": "host_join_method",
+   "ok": [
+    "same_entity_cross_dataset_not_tenant",
+    "identity_supported_direct_named_host",
+    "identity_supported_floor_conflict_held",
+    "accepted_parent_complex_only_building_precision_held",
+    "identity_supported_ancestor_host_component_non_additive"
+   ],
+   "methodOk": [
+    "explicit_source_host_scope_plus_current_canonical_registry"
+   ],
+   "for": "all",
+   "about": "The reference point of the CityMETER retail venue a row stands in, when the master confirmed the link by id with one of the statuses below (the statuses of the rows its readiness note of 2026-11-29 calls host-venue linked). A reference, never the row’s own position; used only when the row has no point of its own."
+  },
+  "borderToleranceM": 2000
+ },
+ "district": {
+  "nearM": 1500
+ },
+ "rail": {
+  "maxM": 2000
+ },
+ "grain": "one row of the research master (02_STORES): a listing — a place or a part of a place as a source names it (an art museum, a gallery, a museum, a learning centre, a science centre, a zoo, an aquarium, a botanic garden or a cultural show); a source observation, not a field-verified place open today",
+ "countRuleTh": "นับหนึ่งรายการต่อสถานที่เข้าชมอิสระที่แหล่งหลักของสถานที่นั้นระบุ ในขอบเขตที่ทะเบียนวิจัยรับไว้ (รายการที่ทะเบียนจัดว่านับได้) ไม่นับคู่ที่อาจซ้ำหรือที่อยู่ขัดกัน บันทึกย้อนหลัง โครงการ ส่วนประกอบของสถานที่อื่น จุดบริการของเครือข่าย รายการที่มีแต่ในสารบบ และไม่เผยแพร่รายการจากแหล่งที่มีเงื่อนไขสิทธิ์",
+ "countRuleEn": "One count per independently visitable place that its own primary source lists, within the scope the research master has accepted (the rows the master marks as countable). Possible duplicates and address conflicts, historical records, projects, components of another place, network service points and directory-only listings are not counted, and rows from a source with rights conditions are not published at all.",
+ "limitations": [
+  "A research register of source observations: not a national census and not a list of places open today. A listing is what a source names, never a field-verified place.",
+  "Only the listings that pass the register’s count rule are the register’s own count; the others wait for a check and say why.",
+  "A province or a group without a listing is not covered yet; it is never a measured zero.",
+  "The province is the one the source names. The district is the one that holds the listing’s point on the CityMETER production outline, decided here at build time; the research master itself has not checked districts.",
+  "A filled symbol stands on a reference point the register selected (an OpenStreetMap element it matched) or on the reference point of the retail venue the listing stands in; an open symbol stands on a position a source directory publishes and the register has not checked. None is an entrance.",
+  "Presence is not visitors, ticket sales, capacity, quality or demand.",
+  "Distances to rail stations are straight lines between points: not routes, travel times or catchments."
+ ],
+ "relations": {
+  "about": "Rows the master links to another row by id. A linked row stays visible under that label and is not added into an area total: it would count one place twice.",
+  "duplicate": {
+   "left": "left_outlet_id",
+   "right": "right_outlet_id",
+   "column": "status",
+   "status": [
+    "held_not_merged"
+   ],
+   "rule": "the rows of the pairs are grouped by id; in a group the row the pairs are matched against (right) stands for the place when it is published, else the first published row in the master’s order; every other published row of the group is a possible duplicate of it"
+  },
+  "parent": {
+   "column": "parent_site_candidate_id",
+   "site": "site_candidate_id",
+   "rule": "a row whose parent site is another published row is a part of it; when the part passes the count rule and the parent does not, the parent is the entry of a network whose sites are listed themselves, and the parent is the one left out of the totals"
+  }
+ },
+ "statuses": {
+  "listed": {
+   "th": "ผ่านกติกานับของทะเบียน",
+   "en": "Passes the register’s count rule"
+  },
+  "review": {
+   "th": "รอตรวจ",
+   "en": "Waits for a check"
+  }
+ },
+ "showAll": "Every publishable listing is shown, with its status in the register (passes the count rule, or waits for a check with the reason), and every point the register records is drawn, an unchecked one as “position not verified”: at the owner’s request (2026-12-24)."
+}

@@ -1,0 +1,544 @@
+{
+ "builtOn": "2026-12-25",
+ "readOn": "2026-12-24",
+ "masterExportSha256": "85db4dfd3ada8e801088627adc2f2141bfa02992818c4b0ea02ce95487f1a47b",
+ "masterRows": 2902,
+ "rows": 1307,
+ "listed": 88,
+ "review": 1219,
+ "totals": {
+  "rows": 1307,
+  "passCountRule": 88,
+  "waiting": 1219,
+  "added": 1208,
+  "addedInProvince": 1206,
+  "notAdded": {
+   "duplicate": 82,
+   "part": 15,
+   "network": 2
+  },
+  "withoutProvince": 2,
+  "rule": "an area total adds every listing with a province once; a possible duplicate of another published row, a part of another published row and the entry of a network whose sites are listed themselves stay visible and are not added"
+ },
+ "withheld": {
+  "rows": 1595,
+  "markedByMaster": 1590,
+  "byLinkOnly": 5,
+  "markers": {
+   "source_kind": 1590,
+   "hold_reason": 1590,
+   "observation_kind": 1590,
+   "link_on_host": 1595,
+   "source_type": 1590
+  }
+ },
+ "relations": {
+  "duplicateGroups": {
+   "1 published · 1 withheld": 321,
+   "2 published · 1 withheld": 37,
+   "2 published · 0 withheld": 45,
+   "0 published · 2 withheld": 4
+  },
+  "parents": {
+   "part of a published row": 15,
+   "parent not published": 1,
+   "network entry of a counted row": 3
+  },
+  "rows": {
+   "duplicate": 82,
+   "part": 15,
+   "network": 2
+  }
+ },
+ "counts": {
+  "admin:listed": {
+   "point": 54,
+   "province": 34
+  },
+  "admin:review": {
+   "province": 326,
+   "point": 891,
+   "near": 2
+  },
+  "group:listed": {
+   "art": 21,
+   "history": 12,
+   "science": 17,
+   "learning": 1,
+   "nature": 34,
+   "show": 3
+  },
+  "group:review": {
+   "history": 792,
+   "art": 172,
+   "nature": 70,
+   "science": 110,
+   "learning": 73,
+   "show": 2
+  },
+  "kind": {
+   "review": 1219,
+   "listed": 88
+  },
+  "placed:listed": {
+   "own": 47,
+   "none": 34,
+   "venue": 6,
+   "raw": 1
+  },
+  "placed:review": {
+   "none": 326,
+   "raw": 861,
+   "venue": 32
+  },
+  "pointStatus:listed": {
+   "osm_element_matched": 46,
+   "not_collected": 40,
+   "raw_source_only": 1,
+   "address_point_matched": 1
+  },
+  "pointStatus:review": {
+   "not_collected": 352,
+   "raw_source_only": 866,
+   "invalid_provider_coordinate_retained_for_repair": 1
+  },
+  "province:listed": {
+   "BKK": 21,
+   "CMI": 5,
+   "NMA": 3,
+   "SKA": 5,
+   "PKN": 2,
+   "KKN": 4,
+   "CBI": 7,
+   "AYA": 2,
+   "TRG": 1,
+   "PTN": 1,
+   "RYG": 2,
+   "PTE": 1,
+   "SNI": 5,
+   "PKT": 12,
+   "UBN": 1,
+   "PLK": 2,
+   "PRE": 1,
+   "SSK": 1,
+   "UTT": 1,
+   "LPG": 1,
+   "MSN": 1,
+   "NST": 1,
+   "SPK": 1,
+   "NKI": 1,
+   "STI": 1,
+   "PBI": 1,
+   "PYO": 1,
+   "SNK": 1,
+   "STN": 1,
+   "NSN": 1
+  },
+  "province:review": {
+   "BKK": 248,
+   "RBR": 14,
+   "PBI": 6,
+   "SPB": 19,
+   "AYA": 23,
+   "SBR": 7,
+   "NYK": 9,
+   "LRI": 21,
+   "CNT": 6,
+   "CTI": 17,
+   "STI": 9,
+   "KPT": 8,
+   "PLK": 18,
+   "CMI": 83,
+   "CRI": 35,
+   "LPN": 10,
+   "NAN": 8,
+   "KKN": 29,
+   "UDN": 12,
+   "UBN": 17,
+   "RET": 11,
+   "NMA": 41,
+   "SRN": 10,
+   "SKA": 35,
+   "STN": 5,
+   "NST": 12,
+   "SNI": 12,
+   "CPN": 6,
+   "PKT": 20,
+   "SPK": 14,
+   "NPT": 40,
+   "CBI": 47,
+   "PTE": 36,
+   "LPG": 20,
+   "PKN": 10,
+   "NSN": 14,
+   "SKN": 9,
+   "SKW": 4,
+   "NPM": 10,
+   "KRI": 13,
+   "YLA": 8,
+   "NWT": 5,
+   "CCO": 11,
+   "KSN": 10,
+   "PTN": 9,
+   "SNK": 17,
+   "KBI": 7,
+   "NKI": 4,
+   "NBI": 16,
+   "SSK": 10,
+   "MKM": 8,
+   "UTT": 7,
+   "PRE": 10,
+   "PYO": 13,
+   "RYG": 10,
+   "PRI": 7,
+   "MSN": 6,
+   "BRM": 5,
+   "LEI": 8,
+   "TRT": 5,
+   "ATG": 10,
+   "PCT": 5,
+   "PNA": 7,
+   "TRG": 5,
+   "NBP": 2,
+   "SKM": 5,
+   "PNB": 4,
+   "SRI": 5,
+   "PLG": 2,
+   "RNG": 2,
+   "TAK": 5,
+   "UTI": 6,
+   "MDH": 2,
+   "CPM": 4,
+   "YST": 8,
+   "ACR": 1
+  },
+  "province:total": {
+   "BKK": 255,
+   "RBR": 14,
+   "PBI": 6,
+   "SPB": 17,
+   "AYA": 25,
+   "SBR": 6,
+   "NYK": 9,
+   "LRI": 20,
+   "CNT": 5,
+   "CTI": 16,
+   "STI": 10,
+   "KPT": 7,
+   "PLK": 18,
+   "CMI": 81,
+   "CRI": 33,
+   "LPN": 9,
+   "NAN": 8,
+   "KKN": 29,
+   "UDN": 10,
+   "UBN": 15,
+   "RET": 9,
+   "NMA": 40,
+   "SRN": 10,
+   "SKA": 36,
+   "STN": 6,
+   "NST": 12,
+   "SNI": 15,
+   "CPN": 5,
+   "PKT": 31,
+   "SPK": 14,
+   "NPT": 38,
+   "CBI": 41,
+   "PTE": 32,
+   "LPG": 18,
+   "PKN": 12,
+   "NSN": 14,
+   "SKN": 7,
+   "SKW": 3,
+   "NPM": 9,
+   "TRG": 6,
+   "KRI": 11,
+   "YLA": 7,
+   "NWT": 4,
+   "PTN": 9,
+   "CCO": 9,
+   "KSN": 9,
+   "RYG": 11,
+   "PRE": 11,
+   "SSK": 10,
+   "UTT": 8,
+   "SNK": 18,
+   "KBI": 7,
+   "NKI": 5,
+   "NBI": 15,
+   "MSN": 7,
+   "MKM": 8,
+   "PYO": 14,
+   "PRI": 7,
+   "BRM": 5,
+   "LEI": 8,
+   "TRT": 5,
+   "ATG": 10,
+   "PCT": 4,
+   "PNA": 7,
+   "NBP": 2,
+   "SKM": 5,
+   "PNB": 4,
+   "SRI": 5,
+   "PLG": 2,
+   "RNG": 2,
+   "TAK": 5,
+   "UTI": 6,
+   "MDH": 2,
+   "CPM": 4,
+   "YST": 8,
+   "ACR": 1
+  },
+  "rail:own": {
+   "listed": 15
+  },
+  "rail:raw": {
+   "review": 152
+  },
+  "rail:venue": {
+   "listed": 4,
+   "review": 21
+  },
+  "reasonCodes": {
+   "unresolved_duplicate_or_address_conflict": 485,
+   "public_visit_access_unsettled": 987,
+   "non_independent_or_unsettled_count_role:distinct_museum_facility_in_shared_precinct": 2,
+   "non_independent_or_unsettled_count_role:museum_facility_on_shared_campus": 18,
+   "operation_or_identity_specific_hold": 58,
+   "non_independent_or_unsettled_count_role:host_site_with_multiple_exhibit_components": 3,
+   "non_independent_or_unsettled_count_role:distinct_museum_facility_in_heritage_precinct": 3,
+   "primary_row_uses_directory_or_restricted_copy": 832,
+   "non_independent_or_unsettled_count_role:historical_art_space_in_hotel_current_site_unverified": 1,
+   "scope_not_accepted_for_metric": 32,
+   "non_independent_or_unsettled_count_role:programme_site_access_unresolved": 1,
+   "non_independent_or_unsettled_count_role:non_visit_facility_not_counted": 1,
+   "non_independent_or_unsettled_count_role:distinct_gallery_in_host_venue": 1,
+   "non_independent_or_unsettled_count_role:planned_visit_site_not_in_current_active_count": 1,
+   "non_independent_or_unsettled_count_role:host_site_with_multiple_buildings": 1,
+   "non_independent_or_unsettled_count_role:historical_site_not_counted": 1,
+   "non_independent_or_unsettled_count_role:component": 11,
+   "non_independent_or_unsettled_count_role:hosted_venue": 4,
+   "non_independent_or_unsettled_count_role:separate_youth_unit": 1,
+   "non_independent_or_unsettled_count_role:campus": 2,
+   "non_independent_or_unsettled_count_role:pipeline": 15,
+   "non_independent_or_unsettled_count_role:research_site": 1,
+   "non_independent_or_unsettled_count_role:partner_site": 1,
+   "non_independent_or_unsettled_count_role:municipal_or_partner_site": 29,
+   "non_independent_or_unsettled_count_role:hosted_partner_service_point": 59,
+   "non_independent_or_unsettled_count_role:membership_partner_point": 3,
+   "possible_overlap_with_museum_master": 3,
+   "non_independent_or_unsettled_count_role:historical_network_identity_review": 7,
+   "not_current_site_count": 7,
+   "non_independent_or_unsettled_count_role:named_institutional_partner_learning_point": 25,
+   "province_not_source_established": 2,
+   "non_independent_or_unsettled_count_role:independently_ticketed_component_non_additive": 1,
+   "non_independent_or_unsettled_count_role:component_non_additive": 13,
+   "non_independent_or_unsettled_count_role:destination_network_seed_not_counted": 2,
+   "non_independent_or_unsettled_count_role:camp_identity_meetingpoint_relation_pending": 1,
+   "non_independent_or_unsettled_count_role:cross_reference_existing_dataset_non_additive": 2,
+   "non_independent_or_unsettled_count_role:research_facility_access_pending": 1,
+   "non_independent_or_unsettled_count_role:partner_project_site_identity_pending": 7,
+   "non_independent_or_unsettled_count_role:seasonal_exhibition_public_access_review": 1,
+   "non_independent_or_unsettled_count_role:planned_site_not_counted": 1,
+   "non_independent_or_unsettled_count_role:public_access_review_site_not_counted": 2,
+   "non_independent_or_unsettled_count_role:planned_or_identity_review_site_not_counted": 1,
+   "non_independent_or_unsettled_count_role:historic_site_access_review_not_counted": 1,
+   "non_independent_or_unsettled_count_role:source_site_candidate": 825,
+   "non_independent_or_unsettled_count_role:component_non_additive_to_Hatch_Dome_and_Asiatique_campus": 4,
+   "non_independent_or_unsettled_count_role:hosted_art_gallery_component_non_additive": 1,
+   "non_independent_or_unsettled_count_role:independent_gallery_candidate_exact_address_unverified": 1,
+   "non_independent_or_unsettled_count_role:independent_satellite_programme_site_visit_access_unverified": 1,
+   "non_independent_or_unsettled_count_role:hosted_art_learning_place_candidate_non_additive_to_host_site": 20,
+   "non_independent_or_unsettled_count_role:independent_gallery_location_candidate_not_field_verified": 1
+  },
+  "reasons": {
+   "duplicate": 485,
+   "access": 991,
+   "component": 206,
+   "identity": 60,
+   "directory": 832,
+   "historical": 10,
+   "scope": 32,
+   "planned": 18,
+   "closed": 6,
+   "province": 2
+  },
+  "relation": {
+   "none": 1208,
+   "part": 15,
+   "network": 2,
+   "duplicate": 82
+  },
+  "type:listed": {
+   "art_gallery": 11,
+   "history_culture_community": 8,
+   "specialist_collection": 4,
+   "science_technology": 7,
+   "astronomy_space": 3,
+   "natural_history_earth": 7,
+   "design_creativity": 10,
+   "living_library": 1,
+   "zoo_wildlife": 21,
+   "entertainment_cross_reference": 3,
+   "aquarium_marine": 9,
+   "botanical_learning": 4
+  },
+  "type:review": {
+   "history_culture_community": 741,
+   "art_gallery": 91,
+   "specialist_collection": 42,
+   "medical_anatomy": 9,
+   "zoo_wildlife": 36,
+   "science_technology": 63,
+   "natural_history_earth": 36,
+   "astronomy_space": 11,
+   "design_creativity": 74,
+   "children_discovery": 4,
+   "living_library": 69,
+   "aquarium_marine": 28,
+   "botanical_learning": 6,
+   "entertainment_cross_reference": 2,
+   "arts_education_studio": 7
+  },
+  "venueLinkNotUsed:review": {
+   "accept_shoppingcenter_identity_and_published_floor; no_geometry": 1,
+   "accepted_parent_mall_identity_named_internal_zone": 1,
+   "accepted_retail_lifestyle_service_host_identity": 1,
+   "parent_precinct_context_only": 1,
+   "identity_supported_nested_host_non_additive": 4
+  }
+ },
+ "mainReason": {
+  "duplicate": 482,
+  "access": 14,
+  "component": 189,
+  "directory": 474,
+  "historical": 9,
+  "scope": 8,
+  "planned": 18,
+  "identity": 19,
+  "closed": 6
+ },
+ "provinces": {
+  "total": 76,
+  "listed": 30,
+  "review": 76
+ },
+ "pointsNotInProvince": [
+  {
+   "id": "ART-POS-b86d56497345",
+   "kind": "raw",
+   "province": "BKK",
+   "pointIn": "PTE"
+  },
+  {
+   "id": "ART-POS-c35cac52c02a",
+   "kind": "raw",
+   "province": "CTI",
+   "pointIn": "BKK"
+  },
+  {
+   "id": "ART-POS-8256db7e8aad",
+   "kind": "raw",
+   "province": "UTT",
+   "pointIn": "SRI"
+  },
+  {
+   "id": "ART-POS-69b9c9413e15",
+   "kind": "raw",
+   "province": "PLG",
+   "pointIn": "SKA"
+  },
+  {
+   "id": "ART-POS-da2775e05681",
+   "kind": "raw",
+   "province": "NMA",
+   "pointIn": "SSK"
+  }
+ ],
+ "pointsNotUsed": [],
+ "pointsRejected": [
+  {
+   "id": "ART-POS-090a8c78e4a8",
+   "why": "the master marks the point: invalid_provider_coordinate_retained_for_repair"
+  }
+ ],
+ "near": [
+  {
+   "id": "ART-POS-55c8f04b4386",
+   "district": "1048",
+   "m": 809
+  },
+  {
+   "id": "ART-POS-cb40e394a6ea",
+   "district": "2009",
+   "m": 117
+  }
+ ],
+ "rawPointSources": {
+  "museumthailand.com": 862
+ },
+ "stations": {
+  "operating": 195,
+  "construction": 106
+ },
+ "rail": {
+  "listed": 19,
+  "all": 192
+ },
+ "checks": {
+  "sameNameSameProvinceCounted": [],
+  "rowsOnSharedPoints": 32,
+  "sameNameSamePoint": 0,
+  "withoutLink": 1,
+  "namesWithheld": 0,
+  "hostTextsWithheld": 1,
+  "linksWithheld": {
+   "source": {
+    "telephone": 1,
+    "email": 0,
+    "line_id": 1,
+    "account_handle": 0
+   },
+   "point": {
+    "telephone": 1,
+    "email": 0,
+    "line_id": 0,
+    "account_handle": 0
+   }
+  },
+  "unknownProvinceLabels": {}
+ },
+ "withoutLink": [
+  "ART-POS-af07f70c0d67"
+ ],
+ "hostTextsWithheld": [
+  "ART-POS-b5d479bf00d3"
+ ],
+ "linksWithheld": {
+  "source": {
+   "telephone": [
+    "ART-POS-eaa6ebc58413"
+   ],
+   "email": [],
+   "line_id": [
+    "ART-POS-1440378d50f5"
+   ],
+   "account_handle": []
+  },
+  "point": {
+   "telephone": [
+    "ART-POS-eaa6ebc58413"
+   ],
+   "email": [],
+   "line_id": [],
+   "account_handle": []
+  }
+ },
+ "output": {
+  "file": "data/arts-edutainment.json",
+  "bytes": 480096,
+  "sha256": "8535cc13fb156d2ccbcaa30d2fd0b019babf5793a8cf349e6b6a2e7190c95518"
+ }
+}

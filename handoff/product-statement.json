@@ -1,0 +1,133 @@
+{
+  "$schema": "./handoff.schema.json",
+  "schemaVersion": "1.5.0",
+  "productId": "citymeter-arts-edutainment",
+  "productVersion": "0.1.0",
+  "updatedOn": "2026-12-25",
+  "documentType": "product-statement",
+  "dataset_id": "research.TH.arts_edutainment",
+  "productionDatasetCode": null,
+  "language": "th",
+  "liveUrl": "https://montri-th.github.io/artsedutainment/",
+  "publicationStatus": "built and checked locally; not published at the date of this document",
+  "markdown": "../PRODUCT_STATEMENT.md",
+  "positioning": {
+    "one_line_highlight": "ศิลปะและแหล่งเรียนรู้ที่แหล่งข้อมูลระบุอยู่ตรงไหน และรายการไหนผ่านกติกานับของทะเบียนแล้ว — ระดับจังหวัดและเขต/อำเภอ ทั้งประเทศ",
+    "unique_advantage": "สองตัวเลขคู่กันในหน้าแรก (รายการในทะเบียน และรายการที่ผ่านกติกานับ) พร้อมสถานะและเหตุรายรายการ และตำแหน่งสามแบบที่แยกชัด",
+    "unique_vs_competitors": "บอกระดับหลักฐานของแต่ละรายการ และไม่นับรายการที่ทะเบียนผูกกันซ้ำในยอดของพื้นที่ แทนรายชื่อรายแห่งที่ไม่มีสถานะ"
+  },
+  "users": {
+    "primary_users": [
+      "หน่วยงานวัฒนธรรมและการเรียนรู้ของจังหวัดและ อปท.",
+      "ผู้จัดทัศนศึกษาและโรงเรียน",
+      "ผู้พัฒนาโครงการและผู้บริหารพื้นที่",
+      "ทีมวิจัยที่ต้องรู้ว่ารายการไหนรอตรวจและเพราะอะไร"
+    ],
+    "functional_needs": [
+      "เห็นว่าพื้นที่หนึ่งมีกี่รายการ และกี่รายการผ่านกติกานับ",
+      "รู้ว่ารายการที่เหลือรอตรวจเพราะเหตุใด",
+      "แยกจุดที่ทะเบียนเลือกแล้วออกจากตำแหน่งที่ยังไม่ยืนยัน",
+      "เปิดแหล่งของแต่ละรายการได้",
+      "เทียบจังหวัดและเขต/อำเภอด้วยหน่วยเดียวกัน"
+    ],
+    "emotional_needs": [
+      "มั่นใจว่าตัวเลขตรวจย้อนได้",
+      "ไม่ถูกทำให้เข้าใจว่ารายการที่ยังไม่ตรวจเป็นสถานที่ที่ยืนยันแล้ว"
+    ],
+    "trigger_voice_in_head": "พื้นที่เรามีแหล่งศิลปะและการเรียนรู้อะไรบ้าง และรายการไหนเชื่อได้แค่ไหน",
+    "value_proposition": "ตอบ “พื้นที่นี้มีกี่รายการ กี่รายการผ่านกติกานับ และที่เหลือรออะไร” ในหนึ่งหน้าจอ พร้อมที่มา สองภาษา บนมือถือและเดสก์ท็อป"
+  },
+  "problem": {
+    "statement": "รายชื่อแหล่งศิลปะและการเรียนรู้อยู่กระจายตามเว็บของแต่ละแห่ง หน่วยงานต้นสังกัด และสารบบ รายการเดียวกันปรากฏหลายที่ และไม่มีที่ใดบอกว่ารายการไหนมีหลักฐานพอจะนับ",
+    "urgency": "Hypothesis: แผนส่งเสริมแหล่งเรียนรู้และงานวิจัยทะเบียนต้องรู้ว่ารายการไหนยังต้องตรวจ",
+    "severity": "Hypothesis: ปานกลาง — รวมเองได้แต่ช้า และตรวจย้อนยาก"
+  },
+  "competitor_landscape": {
+    "present_competitors": [
+      {
+        "name": "สารบบพิพิธภัณฑ์สาธารณะ เช่น Museum Thailand",
+        "how_users_use_it": "ค้นรายแห่ง อ่านรายละเอียด",
+        "strength": "รายการจำนวนมากในที่เดียว",
+        "gap": "ไม่สรุประดับเขต/อำเภอ และไม่บอกว่ารายการไหนซ้ำหรือยังไม่มีแหล่งหลักยืนยัน (Inference)"
+      },
+      {
+        "name": "เว็บของสถานที่และหน่วยงานต้นสังกัด",
+        "how_users_use_it": "เปิดดูทีละแห่ง",
+        "strength": "เป็นแหล่งหลักของสถานที่นั้น",
+        "gap": "อยู่คนละที่ ไม่มีภาพรวมของพื้นที่ (Inference)"
+      },
+      {
+        "name": "Google Maps",
+        "how_users_use_it": "ค้นสิ่งที่อยู่รอบตัว",
+        "strength": "ใช้ง่าย ครอบคลุมกว้าง",
+        "gap": "ไม่บอกระดับหลักฐานของรายการ และไม่มีตัวตั้งตัวหารระดับพื้นที่ (Inference)"
+      },
+      {
+        "name": "CityMETER · Tourist Destination",
+        "how_users_use_it": "ดูแหล่งท่องเที่ยวซึ่งรวมพิพิธภัณฑ์และศูนย์การเรียนรู้",
+        "strength": "อยู่ในครอบครัวเดียวกัน ใช้รหัสพื้นที่เดียวกัน",
+        "gap": "เป็นอีกทะเบียนหนึ่ง คนละแหล่งและกติกา ไม่มีสถานะรายรายการ และไม่มีรหัสร่วมให้เทียบรายแห่ง (Observed fact: DATA_METHOD.md §11)"
+      }
+    ],
+    "aspirational_competitors": [
+      "CityMETER Tourist Destination (สัญญาเดโมเดียวกัน)",
+      "CityMETER Shopping Center (ทะเบียนที่มีสถานะรายแห่ง)"
+    ],
+    "expected_quality_bar": "สองตัวเลขของทะเบียนและข้อค้นพบพร้อมตัวตั้ง ตัวหาร และที่มาในหน้าแรก · สถานะเป็นคำทุกรายการ · สองภาษา · มือถือ 393 px · ทางอ่านที่ไม่ใช่แผนที่"
+  },
+  "winning_strategy": [
+    "สองตัวเลขคู่กัน: รายการในทะเบียน และรายการที่ผ่านกติกานับ อยู่ข้างกันเสมอ",
+    "สถานะและเหตุรายรายการ ใช้เป็นคิวตรวจได้ทันที",
+    "ตำแหน่งสามแบบแยกชัดทั้งรูปสัญลักษณ์และคำ: ทะเบียนเลือกแล้ว · จุดอ้างอิงศูนย์การค้า · ยังไม่ยืนยัน",
+    "ไม่นับซ้ำ: รายการที่ทะเบียนผูกกันแสดงใต้กันและอยู่นอกยอดของพื้นที่",
+    "รหัสพื้นที่เดียวกับ production และครอบครัวเดโม เปิดต่อไป Transit และ Shopping Center ได้",
+    "Hypothesis: เมื่อชีตวิจัยตรวจรายการเพิ่ม ยอดที่ผ่านกติกานับเพิ่มในการสร้างข้อมูลรอบถัดไปโดยไม่ต้องแก้หน้า"
+  ],
+  "firstFinding": "1,307 รายการในทะเบียนวิจัย · 88 รายการผ่านกติกานับ; 25% ของรายการในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · สัมพันธวงศ์ · ปทุมวัน, 63 จาก 255 รายการ; ใกล้รถไฟฟ้า 29% (18/63) vs 23% (30/128); อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 27 รายการ",
+  "data_transparency": {
+    "sources": "The research master “CityMETER Arts and Edutainment Thailand — Research Master” (registry research.TH.arts_edutainment; export of 2026-12-24, SHA-256 85db4dfd…a47b, 2,902 rows; sources checked 2026-11-08) · CityMETER Transit transit-data-2026-10-31-r1 · the CityMETER retail venue registry (2026-12-14) · CityMETER production frames as the demo family publishes them · CityMETER Administrative Area (registered population, context only)",
+    "method": "DATA_METHOD.md §§ 1–12",
+    "provenance": "one line per panel view: dataset · source · date · boundary, with the context sources added when the view shows them"
+  },
+  "known_limitations": [
+    "A research register of source observations: not a national census and not a list of places open today.",
+    "Only the 88 listings that pass the register’s count rule are the register’s own count; 1,219 wait for a check.",
+    "One place can be listed more than once: the master pairs only some possible duplicates and the page removes none by a name or a distance.",
+    "862 of the 947 points are positions a source directory publishes that the register has not checked.",
+    "The district of a listing is read from its point at build time; the master itself has not checked districts.",
+    "360 listings have no point and stand in their province only; 2 name no province.",
+    "A province or a district without a listing is not covered yet, never a measured zero.",
+    "1,595 rows of the master carry material of a source with rights conditions and are published in no form.",
+    "Distances to rail stations are straight lines.",
+    "No live URL had been checked at the date of this release."
+  ],
+  "claimBoundary": [
+    "never “Thailand has N places”",
+    "no listing called open, verified, official or current",
+    "no visitor numbers",
+    "no ticket sales, revenue or capacity",
+    "no quality, popularity or rating",
+    "no demand",
+    "a count of listings is not a count of places",
+    "straight-line distance is not travel time",
+    "registered population is the area’s context, never an audience",
+    "an area without a listing is not an area without a place"
+  ],
+  "hypotheses_to_validate": [
+    {
+      "hypothesis": "ผู้อ่านเข้าใจว่า 1,307 คือจำนวนรายการในทะเบียน และ 88 คือจำนวนที่ผ่านกติกานับ ไม่ใช่จำนวนสถานที่ของประเทศ",
+      "test": "ให้ผู้ใช้ 5 คนอ่านหน้าแรกแล้วอธิบายสองตัวเลขด้วยคำของตัวเอง",
+      "criterion": "4 ใน 5 คนอธิบายถูกโดยไม่ต้องเปิดวิธีนับ"
+    },
+    {
+      "hypothesis": "สถานะและเหตุรายรายการช่วยให้ทีมวิจัยเลือกรายการที่จะตรวจต่อได้เร็วขึ้น",
+      "test": "ให้ผู้วิจัย 3 คนเลือกรายการที่จะตรวจต่อในจังหวัดเดียวกัน ด้วยหน้านี้และด้วยชีต",
+      "criterion": "อย่างน้อย 2 ใน 3 คนใช้เวลาน้อยกว่าเมื่อใช้หน้านี้"
+    },
+    {
+      "hypothesis": "ผู้อ่านแยกตำแหน่งที่ยังไม่ยืนยันออกจากจุดที่ทะเบียนเลือกแล้วได้",
+      "test": "ถามความหมายของสัญลักษณ์โปร่งหลังดูแผนที่",
+      "criterion": "4 ใน 5 คนตอบถูก"
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "$schema": "./handoff.schema.json",
+  "schemaVersion": "1.5.0",
+  "productId": "citymeter-arts-edutainment",
+  "productVersion": "0.1.0",
+  "updatedOn": "2026-12-25",
+  "documentType": "implementation-plan",
+  "architecture": {
+    "runtime": "static site, ES modules with an import map, no build step; Node ≥ 20 for tests, Python 3 (openpyxl) for data builds",
+    "commands": {
+      "test": "node --test tests/*.test.js",
+      "start": "python3 -m http.server 4202 --bind 127.0.0.1",
+      "build:frames": "python3 -I scripts/build-frames.py --help",
+      "build:data": "python3 -I scripts/build-data.py --help",
+      "check:withheld": "python3 -I scripts/check-withheld.py --help",
+      "check:lds": "node scripts/check-lds-parity.mjs",
+      "handoff:manifest": "node scripts/build-handoff.mjs",
+      "handoff:bundle": "node scripts/build-handoff.mjs --zip dist/CityMETER-ArtsEdutainment-Developer-Handoff.zip",
+      "verify:live": "node scripts/verify-live.mjs"
+    },
+    "libraries": {
+      "maplibre": "MapLibre GL JS 5.6.2 (unpkg, pinned; js/shell/maplibre-guard.js)",
+      "earcut": "js/vendor/earcut.js (ISC)",
+      "tiles": "OpenFreeMap planet (OpenMapTiles schema)"
+    },
+    "modules": {
+      "js/app.js": "state, row scopes (scopeAll for lists and symbols, scopeRows for totals), focus modes, URL (shared grammar), panel routing, map wiring, read switch, the area’s context loader",
+      "js/model.js": "decodeDataset, the three reads (METRICS), statuses, relations, additiveRows, filters, summaries, links",
+      "js/area-insight.js": "first Aha per read",
+      "js/areas.js": "area index, frames, level words; a district summary never adds a linked listing",
+      "js/map-layers.js": "choropleth and quiet layers",
+      "js/provinces.js": "province frames below zoom 8",
+      "js/pins.js": "symbols (filled, or open for an unverified position), local slots for shared points, HTML pins",
+      "js/labels.js": "names near the middle of the view",
+      "js/stations.js": "CityMETER Transit rings and radius",
+      "js/profile-model.js": "panel models: overview, district, station, building, listing; nearbyOf (1 km); list order with a linked listing under its parent",
+      "js/panel.js": "panel views: the two numbers of the register, status and reasons, relations, point kinds, provenance",
+      "js/charts.js": "three chart views",
+      "js/chart-model.js": "chart models",
+      "js/context.js": "the area’s context section and the group shares",
+      "js/trend-view.js": "the area’s context over time on the shared trend module",
+      "js/scales.js": "LDS count ramp",
+      "js/cues.js": "group → LDS series and shape",
+      "js/ask.js": "Google actions",
+      "js/lang.js": "English registration",
+      "js/lang-en.js": "English dictionary keyed by the Thai",
+      "js/massing.js": "building massing (OpenStreetMap only in this demo)",
+      "js/building-choice.js": "the family’s building-source choice, carried",
+      "js/frames.js": "district outlines per province, loaded on demand",
+      "js/navigation.js": "control titles and the pictogram subset",
+      "js/breadcrumb.js": "breadcrumb on the shared shell (no production dataset code yet)",
+      "js/shell/": "citymeter-shell 0.7.7 (same bytes everywhere)",
+      "js/vendor/": "earcut (building x-ray)",
+      "scripts/build-data.py": "data/arts-edutainment.json and data/build-report.json from the export, by scripts/dataset.json",
+      "scripts/check-withheld.py": "independent check that nothing of a withheld row is in the tree"
+    },
+    "data": "data/arts-edutainment.json (columnar rows + dictionaries + meta), data/build-report.json, data/area-index.json, data/frames/, data/provinces.geojson; the area’s context is read from ../administrativearea/data/trend/ beside the page"
+  },
+  "selection": {
+    "filterFields": [
+      "search",
+      "group",
+      "type",
+      "province"
+    ],
+    "queryFields": {
+      "d": "artsEdutainment",
+      "at": "{province}[/D/{district}]",
+      "m": "listed | review (every listing when absent)",
+      "e": "place:{id} | station:{id}",
+      "f.*": "filters (f.type is a category, or a reason in the review read)",
+      "focus": "a,b,c | all",
+      "view": "areas | mix | types",
+      "v3d": "0",
+      "lang": "en"
+    },
+    "rowScopes": {
+      "scopeAll": "every listing of the read after the filters: lists, table, symbols, status and reason bars, the headline’s two numbers",
+      "scopeRows": "the rows of scopeAll a total adds: the Aha, the choropleth, the charts by area, every rank",
+      "baseRows": "scopeRows narrowed by the selected เขต/อำเภอ",
+      "rows": "baseRows narrowed by the district focus",
+      "listRows": "scopeAll narrowed the same way"
+    },
+    "panelActions": [
+      "select-area",
+      "select-place",
+      "select-building",
+      "select-station",
+      "select-province",
+      "filter-group",
+      "filter-type",
+      "set-metric",
+      "back",
+      "explore-top",
+      "clear-focus",
+      "open-charts",
+      "open-table",
+      "clear-filter",
+      "leave-area"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "Carry the family’s frames unchanged (77 provinces, 928 districts)",
+      "dependsOn": [],
+      "acceptanceCriteria": ["A1"],
+      "files": ["scripts/build-frames.py", "data/area-index.json", "data/frames/", "data/provinces.geojson"],
+      "status": "done"
+    },
+    {
+      "id": "T02",
+      "title": "Build the data from the research master: the master’s own partition, the rights rule, relations by id, points by kind",
+      "dependsOn": ["T01"],
+      "acceptanceCriteria": ["A2", "A3", "A4"],
+      "files": ["scripts/build-data.py", "scripts/dataset.json", "data/arts-edutainment.json", "data/build-report.json"],
+      "status": "done"
+    },
+    {
+      "id": "T03",
+      "title": "One register read three ways in the model: statuses, reasons, relations, what a total adds",
+      "dependsOn": ["T02"],
+      "acceptanceCriteria": ["A5", "A6"],
+      "files": ["js/model.js", "js/areas.js", "js/profile-model.js"],
+      "status": "done"
+    },
+    {
+      "id": "T04",
+      "title": "First screen: the two numbers of the register, then the district finding",
+      "dependsOn": ["T03"],
+      "acceptanceCriteria": ["A7"],
+      "files": ["js/area-insight.js", "js/panel.js", "js/app.js", "index.html"],
+      "status": "done"
+    },
+    {
+      "id": "T05",
+      "title": "Map: count ramp with no-data hatch, groups as cues, the open cue for an unverified position, venue reference points",
+      "dependsOn": ["T03"],
+      "acceptanceCriteria": ["A8", "A9"],
+      "files": ["js/map-layers.js", "js/provinces.js", "js/pins.js", "js/labels.js", "js/cues.js", "js/scales.js", "styles.css"],
+      "status": "done"
+    },
+    {
+      "id": "T06",
+      "title": "Listing, district and station panels: status, reasons, linked listings, kind of point, stations, around 1 km",
+      "dependsOn": ["T03"],
+      "acceptanceCriteria": ["A10"],
+      "files": ["js/profile-model.js", "js/panel.js"],
+      "status": "done"
+    },
+    {
+      "id": "T07",
+      "title": "Charts and table per read",
+      "dependsOn": ["T03"],
+      "acceptanceCriteria": ["A11"],
+      "files": ["js/charts.js", "js/chart-model.js", "js/app.js"],
+      "status": "done"
+    },
+    {
+      "id": "T08",
+      "title": "English (dictionary keyed by the Thai)",
+      "dependsOn": ["T04", "T06", "T07"],
+      "acceptanceCriteria": ["A12"],
+      "files": ["js/lang.js", "js/lang-en.js"],
+      "status": "done"
+    },
+    {
+      "id": "T09",
+      "title": "The area’s context over time on the shared trend module",
+      "dependsOn": ["T04"],
+      "acceptanceCriteria": ["A13"],
+      "files": ["js/trend-view.js", "js/context.js", "tests/trend-view.test.js"],
+      "status": "done"
+    },
+    {
+      "id": "T10",
+      "title": "Rights and hygiene checks: nothing of a withheld row, no private id, no internal word",
+      "dependsOn": ["T02"],
+      "acceptanceCriteria": ["A3", "A14"],
+      "files": ["scripts/check-withheld.py", "tests/withheld.test.js", "tests/publication-hygiene.test.js", "tests/release.test.js"],
+      "status": "done"
+    },
+    {
+      "id": "T11",
+      "title": "Documents, handoff and local verification",
+      "dependsOn": ["T01", "T02", "T03", "T04", "T05", "T06", "T07", "T08", "T09", "T10"],
+      "acceptanceCriteria": ["A15"],
+      "files": ["README.md", "DATA_METHOD.md", "PRODUCT_STATEMENT.md", "AGENTS.md", "llms.txt", "docs/", "handoff/"],
+      "status": "done"
+    },
+    {
+      "id": "T12",
+      "title": "Family sync: the dataset picker of every demo lists Arts and Edutainment (a shell release)",
+      "dependsOn": ["T11"],
+      "acceptanceCriteria": ["A16"],
+      "files": ["js/shell/datasets.js", "js/shell/manifest.json", "tests/shell.test.js"],
+      "status": "open: waits for the family’s next shell release and the owner’s approval"
+    },
+    {
+      "id": "T13",
+      "title": "Publication and live verification",
+      "dependsOn": ["T11"],
+      "acceptanceCriteria": ["A16"],
+      "files": ["handoff/VERIFICATION.md", "scripts/verify-live.mjs"],
+      "status": "open: nothing is published; waits for the owner"
+    }
+  ],
+  "acceptanceCriteria": [
+    {"id": "A1", "scenario": "the frames in data/", "expected": "77 provinces and 928 districts, each file naming the file and SHA-256 it was carried from (CityMETER · Tourist Destination @ 9c922c8)", "verificationType": "unit test (tests/data.test.js, tests/frames.test.js)"},
+    {"id": "A2", "scenario": "rebuild from the export of the receipt", "expected": "2,902 master rows → 1,307 listings (88 pass the count rule, 1,219 wait) and 1,595 withheld; the build stops when the master’s count view and decisions do not partition its rows", "verificationType": "script (scripts/build-data.py) + unit test (tests/data.test.js)"},
+    {"id": "A3", "scenario": "any text file of the tree", "expected": "no id, link or name of a withheld row; every row id a file mentions is a published row", "verificationType": "script (scripts/check-withheld.py) + unit test (tests/withheld.test.js)"},
+    {"id": "A4", "scenario": "the listings that pass the count rule", "expected": "exactly the ids of the master’s count view", "verificationType": "script (the builder’s own check; an independent comparison is recorded in handoff/VERIFICATION.md)"},
+    {"id": "A5", "scenario": "the three reads", "expected": "all (default) = listed + review; a filter by status returns that status only", "verificationType": "unit test (tests/data.test.js)"},
+    {"id": "A6", "scenario": "a listing the master links to another published listing", "expected": "visible in lists, table and map under its label; added to no area total (1,208 of 1,307 added)", "verificationType": "unit test (tests/data.test.js, tests/insight.test.js, tests/views.test.js)"},
+    {"id": "A7", "scenario": "open the page", "expected": "“1,307 รายการในทะเบียนวิจัย · 88 รายการผ่านกติกานับ”, then the district finding with numerator and denominator; never “the country has N”; no listing called open, verified, official or current", "verificationType": "unit test (tests/views.test.js) + local render"},
+    {"id": "A8", "scenario": "the map’s colour", "expected": "all 41 samples of the LDS count scale by rank; an area without a listing is no_data, never a zero, and gets no label unless it is the selected area (a search that leaves one listing labels one district and one province)", "verificationType": "unit test (tests/insight.test.js, tests/scales.test.js) + LDS parity script"},
+    {"id": "A9", "scenario": "a listing on a position the register has not checked", "expected": "the open cue of its group’s series and the words “ตำแหน่งยังไม่ยืนยัน”; no building camera, no Street View", "verificationType": "unit test (tests/views.test.js) + local render"},
+    {"id": "A10", "scenario": "open a listing, a district, a station", "expected": "status, every reason, the listing it is linked to, the kind of point, nearest stations, around 1 km; exactly one provenance line", "verificationType": "unit test (tests/views.test.js)"},
+    {"id": "A11", "scenario": "the chart tray", "expected": "areas ranked, area × group cells adding up to the area, categories or reasons", "verificationType": "unit test (tests/views.test.js)"},
+    {"id": "A12", "scenario": "?lang=en over every view", "expected": "window.__citymeterI18n.missing is empty; names stay as the data gives them", "verificationType": "local render (English harvest)"},
+    {"id": "A13", "scenario": "the country, a province or a district with the context file beside the page", "expected": "the registered-population reading of the shared trend module; no section when the file is missing", "verificationType": "unit test (tests/trend-view.test.js) + local render"},
+    {"id": "A14", "scenario": "publication hygiene", "expected": "no private document link or id, no spreadsheet, no credential, no internal word, no production identifier in the tree; no telephone number, e-mail address, LINE account page or account handle in any published text file, links included", "verificationType": "unit test (tests/publication-hygiene.test.js, tests/release.test.js) + the family’s new-demo checker"},
+    {"id": "A15", "scenario": "Thai desktop light, English desktop dark, Thai 393 px, English 393 px dark on a local server", "expected": "no application console error, no failed local request, no clipped or overflowing text", "verificationType": "local render (screenshots looked at)"},
+    {"id": "A16", "scenario": "the published site", "expected": "every published file equals the repository (npm run verify:live); live walk in Thai and English at 1440 and 393 px; every dataset picker lists the demo", "verificationType": "live — not done in this release"}
+  ],
+  "developerWorkflow": [
+    "edit the research sheet only; export .xlsx outside the repository",
+    "python3 -I scripts/build-data.py … (DATA_METHOD.md §12); read data/build-report.json",
+    "CITYMETER_ARTS_MASTER=<export.xlsx> npm test",
+    "npm run check:lds -- --lds <base> --li <profile>",
+    "bump ?v=YYYYMMDD-rN, package.json, design-intent.json and the handoff JSON on the day of the release",
+    "publish only with the owner’s approval; then npm run handoff:manifest and npm run verify:live; walk the live site before calling it done"
+  ],
+  "backlog": [
+    {"id": "B1", "title": "The dataset picker lists this demo (family sync, next shell release)"},
+    {"id": "B2", "title": "Owner’s answer on the 862 unchecked directory positions and on the 1,595 withheld rows"},
+    {"id": "B3", "title": "Selected reference points for the 34 listings that pass the count rule and have no point"},
+    {"id": "B4", "title": "Pairs for the possible duplicates the merge review has not paired, so that a place is listed once"},
+    {"id": "B5", "title": "A production dataset code, when the registry declares one (the breadcrumb then carries it)"},
+    {"id": "B6", "title": "English names of listings, when the master records them"}
+  ]
+}
