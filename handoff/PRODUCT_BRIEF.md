@@ -1,6 +1,6 @@
 # CityMETER Arts and Edutainment — Product Brief (0.1.0)
 
-ฉบับเครื่องอ่าน: `product-brief.json` (schema 1.5.0) · ต้นแบบ: CityMETER · Tourist Destination 0.3.5 (`montri-th/touristdestination` @ `9c922c8`) บน citymeter-shell 0.7.7 · ทะเบียนวิจัยอ่าน 24 ธ.ค. 2569
+ฉบับเครื่องอ่าน: `product-brief.json` (schema 1.5.0) · ต้นแบบ: CityMETER · Tourist Destination 0.3.5 (`montri-th/touristdestination` @ `9c922c8`) บน citymeter-shell 0.7.8 · ทะเบียนวิจัยอ่าน 24 ธ.ค. 2569
 
 งานของหน้า: **ศิลปะและแหล่งเรียนรู้ที่แหล่งข้อมูลระบุอยู่ตรงไหน และรายการไหนผ่านกติกานับของทะเบียนแล้ว** ระดับจังหวัดและเขต/อำเภอ
 

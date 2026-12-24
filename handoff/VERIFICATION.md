@@ -1,5 +1,7 @@
 # CityMETER Arts and Edutainment — verification
 
+**Release 0.1.1 (2026-12-25, cache tag `20261225-r2`):** citymeter-shell 0.7.8 (25 files; the picker lists 47 demos) and a mall's whole campus in 3D for the listing in it. `npm test`: 225 pass, 0 fail. The data files are those of release 0.1.0; everything below was recorded for that release unless it says otherwise.
+
 รุ่น 0.1.0 · ตรวจในเครื่อง 25 ธันวาคม 2569 เวลา 01:48–01:56 น. · ยังไม่เผยแพร่ จึงยังไม่มีผลตรวจเว็บจริง (§5 ว่าง)
 
 ไฟล์ข้อมูลที่ตรวจ: `data/arts-edutainment.json` 480,096 bytes · SHA-256 `8535cc13fb156d2ccbcaa30d2fd0b019babf5793a8cf349e6b6a2e7190c95518` · สร้างจาก export ของทะเบียนวิจัยที่อ่าน 24 ธันวาคม 2569 (SHA-256 `85db4dfd3ada8e801088627adc2f2141bfa02992818c4b0ea02ce95487f1a47b`)

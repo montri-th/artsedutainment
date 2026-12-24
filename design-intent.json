@@ -1,6 +1,6 @@
 {
   "artifact": "CityMETER Arts and Edutainment — 3D-first, district-first map of the museums, galleries, science and learning centres, zoos, aquariums, botanic gardens and cultural shows that sources name in the CityMETER research register for Thailand. One register read three ways: every listing (default), the listings that pass the register’s count rule, the listings that wait for a check — each listing labelled with its status and the reasons it waits (0.1.0)",
-  "productVersion": "0.1.0",
+  "productVersion": "0.1.1",
   "updatedOn": "2026-12-25",
   "ldsVersion": "0.9.7",
   "release": "v0.9.7-owner.1",
@@ -9,7 +9,7 @@
   "baseDocumentSha256": "d3085cbc0a50195f1cbf0c77b1d77c0d19b84364daf2948eb367348d65432d96",
   "locationIntelligenceProfile": "read, not applied to a measure: every read is a count of listings of the register (one row of the research master), so the base count family draws it; li.supply is for capacity and a listing count is not capacity (location-intelligence-profile-lds-0.9.7-r1, sha256 5d4856041709735d3a04d4a510a88b551df86c211fdcab8a0707e8fe7c9efc3b; baseDocument d3085cbc…96). The li.supply LUT stays in js/scales.js only so the parity script keeps checking it",
   "layoutReference": "https://landometer.com/v3/citymeter",
-  "archetype": "places-with-status: CityMETER · Tourist Destination 0.3.5 (montri-th/touristdestination @ 9c922c89e54681979b6de45f4b5d33152fb94df7); shared shell citymeter-shell 0.7.7",
+  "archetype": "places-with-status: CityMETER · Tourist Destination 0.3.5 (montri-th/touristdestination @ 9c922c89e54681979b6de45f4b5d33152fb94df7); shared shell citymeter-shell 0.7.8",
   "fontRoles": {
     "body": "Bai Jamjuree 400/600",
     "thaiHeadings": "IBM Plex Sans Thai Looped 700",

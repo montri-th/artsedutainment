@@ -480,7 +480,8 @@ export function shapeTile(tile, layer, {regions = [], hosts = [], radiusM, offse
   const toTile = ring => ring.map(([lon, lat]) => lonLatToTileUnits(lon, lat, tile, extent));
   const toLonLat = ring => ring.map(([px, py]) => tileToLonLat(px, py, tile, extent));
   const g = toGlobal(tile, extent);
-  const regionRings = regions.map(toTile), hostRings = hosts.map(toTile);
+  // A host is a ring, or {ring, joined: true}: drawn by the app, and still a building the points are joined to.
+  const regionRings = regions.map(toTile), hostRings = hosts.map(h => toTile(Array.isArray(h) ? h : h.ring)), hostJoined = hosts.map(h => !Array.isArray(h) && Boolean(h.joined));
   // `near` (a lon/lat ring round the camera, a lean budget): only the focus buildings that meet it are shaped.
   const nearUnits = Array.isArray(near) && near.length >= 4 ? toTile(near) : null;
   const inFocus = outer => (!nearUnits || ringsIntersect(outer, nearUnits)) && regionRings.some(region => ringsIntersect(outer, region));
@@ -535,7 +536,8 @@ export function shapeTile(tile, layer, {regions = [], hosts = [], radiusM, offse
       const outer = clipRingToBox(poly.outer, box);
       if (!outer) continue;
       let place = inFocus(outer) ? 'focus' : 'outside', drawHeight = height;
-      if (place === 'focus' && hostRings.some(host => ringsIntersect(outer, host))) place = 'host';
+      const over = place === 'focus' ? hostRings.flatMap((host, i) => (ringsIntersect(outer, host) ? [i] : [])) : [];
+      if (over.length) place = over.every(i => hostJoined[i]) ? 'site' : 'host';
       else if (place === 'focus' && zoneRings.length) {
         const at = interiorOf(poly.outer);
         if (inZones(at, zoneRings) && !inPartOutline(at)) {
@@ -549,11 +551,15 @@ export function shapeTile(tile, layer, {regions = [], hosts = [], radiusM, offse
       }
       items.push({id, poly, outer, place, drawHeight});
     }
-    const hidden = items.some(it => it.place === 'host');
+    const hidden = items.some(it => it.place === 'host' || it.place === 'site');
     if (hidden && f.id != null) hiddenIds.add(f.id);
     for (const {id, poly, outer, place, drawHeight} of items) {
       if (place === 'host') { dropped++; continue; }
       const holes = poly.holes.map(h => clipRingToBox(h, box)).filter(Boolean);
+      if (place === 'site') {
+        footprints.push({id, osmId: f.id ?? null, outer: toLonLat(outer), holes: holes.map(toLonLat), height: drawHeight, base, tile: {x: tile.x, y: tile.y, z: tile.z}});
+        dropped++; continue;
+      }
       if (place === 'outside') {
         // The city tier no longer draws this feature: its buildings outside the focus are drawn as context.
         if (hidden && f.id != null) context.push({type: 'Feature', id, geometry: {type: 'Polygon', coordinates: [outer, ...holes].map(toLonLat)}, properties: {height, base}});
@@ -855,7 +861,7 @@ export function installMassing(map, {sourceId = 'openmaptiles', beforeId, colors
     const {tiles, truncated} = tilesForRegions(near ? [near.ring] : regions, TILE_ZOOM, maxTiles, near ? near.center : camera);
     const ready = typeof tileUrl === 'function' && tiles.length > 0 && tiles.every(t => Boolean(tileUrl(t)));
     const plan = typeof cmTileUrl === 'function' && !waiting ? planCmRequests(tiles, zones, {center: camera, max: maxCm}) : {requests: [], zonesByTile: new Map(), truncated: false};
-    const ringKey = rings => `${rings.length}:${rings.map(r => r.length + ':' + r[0]?.join(',')).join('|')}`;
+    const ringKey = rings => `${rings.length}:${rings.map(h => (Array.isArray(h) ? h : h.ring)).map(r => r.length + ':' + r[0]?.join(',')).join('|')}`;
     const key = `${enabled}|${ready}|${bucket}|${city}|${ringKey(regions)}|${ringKey(hosts)}|${tiles.map(t => `${t.x}/${t.y}`).join(',')}|${plan.requests.map(q => q.key).join(',')}|${near ? (waiting ? 'wait' : near.key) : ''}`;
     if (key === lastKey) return {features: 0, tiles: 0, cached: true};
     // Following the camera (onRetile) also when the focus is shaped round it.

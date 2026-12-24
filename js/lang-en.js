@@ -111,6 +111,7 @@ export default {
     'อาคารใกล้หมุด': 'Building near the pin',
     'อาคารที่หมุดอยู่': 'Building the pin is in',
     'อาคารที่เปิด': 'Selected building',
+    'อาคารของศูนย์ทั้งไซต์': 'All buildings of the mall',
     'อาคารที่เปิดดูอยู่': 'Building being viewed',
     'ขอบอาคาร': 'outline',
     'CityMETER Building V4 และ OpenStreetMap': 'CityMETER Building V4 and OpenStreetMap',

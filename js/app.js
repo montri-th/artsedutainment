@@ -73,6 +73,7 @@ import {buildMapStyle, basemapPalette, TILEJSON_URL, MASSING_BEFORE, VENUE_XRAY_
 import {installMassing, outerRings} from './massing.js';
 import {presetFor, applyPreset, fitPitched, fitBuilding, twoPointBearing, screenBounds, groundAt, pieceGround, groundProbes, BUILDING_MAX_ZOOM} from './shell/camera.js';
 import {installVenueXray} from './shell/venue-xray.js';
+import {installSiteCampus} from './shell/venue-campus.js';
 import {guardRetainedTiles, guardElevationFreeze, mapBudget, budgetPixelRatio, watchContext} from './shell/maplibre-guard.js';
 import {buildBreadcrumb, renderBreadcrumb, breadcrumbText} from './breadcrumb.js';
 import {rampLegendHTML} from './scales.js';
@@ -188,7 +189,7 @@ function applyTheme() {
 }
 
 function disposeSpatial() {
-  for (const k of ['placeLabels', 'terrain', 'xray', 'massing', 'pins', 'stations']) { try { state[k]?.dispose(); } catch (e) { console.warn('dispose', k, e); } state[k] = null; }
+  for (const k of ['placeLabels', 'terrain', 'campus', 'xray', 'massing', 'pins', 'stations']) { try { state[k]?.dispose(); } catch (e) { console.warn('dispose', k, e); } state[k] = null; }
   state.areaLayers = null; state.provinceLayers = null; state.join = null; refreshJoin.key = ''; syncFocusBuilding.key = '';
 }
 
@@ -801,10 +802,31 @@ function highlightIds() {
 }
 
 /**
+ * The open listing, or the listings of the open building: what js/shell/venue-campus.js looks for a mall site at. A listing
+ * that names a mall of CityMETER · Shopping Center is looked for at that mall; one with a point of its own at that point.
+ */
+function campusPlaces() {
+  const rows = state.panel.mode === 'place' ? [rowById(state.panel.id)] : state.panel.mode === 'building' ? buildingRows(state.buildingSel?.key) : [], out = new Map();
+  for (const r of rows) {
+    if (!r || !hasPoint(r) || !(r.venue?.id || ownPoint(r))) continue;
+    const p = {id: String(r.venue?.id || r.id), ...(r.venue?.id ? {siteId: r.venue.id} : {}), label: '', lon: r.longitude, lat: r.latitude, province: r.province || '', rowIds: [String(r.id)]};
+    if (!out.has(p.id)) out.set(p.id, p);
+  }
+  return [...out.values()].slice(0, 60);
+}
+
+/**
  * Drawn shape of the building being looked at: x-ray features, outer rings with heights, and fit points — the
  * pieces as the focus tier draws them at building zoom (≥ 18), not as drawn at the zoom the camera starts from.
+ * In a mall with a checked site it is every building of the site.
  */
 function focusShape(target = focusTarget()) {
+  const site = target ? state.campus?.features() || [] : [];
+  if (site.length) {
+    const features = site.map(f => ({type: 'Feature', geometry: f.geometry, properties: {height: f.properties.display_height_m, base: f.properties.display_base_m}}));
+    const rings = features.flatMap(f => outerRings(f).map(ring => ({ring, height: Number(f.properties.height) || 3})));
+    return {features, rings, points: rings.flatMap(({ring, height}) => ring.flatMap(([lng, lat]) => [[lng, lat, 0], [lng, lat, height]])), key: `site:${site[0].properties.site_id}:${site.length}`};
+  }
   const features = target?.refs.length ? state.massing?.featuresOf(target.refs) || [] : [];
   const rings = features.flatMap(f => outerRings(f).map(ring => ({ring, height: Number(f.properties.height) || 3})));
   // On terrain each piece stands on the ground as drawn (pieceGrounds: its roof on the ground at its centroid, its
@@ -982,11 +1004,11 @@ function refitOnNewBuilding() {
 
 function applyJoin() {
   refreshJoin();
-  const n = state.massing?.setHighlight(highlightIds()) || 0;
-  state.blueBuildings = n > 0;
+  const n = state.massing?.setHighlight(highlightIds()) || 0, site = (state.campus?.features() || []).length > 0;
+  state.blueBuildings = n > 0 || site;
   document.querySelector('.map-panel')?.classList.toggle('has-open-building', state.blueBuildings);
   const label = $('legend-building-label');
-  if (label) label.textContent = currentBuilding() ? 'อาคารที่เปิด' : focusTarget()?.near ? 'อาคารใกล้หมุด' : 'อาคารที่หมุดอยู่';
+  if (label) label.textContent = site ? 'อาคารของศูนย์ทั้งไซต์' : currentBuilding() ? 'อาคารที่เปิด' : focusTarget()?.near ? 'อาคารใกล้หมุด' : 'อาคารที่หมุดอยู่';
   if (panelSpatialSig() !== state.renderedSig) renderPanel();
   syncFocusBuilding();
   refitOnNewBuilding();
@@ -1493,7 +1515,8 @@ function updateSpatialLayers() {
   const anchors = anchorPoints.length ? anchorPoints : [state.map.getCenter().toArray()];
   const regions = massingRegions();
   // Buildings come from OpenStreetMap everywhere: this demo carries no CityMETER building-unit files (DATA_METHOD.md §9).
-  state.massing?.update({regions, hosts: [], anchors, zones: [], enabled: true, city: state.view3d, zoom: state.map.getZoom(), latitude: state.map.getCenter().lat})?.catch(e => console.warn('Massing', e));
+  state.campus?.update({places: campusPlaces()});
+  state.massing?.update({regions, hosts: (state.campus?.rings() || []).map(ring => ({ring, joined: true})), anchors, zones: [], enabled: true, city: state.view3d, zoom: state.map.getZoom(), latitude: state.map.getCenter().lat})?.catch(e => console.warn('Massing', e));
   applyJoin();
   state.pins?.layout();
 }
@@ -1607,6 +1630,8 @@ function installSpatialLayers() {
     },
   });
   // The building being looked at, drawn over every other building and over road names (below place labels and pins).
+  // The whole campus of the mall the open listing stands in: every building of its checked site (js/shell/venue-campus.js).
+  state.campus = installSiteCampus(map, {fetchJSON, beforeId: MASSING_BEFORE, colors: xrayColors, onChange: () => updateSpatialLayers(), onError: e => console.warn('Venue sites unavailable', e?.message || e)});
   try { state.xray = installVenueXray(map, {beforeId: VENUE_XRAY_BEFORE, colors: xrayColors()}); }
   catch (e) { state.xray = null; console.warn('Building x-ray unavailable', e); }
   // Rail stations (CityMETER · Transit): quiet, clickable context under the pins.
