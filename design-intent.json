@@ -1,6 +1,6 @@
 {
   "artifact": "CityMETER Arts and Edutainment — 3D-first, district-first map of the museums, galleries, science and learning centres, zoos, aquariums, botanic gardens and cultural shows that sources name in the CityMETER research register for Thailand. One register read three ways: every listing (default), the listings that pass the register’s count rule, the listings that wait for a check — each listing labelled with its status and the reasons it waits (0.1.0)",
-  "productVersion": "0.1.6",
+  "productVersion": "0.1.7",
   "updatedOn": "2026-12-25",
   "ldsVersion": "0.9.7",
   "release": "v0.9.7-owner.1",
