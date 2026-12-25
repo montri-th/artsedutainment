@@ -1,6 +1,6 @@
 # CityMETER Arts and Edutainment — Implementation Plan (0.1.0)
 
-ฉบับเครื่องอ่าน: `implementation-plan.json` (schema 1.5.0) · ฐานโค้ด: CityMETER · Tourist Destination 0.3.5 (`montri-th/touristdestination` @ `9c922c8`) บน citymeter-shell 0.7.8
+ฉบับเครื่องอ่าน: `implementation-plan.json` (schema 1.5.0) · ฐานโค้ด: CityMETER · Tourist Destination 0.3.5 (`montri-th/touristdestination` @ `9c922c8`) บน citymeter-shell 0.8.0
 
 ## สถาปัตยกรรม
 
@@ -17,7 +17,7 @@ Static site ไม่มี build step: `index.html` + import map (cache tag เ
 | `js/trend-view.js` · `js/context.js` | บริบทของพื้นที่ (คนในทะเบียน) |
 | `js/scales.js` · `js/cues.js` | สี LDS `count` และ series ของประเภท |
 | `js/lang.js` · `js/lang-en.js` | ภาษาอังกฤษ |
-| `js/shell/` | citymeter-shell 0.7.8 (ไบต์เดียวกันทุกเดโม) |
+| `js/shell/` | citymeter-shell 0.8.0 (ไบต์เดียวกันทุกเดโม) |
 | `scripts/build-data.py` + `scripts/dataset.json` | สร้างข้อมูลจาก export ของชีต ตามค่าที่เขียนไว้ชัดในไฟล์ตั้งค่า |
 | `scripts/check-withheld.py` | ตรวจด้วยโค้ดอีกชุดว่าไม่มีอะไรของแถวที่ไม่เผยแพร่อยู่ในไฟล์ใด |
 

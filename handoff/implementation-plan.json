@@ -2,7 +2,7 @@
   "$schema": "./handoff.schema.json",
   "schemaVersion": "1.5.0",
   "productId": "citymeter-arts-edutainment",
-  "productVersion": "0.1.2",
+  "productVersion": "0.1.3",
   "updatedOn": "2026-12-25",
   "documentType": "implementation-plan",
   "architecture": {
@@ -49,7 +49,7 @@
       "js/frames.js": "district outlines per province, loaded on demand",
       "js/navigation.js": "control titles and the pictogram subset",
       "js/breadcrumb.js": "breadcrumb on the shared shell (no production dataset code yet)",
-      "js/shell/": "citymeter-shell 0.7.8 (same bytes everywhere)",
+      "js/shell/": "citymeter-shell 0.8.0 (same bytes everywhere)",
       "js/vendor/": "earcut (building x-ray)",
       "scripts/build-data.py": "data/arts-edutainment.json and data/build-report.json from the export, by scripts/dataset.json",
       "scripts/check-withheld.py": "independent check that nothing of a withheld row is in the tree"

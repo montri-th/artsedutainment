@@ -2,10 +2,10 @@
   "$schema": "./handoff.schema.json",
   "schemaVersion": "1.5.0",
   "productId": "citymeter-arts-edutainment",
-  "productVersion": "0.1.2",
+  "productVersion": "0.1.3",
   "updatedOn": "2026-12-25",
   "documentType": "product-brief",
-  "releaseTag": "20261225-r3",
+  "releaseTag": "20261225-r4",
   "datasetReadOn": "2026-12-25",
   "language": "th (en draft from the Thai)",
   "productName": "CityMETER Arts and Edutainment",
@@ -13,7 +13,7 @@
   "liveUrl": "https://montri-th.github.io/artsedutainment/",
   "publicationStatus": "built and checked locally; not published at the date of this document (handoff/VERIFICATION.md)",
   "productStatement": "../PRODUCT_STATEMENT.md",
-  "archetype": "places with a status — CityMETER · Tourist Destination 0.3.5 (montri-th/touristdestination @ 9c922c89e54681979b6de45f4b5d33152fb94df7), citymeter-shell 0.7.8",
+  "archetype": "places with a status — CityMETER · Tourist Destination 0.3.5 (montri-th/touristdestination @ 9c922c89e54681979b6de45f4b5d33152fb94df7), citymeter-shell 0.8.0",
   "job": "ศิลปะและแหล่งเรียนรู้ที่แหล่งข้อมูลระบุอยู่ตรงไหน และรายการไหนผ่านกติกานับของทะเบียนแล้ว — ระดับจังหวัดและเขต/อำเภอ",
   "audiences": [
     "หน่วยงานวัฒนธรรมและการเรียนรู้ของจังหวัดและ อปท.",
@@ -35,7 +35,8 @@
   "changesSince": {
     "0.1.0": "first release, built from CityMETER · Tourist Destination 0.3.5: one register read three ways; every publishable listing shown with its status and every recorded point drawn (an unchecked one as “ตำแหน่งยังไม่ยืนยัน”) at the owner’s request of 2026-12-24; rows with rights conditions published in no form; the area’s context over time from CityMETER · Administrative Area",
     "0.1.1": "citymeter-shell 0.7.8: the dataset picker lists this demo and the six others that joined with it; a mall's whole campus in 3D for the listing in it",
-    "0.1.2": "twelve more listings pass the register’s count rule (88 → 100) after the register read the places’ own pages; every listing keeps the day it was last checked"
+    "0.1.2": "twelve more listings pass the register’s count rule (88 → 100) after the register read the places’ own pages; every listing keeps the day it was last checked",
+    "0.1.3": "citymeter-shell 0.8.0: `installPlaceBuildings` and `buildingWords` in `js/shell/venue-campus.js` (a pin and its 3D building), `js/shell/subareas.js` and `subareas.css` (province → district → subdistrict); this page does not use them yet"
   },
   "rowScopes": {
     "scopeAll": "every listing of the read after search · group · category (or reason) · province: lists, the table, the symbols, the status and reason bars, the two numbers of the headline",
@@ -423,7 +424,7 @@
     "site": "not published at the date of this document; prepared for GitHub Pages from main /root at https://montri-th.github.io/artsedutainment/",
     "handoff": "dist/CityMETER-ArtsEdutainment-Developer-Handoff.zip (START_HERE.md, RELEASE_RECEIPT.json, evidence/, source/)",
     "liveCheck": "npm run verify:live (after publishing)",
-    "cacheTag": "?v=20261225-r3 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; bump it with package.json version (tests/release.test.js)"
+    "cacheTag": "?v=20261225-r4 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; bump it with package.json version (tests/release.test.js)"
   },
   "namesContract": {
     "th": "the name as the source writes it (a telephone number or a street address a source wrote into a name is removed)",
