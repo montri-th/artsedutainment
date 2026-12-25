@@ -29,6 +29,7 @@ import {areaWord} from './areas.js';
 import {cueMarkup} from './cues.js';
 import {actionBar} from './ask.js';
 import {trendSection} from './context.js';
+import {sizeWords} from './grounds.js';
 
 const NUMBER = new Intl.NumberFormat('th-TH', {maximumFractionDigits: 0});
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -137,6 +138,7 @@ export function provenance(ctx = {}, boundary = '', {rail = false, terrain = fal
     venue ? `ทะเบียนศูนย์การค้า CityMETER ${thaiDate(meta.context?.venues?.asOf || '')}`.trim() : '',
     rail ? `CityMETER Transit ${thaiDate(meta.context?.rail?.asOf || '')}`.trim() : '',
     terrain ? `SRTM 30 ม. (2543)${ctx.osmDate ? ` · OSM ${thaiDate(ctx.osmDate)}` : ''}` : '',
+    ctx.grounds?.day ? `ขอบเขตบริเวณ OpenStreetMap ${thaiDate(ctx.grounds.day)}` : '',
     // The area's context series (CityMETER Administrative Area) joins the source part while its section shows.
     ctx.trendSource || ''].filter(Boolean);
   const checkedText = checked ? thaiDate(checked) : thaiDateRange(meta.checkedFrom || meta.asOf || '', meta.checkedOn || meta.asOf || '');
@@ -567,6 +569,18 @@ function linkedSection(d) {
   return `<section class="panel-section linked-section"><div class="section-heading">${heading('dataset', title)}<span class="hint">${num(d.children.length)} ${esc(METRICS.all.one)}</span></div>${placeList(d.children)}</section>`;
 }
 
+/**
+ * The grounds of the open listing (js/grounds.js): the size of the shape OpenStreetMap maps under its name — never the area of
+ * a title deed — and one sentence on where the outline comes from and, for a point outside it, how far away that point is.
+ */
+function groundsFact(g) {
+  if (!g) return '';
+  if (g.loading) return `<p class="fact-line grounds-line">${pic('area', 'fact-icon')}<span class="hint">กำลังอ่านขอบเขตบริเวณ</span></p>`;
+  const size = sizeWords(g.sqm), out = g.pinM ? ` · หมุดตามทะเบียนอยู่นอกเส้น ห่าง ${num(g.pinM)} ม.` : '';
+  return `<p class="fact-line grounds-line">${pic('area', 'fact-icon')}<span>ขนาดบริเวณตามแผนที่ OpenStreetMap</span> ${nw(`<strong class="data-number">${esc(size.rai)}</strong>`)} · ${nw(`<span class="data-number">${esc(size.sqm)}</span>`)} <span class="hint">ไม่ใช่เนื้อที่ตามเอกสารสิทธิ์</span></p>
+      <p class="fact-line grounds-note"><span class="hint">เส้นขอบมาจาก OpenStreetMap ณ ${esc(thaiDate(g.day))}${out}</span></p>`;
+}
+
 export function renderPlace(d, ctx = {}) {
   if (!d) return '';
   const r = d.row, w = d.words;
@@ -617,7 +631,7 @@ export function renderPlace(d, ctx = {}) {
         <h2>${esc(r.name || r.nameEn || 'ไม่มีชื่อ')}</h2>
         ${subLine(r, 'branch-name', 'p')}</div></div>
       <div class="fact-chips">${statusChip}${reasonChips}${typeChip}${areaChip}${pointChip}${railChip}${nextChip}${buildingChip}</div>
-      ${relationLine}${networkLine}${venueLine}${placeLine}
+      ${relationLine}${networkLine}${venueLine}${placeLine}${groundsFact(ctx.grounds)}
       ${actionBar({kind: 'place', row: r, area: d.area ? {place: `${w.area}${d.area.name}`, province: prov} : r.province ? {place: '', province: prov} : null,
         point: ownPoint(r) ? {lat: r.latitude, lon: r.longitude, role: 'point'} : hasPoint(r) ? {lat: r.latitude, lon: r.longitude, role: 'reference'} : null, metric: r.kind})}
       <details class="source-details"><summary>ที่มาและพิกัด</summary>

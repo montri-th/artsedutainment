@@ -1,0 +1,13 @@
+{
+ "schema": "citymeter-freshness/1",
+ "demo": "artsedutainment",
+ "builtOn": "2026-12-25",
+ "sources": [
+  {"id": "listings", "th": "พิพิธภัณฑ์ ศิลปะ และแหล่งเรียนรู้ · ทะเบียนวิจัย CityMETER", "en": "Museums, art and learning places · CityMETER research register", "cycle": "round", "newest": "2026-12-25", "readOn": "2026-12-25", "lateAfterDays": 365, "lane": "B", "uses": ["count", "map", "answer", "ranking"], "from": {"newest": "data/arts-edutainment.json#meta.checkedOn", "readOn": "data/arts-edutainment.json#meta.readOn", "cycle": "DATA_METHOD.md: “esearch master”"}},
+  {"id": "retail-venues", "th": "ศูนย์การค้าที่ตั้งของสถานที่ · CityMETER Shopping Center", "en": "Retail venues the places stand in · CityMETER Shopping Center", "cycle": "round", "newest": "2026-12-14", "readOn": null, "lateAfterDays": 365, "lane": "B", "uses": ["place"], "from": {"newest": "data/arts-edutainment.json#meta.context.venues.asOf", "cycle": "DATA_METHOD.md: “CityMETER retail venue registry”"}},
+  {"id": "rail-stations", "th": "สถานีรถไฟฟ้า · CityMETER Transit", "en": "Rail stations · CityMETER Transit", "cycle": "round", "newest": "2026-10-31", "readOn": null, "lateAfterDays": 365, "lane": "B", "uses": ["aha-rail", "rail-compare", "action=select-station"], "from": {"newest": "data/arts-edutainment.json#meta.context.rail.asOf", "cycle": "DATA_METHOD.md: “transit-data-”"}},
+  {"id": "civil-register", "th": "คนในทะเบียนราษฎรรายเดือน · กรมการปกครอง", "en": "Registered population by month · Department of Provincial Administration", "cycle": "monthly", "newest": null, "readOn": null, "lateAfterDays": 75, "lane": "A", "uses": ["population", "population-age-0-14"], "of": {"demo": "administrativearea", "source": "civil-register"}},
+  {"id": "place-outlines", "th": "เส้นขอบและขนาดบริเวณของสถานที่ · OpenStreetMap", "en": "Outlines and size of the places’ grounds · OpenStreetMap", "cycle": "round", "newest": "2026-12-24", "readOn": null, "lateAfterDays": 365, "lane": "B", "uses": ["place"], "from": {"newest": "data/grounds.json#osmDataDate", "cycle": "DATA_METHOD.md: “อ่านทีละคู่”"}, "files": ["data/grounds.json"]}
+ ],
+ "noFigures": {"data/area-index.json": "outlines and names of areas and lines", "data/provinces.geojson": "outlines and names of areas and lines"}
+}
