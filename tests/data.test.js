@@ -43,9 +43,9 @@ test('arts-edutainment.json decodes every publishable row of the master; ids uni
   assert.equal(data.dropped, 0);
   assert.equal(data.rows.length, raw.meta.rows);
   assert.equal(new Set(data.rows.map(r => r.id)).size, data.rows.length);
-  assert.deepEqual(raw.meta.kinds.map(k => [k.id, k.rows]), [['listed', 88], ['review', 1219]]);
+  assert.deepEqual(raw.meta.kinds.map(k => [k.id, k.rows]), [['listed', 100], ['review', 1207]]);
   for (const k of raw.meta.kinds) assert.equal(data.rows.filter(r => r.kind === k.id).length, k.rows, k.id);
-  assert.deepEqual([raw.meta.rows, raw.meta.listed, raw.meta.review], [1307, 88, 1219]);
+  assert.deepEqual([raw.meta.rows, raw.meta.listed, raw.meta.review], [1307, 100, 1207]);
   assert.equal(raw.meta.registryId, 'research.TH.arts_edutainment');
   assert.equal(raw.meta.productId, 'citymeter-arts-edutainment');
   assert.equal(raw.meta.datasetKey, 'artsEdutainment');
@@ -53,7 +53,12 @@ test('arts-edutainment.json decodes every publishable row of the master; ids uni
   for (const k of ['title', 'tab', 'exportSha256', 'exportedOn', 'rows']) assert.ok(raw.meta.master[k], k);
   assert.match(raw.meta.master.exportSha256, /^[a-f0-9]{64}$/);
   assert.equal(report.masterExportSha256, raw.meta.master.exportSha256);
-  assert.equal(raw.meta.readOn, '2026-12-24', 'the day the master was read');
+  assert.equal(raw.meta.readOn, '2026-12-25', 'the day the master was read');
+  // The master checks its rows in rounds; every row keeps its own day.
+  assert.deepEqual([raw.meta.checkedFrom, raw.meta.checkedOn, raw.meta.checkedDays], ['2026-11-08', '2026-12-25', [{day: '2026-11-08', rows: 1289}, {day: '2026-12-25', rows: 18}]]);
+  assert.equal(data.rows.filter(r => r.checkedOn === '2026-12-25').length, 18);
+  assert.equal(data.rows.filter(r => r.checkedOn === '2026-12-25' && r.kind === 'listed').length, 12, 'the later round added 12 listings to the register’s count');
+  assert.ok(data.rows.every(r => /^2026-1[12]-\d{2}$/.test(r.checkedOn)));
   assert.match(raw.meta.builtOn, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(raw.meta.builtOn >= raw.meta.readOn, 'built on or after the day the master was read');
   assert.equal(raw.meta.asOf, '2026-11-08', 'the date the master checked its sources');
@@ -91,7 +96,7 @@ test('read contract: one register read three ways; the default read is every lis
     assert.equal(METRICS[k].id, k);
   }
   assert.equal(filterRows(data.rows, {kind: 'listed'}).length + filterRows(data.rows, {kind: 'review'}).length, data.rows.length, 'the two statuses partition the listings');
-  assert.deepEqual(statusOf(data.rows).map(s => [s.id, s.th, s.count]), [['listed', STATUS_TH.listed, 88], ['review', STATUS_TH.review, 1219]]);
+  assert.deepEqual(statusOf(data.rows).map(s => [s.id, s.th, s.count]), [['listed', STATUS_TH.listed, 100], ['review', STATUS_TH.review, 1207]]);
   assert.deepEqual(config.counted.count_eligibility, ['eligible_bounded_source_listed_metric'], 'the count rule is the master’s own column, named in the config');
   // Every row with a province is in the default read (the two rows without one are listed, in no area).
   const shown = filterRows(data.rows, {kind: DEFAULT_METRIC});
@@ -126,7 +131,7 @@ test('every listing carries its status: one that passes the count rule has no re
 test('area totals: a listing the master links to another published listing is visible under that label and is not added', () => {
   const {raw, data} = load();
   const t = raw.meta.totals;
-  assert.deepEqual([t.rows, t.passCountRule, t.waiting, t.added, t.addedInProvince, t.withoutProvince], [1307, 88, 1219, 1208, 1206, 2]);
+  assert.deepEqual([t.rows, t.passCountRule, t.waiting, t.added, t.addedInProvince, t.withoutProvince], [1307, 100, 1207, 1208, 1206, 2]);
   assert.deepEqual(t.notAdded, {duplicate: 82, part: 15, network: 2});
   assert.equal(t.added + 82 + 15 + 2, t.rows);
   const added = additiveRows(data.rows), linked = data.rows.filter(r => !r.additive);
@@ -174,8 +179,8 @@ test('points: every point the master records, inside Thailand and inside the row
   const withPoint = data.rows.filter(hasPoint);
   assert.deepEqual([withPoint.length, withPoint.filter(ownPoint).length, withPoint.filter(unverifiedPoint).length, withPoint.filter(r => r.point === 'venue').length], [947, 47, 862, 38]);
   assert.deepEqual(raw.meta.counts.placed, {own: 47, none: 360, venue: 38, raw: 862});
-  assert.deepEqual(raw.meta.counts.placedListed, {own: 47, none: 34, venue: 6, raw: 1});
-  assert.deepEqual(raw.meta.counts.placedReview, {none: 326, raw: 861, venue: 32});
+  assert.deepEqual(raw.meta.counts.placedListed, {own: 47, none: 34, venue: 6, raw: 13});
+  assert.deepEqual(raw.meta.counts.placedReview, {none: 326, raw: 849, venue: 32});
   // The statuses are named one by one in the config: selected, recorded without selection, marked wrong, none.
   assert.deepEqual(config.point.own.map(o => [o.geometry_status[0], o.geometry_role[0]]), [
     ['osm_element_matched', 'osm_site_reference_point_not_entrance'], ['address_point_matched', 'address_building_reference_point_not_entrance']]);
@@ -214,12 +219,12 @@ test('points: every point the master records, inside Thailand and inside the row
     }
   }
   assert.equal(data.rows.filter(r => r.kind === 'listed' && !hasPoint(r)).length, 34, 'listings that pass the count rule and have no point: in their province only');
-  assert.equal(data.rows.filter(r => r.kind === 'listed' && r.point === 'raw').length, 1, 'one of them stands on a position the master has not selected');
+  assert.equal(data.rows.filter(r => r.kind === 'listed' && r.point === 'raw').length, 13, 'thirteen of them stand on a position the master has not selected: the source directory publishes it');
 });
 
 test('minimal facts only: the columns of a row are identity, location, status and source — no telephone, address, e-mail or note', () => {
   const {raw} = load();
-  assert.deepEqual(Object.keys(raw.cols).sort(), ['add', 'admin', 'ctype', 'district', 'group', 'key', 'kind', 'lat', 'lon', 'name', 'parent', 'place', 'point', 'province', 'rail', 'rail2', 'rail2M', 'railM', 'ref', 'rel', 'src', 'type', 'venue'].sort());
+  assert.deepEqual(Object.keys(raw.cols).sort(), ['add', 'admin', 'checked', 'ctype', 'district', 'group', 'key', 'kind', 'lat', 'lon', 'name', 'parent', 'place', 'point', 'province', 'rail', 'rail2', 'rail2M', 'railM', 'ref', 'rel', 'src', 'type', 'venue'].sort());
   assert.deepEqual(Object.keys(raw).sort(), ['cols', 'districts', 'groups', 'kinds', 'links', 'meta', 'provinces', 'reasons', 'refs', 'siteOnly', 'stacks', 'stations', 'texts', 'twins', 'types', 'venues', 'vocab'].sort());
   assert.deepEqual(raw.vocab, {admin: ['point', 'near', 'province'], point: ['', 'own', 'venue', 'raw'], rel: ['', 'duplicate', 'part', 'network']});
   const phone = /(?<!\d)(?:\+66|0)\d{1,2}[\s\-.]?\d{3}[\s\-.]?\d{3,4}(?!\d)/, email = /[\w.+-]+@[\w-]+\.[\w.]+/, postal = /(?<!\d)[1-9]\d{4}(?!\d)/;
@@ -265,10 +270,10 @@ test('groups: at most six, each with Thai and English labels; every category bel
   const pass = filterRows(data.rows, {kind: 'listed'});
   const byGroup = pass.reduce((m, r) => ({...m, [r.groupId]: (m[r.groupId] || 0) + 1}), {});
   assert.deepEqual(byGroup, raw.meta.counts.groups);
-  assert.deepEqual(byGroup, {art: 21, history: 12, science: 17, nature: 34, learning: 1, show: 3});
+  assert.deepEqual(byGroup, {art: 23, history: 15, science: 24, nature: 34, learning: 1, show: 3});
   const reasons = typesOf(filterRows(data.rows, {kind: 'review'}), {limit: Infinity, ctypes: data.ctypes, reasons: true});
   assert.deepEqual(Object.fromEntries(reasons.map(t => [t.id, t.count])), raw.meta.counts.reasons);
-  assert.deepEqual(raw.meta.counts.mainReason, {duplicate: 482, access: 14, component: 189, directory: 474, historical: 9, scope: 8, planned: 18, identity: 19, closed: 6});
+  assert.deepEqual(raw.meta.counts.mainReason, {duplicate: 482, access: 14, component: 189, directory: 462, historical: 9, scope: 8, planned: 18, identity: 19, closed: 6});
 });
 
 test('the master’s own count stays what it is: no two listings that pass the count rule share a name in a province, and none is a possible duplicate', () => {
@@ -279,7 +284,7 @@ test('the master’s own count stays what it is: no two listings that pass the c
   assert.equal(names.size, pass.length);
   assert.equal(filterRows(data.rows, {kind: 'review', type: 'duplicate'}).length, 485);
   assert.ok(!pass.some(r => r.ctypes.includes('duplicate') || r.relation));
-  assert.equal(summarize(pass).count, 88);
+  assert.equal(summarize(pass).count, 100);
 });
 
 test('rail context: stations of CityMETER Transit, the nearest within 2 km in a straight line from a listing’s point', () => {
@@ -288,7 +293,7 @@ test('rail context: stations of CityMETER Transit, the nearest within 2 km in a 
   assert.match(raw.meta.context.rail.commit, /^[0-9a-f]{40}$/);
   assert.match(raw.meta.context.venues.commit, /^[0-9a-f]{40}$/);
   const withRail = data.rows.filter(r => r.rail);
-  assert.deepEqual([withRail.length, withRail.filter(r => r.kind === 'listed').length], [192, 19]);
+  assert.deepEqual([withRail.length, withRail.filter(r => r.kind === 'listed').length], [192, 22]);
   for (const r of withRail) {
     assert.ok(hasPoint(r) && r.rail.station.status === 'operating' && r.rail.m <= 2000, r.id);
     assert.ok(Math.abs(distanceM(r.latitude, r.longitude, r.rail.station.lat, r.rail.station.lon) - r.rail.m) <= 2, `${r.id}: the distance is the straight line`);

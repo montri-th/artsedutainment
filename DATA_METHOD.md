@@ -1,14 +1,14 @@
 # CityMETER · Arts and Edutainment — data and method
 
-รุ่น 0.1.1 · 25 ธันวาคม 2569 · ทะเบียนวิจัยอ่าน 24 ธันวาคม 2569 (แหล่งข้อมูลในทะเบียนตรวจ 8 พฤศจิกายน 2569)
+รุ่น 0.1.2 · 25 ธันวาคม 2569 · ทะเบียนวิจัยอ่าน 25 ธันวาคม 2569 (แหล่งข้อมูลในทะเบียนตรวจ 8 พฤศจิกายน และ 25 ธันวาคม 2569)
 
 หน้านี้แสดง **รายการ** ของพิพิธภัณฑ์ หอศิลป์ ศูนย์วิทยาศาสตร์ แหล่งเรียนรู้ สวนสัตว์ สถานแสดงพันธุ์สัตว์น้ำ สวนพฤกษศาสตร์ และการแสดงวัฒนธรรม ตามที่แหล่งข้อมูลระบุ ในทะเบียนวิจัยของ CityMETER รายการหนึ่งคือสิ่งที่แหล่งข้อมูลแห่งหนึ่งเขียนถึง ยังไม่ใช่สถานที่ที่มีคนไปตรวจหน้างาน และไม่ได้บอกว่าวันนี้เปิดให้เข้าชม
 
 ## วิธีนับ — อ่านตัวเลขในหน้าอย่างไร
 
-- **สองตัวเลขคู่กันเสมอ:** 1,307 รายการในทะเบียนวิจัย · 88 รายการผ่านกติกานับของทะเบียน อีก 1,219 รายการรอตรวจ ทุกรายการมีป้ายสถานะ และรายการที่รอตรวจบอกเหตุทุกข้อ
+- **สองตัวเลขคู่กันเสมอ:** 1,307 รายการในทะเบียนวิจัย · 100 รายการผ่านกติกานับของทะเบียน อีก 1,207 รายการรอตรวจ ทุกรายการมีป้ายสถานะ และรายการที่รอตรวจบอกเหตุทุกข้อ
 - **กติกานับของทะเบียน:** นับหนึ่งรายการต่อสถานที่เข้าชมอิสระที่แหล่งหลักของสถานที่นั้นระบุ ในขอบเขตที่ทะเบียนวิจัยรับไว้ ไม่นับคู่ที่อาจซ้ำหรือที่อยู่ขัดกัน บันทึกย้อนหลัง โครงการ ส่วนประกอบของสถานที่อื่น จุดบริการของเครือข่าย และรายการที่มีแต่ในสารบบ
-- **แสดงทุกรายการตามที่เจ้าของขอ** (24 ธันวาคม 2569): หน้าแรกจึงรวมรายการที่ยังไม่ได้ตรวจและตำแหน่งที่ยังไม่ยืนยันด้วย โดยติดป้ายทุกจุด ตัวเลข 88 ยังเป็นยอดตามกติกาของทะเบียน กดดูได้ในปุ่ม “ผ่านกติกานับ”
+- **แสดงทุกรายการตามที่เจ้าของขอ** (24 ธันวาคม 2569): หน้าแรกจึงรวมรายการที่ยังไม่ได้ตรวจและตำแหน่งที่ยังไม่ยืนยันด้วย โดยติดป้ายทุกจุด ตัวเลข 100 ยังเป็นยอดตามกติกาของทะเบียน กดดูได้ในปุ่ม “ผ่านกติกานับ”
 - **ยอดของพื้นที่นับรายการละครั้ง:** 1,208 จาก 1,307 รายการอยู่ในยอดพื้นที่ อีก 99 รายการไม่นับซ้ำ เพราะทะเบียนผูกไว้กับรายการอื่น (อาจซ้ำ 82 · เป็นส่วนหนึ่งของรายการอื่น 15 · เป็นชื่อเครือข่ายที่แต่ละแห่งมีรายการแยก 2) รายการเหล่านี้ยังเห็นในรายชื่อและบนแผนที่ พร้อมป้าย “ไม่นับซ้ำในยอดพื้นที่”
 - **สถานที่เดียวอาจมีมากกว่าหนึ่งรายการ:** ทะเบียนจับคู่รายการที่อาจซ้ำไว้เพียงบางส่วน หน้านี้ไม่ตัดรายการซ้ำเองจากชื่อหรือระยะทาง จำนวนรายการจึงไม่ใช่จำนวนสถานที่
 - **จุดบนแผนที่มีสามแบบ:** สัญลักษณ์ทึบคือจุดอ้างอิงที่ทะเบียนเลือกแล้ว (47 รายการ) หรือจุดอ้างอิงของศูนย์การค้าที่รายการระบุว่าตั้งอยู่ (38 รายการ) สัญลักษณ์โปร่งคือ “ตำแหน่งยังไม่ยืนยัน” ตามที่สารบบต้นทางระบุ (862 รายการ) อีก 360 รายการยังไม่มีจุด ระบุได้แค่จังหวัด ไม่มีจุดใดเป็นทางเข้า
@@ -22,7 +22,7 @@
 
 | What | Source | Date | How it enters |
 |---|---|---|---|
-| Listings | The research master “CityMETER Arts and Edutainment Thailand — Research Master” (dataset registry `research.TH.arts_edutainment`, group Living), tab `02_STORES` with its count view, decisions, sources, observations, venue links, closed list, merge review and policy tabs | sources checked 2026-11-08; master exported 2026-12-24 (xlsx, SHA-256 `85db4dfd3ada8e801088627adc2f2141bfa02992818c4b0ea02ce95487f1a47b`, 2,902 rows) | `scripts/build-data.py` with `scripts/dataset.json`; the export stays outside the repository |
+| Listings | The research master “CityMETER Arts and Edutainment Thailand — Research Master” (dataset registry `research.TH.arts_edutainment`, group Living), tab `02_STORES` with its count view, decisions, sources, observations, venue links, closed list, merge review and policy tabs | sources checked 2026-11-08 and, for 18 of the published rows, 2026-12-25; master exported 2026-12-25 (xlsx, SHA-256 `e8943754a615dbff57c488ce18a97c59ff8854d2d90bdf3f1c54dab9a294c02e`, 2,902 rows) | `scripts/build-data.py` with `scripts/dataset.json`; the export stays outside the repository |
 | Provinces and districts | CityMETER production frames (77 provinces, 928 เขต/อำเภอ) as the demo family publishes them | read 2026-10-23 (outlines) and 2026-11-01 (base info) | `scripts/build-frames.py`, carried unchanged from CityMETER · Tourist Destination 0.3.5 (`montri-th/touristdestination` @ `9c922c89e54681979b6de45f4b5d33152fb94df7`); each file names the file and SHA-256 it was copied from |
 | Rail stations | CityMETER · Transit, release `transit-data-2026-10-31-r1` (`montri-th/transit` @ `7b8b1fc5c32f95c6a7d5272ba9eff7279f9f7b0c`): 195 operating stations and 106 under construction | 2026-10-31 | read at build time |
 | Retail venues | The CityMETER retail venue registry as CityMETER · Shopping Center publishes it (`montri-th/shoppingcenter` @ `35d9c2c7c77ec5ab941e0b9e36cbe9dcf41cb797`, `data/venues.json`) | 2026-12-14 | read at build time, joined by venue id only |
@@ -35,24 +35,26 @@ Every row of the file is a row of the master. Nothing is added from another sour
 
 **Grain.** One row is one listing: a place or a part of a place as a source names it. It is a source observation. It is not a field-verified place and it is not a statement that a place is open today.
 
-**The register’s count rule (the master’s own).** One count per independently visitable place that its own primary source lists, within the scope the research master has accepted. The master keeps a count view (88 rows) and a decision for every other row (2,814 rows) with reason codes; the two partition its 2,902 rows. This repository reads that partition; it does not decide what counts.
+**The register’s count rule (the master’s own).** One count per independently visitable place that its own primary source lists, within the scope the research master has accepted. The master keeps a count view (100 rows) and a decision for every other row (2,802 rows) with reason codes; the two partition its 2,902 rows. This repository reads that partition; it does not decide what counts.
+
+**Check days.** The master checks its rows in rounds and every listing keeps its own day (`meta.checkedDays`: 1,289 on 2026-11-08, 18 on 2026-12-25). In the later round the museums’ and learning places’ own pages were read: 12 of them state who runs the place and that it receives visitors, and moved from “waits” to the count (88 → 100); 6 turned out to be a part of another place and wait for that reason alone. The country, a province and a district read “ตรวจแหล่ง 8 พ.ย. – 25 ธ.ค. 2569”; a listing reads its own day.
 
 **Every listing is shown, at the owner’s request (2026-12-24).** The default read holds every publishable listing, with its status:
 
 | Read (`?m=`) | Listings | What it is |
 |---|---:|---|
 | ทุกรายการ (default) | 1,307 | every publishable listing of the register |
-| ผ่านกติกานับ (`m=listed`) | 88 | the listings that pass the register’s count rule: the register’s own count |
-| รอตรวจ (`m=review`) | 1,219 | the listings that wait for a check, each with every reason the master records |
+| ผ่านกติกานับ (`m=listed`) | 100 | the listings that pass the register’s count rule: the register’s own count |
+| รอตรวจ (`m=review`) | 1,207 | the listings that wait for a check, each with every reason the master records |
 
-The headline always gives both numbers (“1,307 รายการในทะเบียนวิจัย · 88 รายการผ่านกติกานับ”). The page never says the country has a number of places: the register is a research subset, not a census.
+The headline always gives both numbers (“1,307 รายการในทะเบียนวิจัย · 100 รายการผ่านกติกานับ”). The page never says the country has a number of places: the register is a research subset, not a census.
 
-**Reasons a listing waits** (a listing can carry several; counts over the 1,219):
+**Reasons a listing waits** (a listing can carry several; counts over the 1,207):
 
 | Reason | Listings |
 |---|---:|
-| ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป (public visiting not settled) | 991 |
-| มีในสารบบเท่านั้น ยังไม่มีแหล่งหลักยืนยัน (listed by a directory only) | 832 |
+| ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป (public visiting not settled) | 973 |
+| มีในสารบบเท่านั้น ยังไม่มีแหล่งหลักยืนยัน (listed by a directory only) | 820 |
 | อาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน (possible duplicate or address conflict) | 485 |
 | เป็นส่วนหนึ่งหรือจุดบริการในสถานที่อื่น (part of, or a service point inside, another place) | 206 |
 | รอตรวจตัวตนหรือการเปิดบริการ (identity or operation under review) | 60 |
@@ -152,7 +154,7 @@ It is context for the area: people registered at an address there, not people wh
 
 ## 11. For the research sheet (reported, not patched in `data/`)
 
-- 1,219 listings wait for a check; the reasons above say what the sheet would have to record for each to pass the count rule.
+- 1,207 listings wait for a check; the reasons above say what the sheet would have to record for each to pass the count rule.
 - 862 positions come from one directory and are not selected or checked; 5 of them fall in another province than the one the source names, and 1 is marked invalid.
 - 360 listings have no point; 34 of them pass the count rule.
 - The merge review does not pair every possible duplicate (§2).

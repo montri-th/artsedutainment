@@ -1,10 +1,10 @@
 # CityMETER · Arts and Edutainment
 
-> Listings of museums, galleries, science and learning centres, zoos, aquariums, botanic gardens and cultural shows in Thailand as sources name them in the CityMETER research register, by province and district (เขต/อำเภอ). Every listing carries its status in the register: it passes the register’s count rule, or it waits for a check and says why. A Landometer CityMETER demo, release 0.1.0 (2026-12-25). Research master read 2026-12-24; its sources were checked 2026-11-08. A research register, not a national census.
+> Listings of museums, galleries, science and learning centres, zoos, aquariums, botanic gardens and cultural shows in Thailand as sources name them in the CityMETER research register, by province and district (เขต/อำเภอ). Every listing carries its status in the register: it passes the register’s count rule, or it waits for a check and says why. A Landometer CityMETER demo, release 0.1.2 (2026-12-25). Research master read 2026-12-25; its sources were checked between 2026-11-08 and 2026-12-25. A research register, not a national census.
 
 What one figure means:
 - listing (รายการ) = one row of the research master: a place or a part of a place as a source names it. A source observation: not a field-verified place, and not a statement that a place is open today.
-- the two numbers of the first screen = every listing of the register (1,307) and the listings that pass its count rule (88); the other 1,219 wait for a check. Never “Thailand has N places”.
+- the two numbers of the first screen = every listing of the register (1,307) and the listings that pass its count rule (100); the other 1,207 wait for a check. Never “Thailand has N places”.
 - passes the count rule = the master’s own rule: one count per independently visitable place that its own primary source lists, within the scope the master has accepted. Not a field verification.
 - waits for a check = the master holds the row, with one or more reasons (public visiting not settled, listed by a directory only, possible duplicate or address conflict, part of another place, identity under review, outside the counted scope, planned, historical record, reported closed, province not given).
 - area totals = a listing is added once; 99 listings linked by id to another published listing (a possible duplicate 82, a part 15, a network’s entry 2) stay visible and are not added (1,208 added).
@@ -17,9 +17,9 @@ What one figure means:
 - the area’s context = registered population by month from CityMETER · Administrative Area: people registered at an address, never visitors or an audience.
 
 Snapshot (release 0.1.0; fixtures, recompute from data):
-- 2,902 rows in the master: 1,307 published listings (88 pass the count rule, 1,219 wait) and 1,595 rows withheld for a rights condition (published in no form).
+- 2,902 rows in the master: 1,307 published listings (100 pass the count rule, 1,207 wait) and 1,595 rows withheld for a rights condition (published in no form).
 - 25% of Bangkok’s 255 listings are in Phra Nakhon (25), Samphanthawong (20) and Pathum Wan (18); 18 of those 63 are within 500 m of an operating rail station, against 30 of 128 listings with a point in the rest of Bangkok; outside Bangkok, Mueang Chiang Mai holds 27.
-- Listings that pass the count rule: 6 of Bangkok’s 21 are in Pathum Wan; 30 provinces and 36 districts hold one.
+- Listings that pass the count rule: 10 of Bangkok’s 24 are in Pathum Wan and Phra Nakhon; 31 provinces and 41 districts hold one.
 - 76 of 77 provinces and 320 of 928 districts hold a listing.
 
 Deep links (https://montri-th.github.io/artsedutainment/ once published; the shared CityMETER address grammar):

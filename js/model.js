@@ -158,6 +158,8 @@ export function decodeDataset(json, index) {
       venue, place: c.place[i] >= 0 ? texts[c.place[i]] || '' : '',
       source: c.src[i] >= 0 ? links[c.src[i]] || '' : '', pointRef: c.ref[i] >= 0 ? refs[c.ref[i]] || '' : '',
       sourceSite: siteOnly[c.key[i]]?.source || '', pointSite: siteOnly[c.key[i]]?.point || '',
+      // The day the register last checked this row's evidence (it checks in rounds; every row keeps its own day).
+      checkedOn: json.meta?.checkedDays?.[c.checked?.[i]]?.day || json.meta?.checkedOn || '',
       rail: c.rail[i] >= 0 ? {station: stations[c.rail[i]], m: c.railM[i]} : null,
       railNext: c.rail2[i] >= 0 ? {station: stations[c.rail2[i]], m: c.rail2M[i]} : null,
       twins: twins[String(i)] || 0, stack: stacks[String(i)] || 0,

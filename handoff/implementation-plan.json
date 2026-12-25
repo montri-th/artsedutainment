@@ -2,7 +2,7 @@
   "$schema": "./handoff.schema.json",
   "schemaVersion": "1.5.0",
   "productId": "citymeter-arts-edutainment",
-  "productVersion": "0.1.1",
+  "productVersion": "0.1.2",
   "updatedOn": "2026-12-25",
   "documentType": "implementation-plan",
   "architecture": {
@@ -207,12 +207,12 @@
   ],
   "acceptanceCriteria": [
     {"id": "A1", "scenario": "the frames in data/", "expected": "77 provinces and 928 districts, each file naming the file and SHA-256 it was carried from (CityMETER · Tourist Destination @ 9c922c8)", "verificationType": "unit test (tests/data.test.js, tests/frames.test.js)"},
-    {"id": "A2", "scenario": "rebuild from the export of the receipt", "expected": "2,902 master rows → 1,307 listings (88 pass the count rule, 1,219 wait) and 1,595 withheld; the build stops when the master’s count view and decisions do not partition its rows", "verificationType": "script (scripts/build-data.py) + unit test (tests/data.test.js)"},
+    {"id": "A2", "scenario": "rebuild from the export of the receipt", "expected": "2,902 master rows → 1,307 listings (100 pass the count rule, 1,207 wait) and 1,595 withheld; the build stops when the master’s count view and decisions do not partition its rows", "verificationType": "script (scripts/build-data.py) + unit test (tests/data.test.js)"},
     {"id": "A3", "scenario": "any text file of the tree", "expected": "no id, link or name of a withheld row; every row id a file mentions is a published row", "verificationType": "script (scripts/check-withheld.py) + unit test (tests/withheld.test.js)"},
     {"id": "A4", "scenario": "the listings that pass the count rule", "expected": "exactly the ids of the master’s count view", "verificationType": "script (the builder’s own check; an independent comparison is recorded in handoff/VERIFICATION.md)"},
     {"id": "A5", "scenario": "the three reads", "expected": "all (default) = listed + review; a filter by status returns that status only", "verificationType": "unit test (tests/data.test.js)"},
     {"id": "A6", "scenario": "a listing the master links to another published listing", "expected": "visible in lists, table and map under its label; added to no area total (1,208 of 1,307 added)", "verificationType": "unit test (tests/data.test.js, tests/insight.test.js, tests/views.test.js)"},
-    {"id": "A7", "scenario": "open the page", "expected": "“1,307 รายการในทะเบียนวิจัย · 88 รายการผ่านกติกานับ”, then the district finding with numerator and denominator; never “the country has N”; no listing called open, verified, official or current", "verificationType": "unit test (tests/views.test.js) + local render"},
+    {"id": "A7", "scenario": "open the page", "expected": "“1,307 รายการในทะเบียนวิจัย · 100 รายการผ่านกติกานับ”, then the district finding with numerator and denominator; never “the country has N”; no listing called open, verified, official or current", "verificationType": "unit test (tests/views.test.js) + local render"},
     {"id": "A8", "scenario": "the map’s colour", "expected": "all 41 samples of the LDS count scale by rank; an area without a listing is no_data, never a zero, and gets no label unless it is the selected area (a search that leaves one listing labels one district and one province)", "verificationType": "unit test (tests/insight.test.js, tests/scales.test.js) + LDS parity script"},
     {"id": "A9", "scenario": "a listing on a position the register has not checked", "expected": "the open cue of its group’s series and the words “ตำแหน่งยังไม่ยืนยัน”; no building camera, no Street View", "verificationType": "unit test (tests/views.test.js) + local render"},
     {"id": "A10", "scenario": "open a listing, a district, a station", "expected": "status, every reason, the listing it is linked to, the kind of point, nearest stations, around 1 km; exactly one provenance line", "verificationType": "unit test (tests/views.test.js)"},

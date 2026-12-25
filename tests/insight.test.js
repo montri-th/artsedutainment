@@ -35,16 +35,16 @@ test('one filter away: the listings that pass the count rule, and the listings t
   const {data, index} = load();
   const l = summarizeAreaInsight(of(data, 'listed'), index, {metric: 'listed'});
   assert.equal(l.home, 'BKK');
-  // ปทุมวัน 6, then three เขต tied at 2: the focus never cuts through a tie.
-  assert.deepEqual(l.areas.map(x => [x.id, x.name, x.value]), [['1007', 'ปทุมวัน', 6]]);
-  assert.deepEqual([l.value, l.homePlacedValue, l.homeValue, Math.round(l.share)], [6, 19, 21, 29]);
-  assert.deepEqual([l.rail.focus.within, l.rail.focus.base, l.rail.rest.within, l.rail.rest.base], [5, 6, 5, 13]);
+  // ปทุมวัน 7 and พระนคร 3, then several เขต tied at 2: the focus never cuts through a tie.
+  assert.deepEqual(l.areas.map(x => [x.id, x.name, x.value]), [['1007', 'ปทุมวัน', 7], ['1001', 'พระนคร', 3]]);
+  assert.deepEqual([l.value, l.homePlacedValue, l.homeValue, Math.round(l.share)], [10, 22, 24, 42]);
+  assert.deepEqual([l.rail.focus.within, l.rail.focus.base, l.rail.rest.within, l.rail.rest.base], [7, 10, 4, 12]);
   assert.deepEqual([l.outside.id, l.outside.name, l.outside.province, l.outside.value], ['2004', 'บางละมุง', 'CBI', 5]);
-  assert.deepEqual([l.totalRows, l.placedRows], [88, 54]);
+  assert.deepEqual([l.totalRows, l.placedRows], [100, 66]);
   const r = summarizeAreaInsight(of(data, 'review'), index, {metric: 'review'});
-  assert.deepEqual([all(data, 'review').length, r.totalRows, r.placedRows], [1219, 1120, 799], 'the listings that wait: all of them, those a total adds, those with a point');
-  assert.deepEqual(r.areas.map(x => [x.id, x.value]), [['1001', 23], ['1013', 18], ['1030', 15]]);
-  assert.deepEqual([r.value, r.homeValue, Math.round(r.share), r.outside.id, r.outside.value], [56, 234, 24, '5001', 26]);
+  assert.deepEqual([all(data, 'review').length, r.totalRows, r.placedRows], [1207, 1108, 787], 'the listings that wait: all of them, those a total adds, those with a point');
+  assert.deepEqual(r.areas.map(x => [x.id, x.value]), [['1001', 22], ['1013', 18], ['1030', 15]]);
+  assert.deepEqual([r.value, r.homeValue, Math.round(r.share), r.outside.id, r.outside.value], [55, 231, 24, '5001', 24]);
   // The three reads are one register: what passes and what waits add up to every listing, in the totals too.
   assert.equal(of(data, 'listed').length + of(data, 'review').length, of(data, 'all').length);
 });
@@ -92,10 +92,10 @@ test('district model: EVID-05 — a district without a listing is “no data” 
   assert.ok(!m.areas.some(a => a.state === 'measured_zero'));
   assert.equal(m.areas.reduce((s, a) => s + a.value, 0), 853, 'the districts add the listings a total adds that have a point');
   const listed = buildAreaModel(of(data, 'listed'), index, {metric: 'listed'});
-  assert.deepEqual([listed.noDataCount, listed.areas.filter(a => a.state === 'measured').length, listed.ramp.min, listed.ramp.max, listed.ramp.steps], [892, 36, 1, 6, 41]);
+  assert.deepEqual([listed.noDataCount, listed.areas.filter(a => a.state === 'measured').length, listed.ramp.min, listed.ramp.max, listed.ramp.steps], [887, 41, 1, 7, 41]);
   assert.equal(listed.byId.get('1007').fill, COUNT_SCALE.lut[40]);
   const waits = buildAreaModel(of(data, 'review'), index, {metric: 'review'});
-  assert.deepEqual([waits.noDataCount, waits.areas.filter(a => a.state === 'measured').length, waits.ramp.max], [611, 317, 26]);
+  assert.deepEqual([waits.noDataCount, waits.areas.filter(a => a.state === 'measured').length, waits.ramp.max], [611, 317, 24]);
 });
 
 test('a listing the register links to another one never raises an area total, whichever rows a model is handed', () => {
@@ -114,7 +114,7 @@ test('a listing the register links to another one never raises an area total, wh
 
 test('province frames add the read per province; a province without a listing is “no data”', () => {
   const {data, provincesGeo} = load();
-  for (const [kind, top, max, empty, total] of [['all', 'BKK', 255, 1, 1206], ['listed', 'BKK', 21, 47, 88], ['review', 'BKK', 234, 1, 1118]]) {
+  for (const [kind, top, max, empty, total] of [['all', 'BKK', 255, 1, 1206], ['listed', 'BKK', 24, 46, 100], ['review', 'BKK', 231, 1, 1106]]) {
     const rows = of(data, kind);
     const m = buildProvinceModel(rows, provincesGeo, {metric: kind});
     assert.equal(m.provinces.length, 77);

@@ -429,8 +429,9 @@ export default {
   ],
   patterns: [
     // Provenance line (js/panel.js#provenance)
-    [/^ตรวจแหล่ง (.+)$/, (m, t) => `sources checked ${t.date(m[1])}`],
-    [/^อ่านทะเบียน (.+)$/, (m, t) => `register read ${t.date(m[1])}`],
+    // one part of the date line each: a pattern that reads past “ · ” would leave the next part in Thai
+    [/^ตรวจแหล่ง ([^·]+)$/, (m, t) => `sources checked ${t.date(m[1])}`],
+    [/^อ่านทะเบียน ([^·]+)$/, (m, t) => `register read ${t.date(m[1])}`],
     [/^จุดอ้างอิง OpenStreetMap ?(.*)$/, (m, t) => `reference points: OpenStreetMap${m[1] ? ` ${t.date(m[1])}` : ''}`],
     [/^ทะเบียนศูนย์การค้า CityMETER ?(.*)$/, (m, t) => `CityMETER retail venue registry${m[1] ? ` ${t.date(m[1])}` : ''}`],
     [re(`ประเภท เทียบทั้งประเทศ \\(${U}\\)`), (m) => `Group against the whole country (${MANY[m[1]]})`],
