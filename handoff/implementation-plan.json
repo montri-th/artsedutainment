@@ -2,7 +2,7 @@
   "$schema": "./handoff.schema.json",
   "schemaVersion": "1.5.0",
   "productId": "citymeter-arts-edutainment",
-  "productVersion": "0.1.4",
+  "productVersion": "0.1.5",
   "updatedOn": "2026-12-25",
   "documentType": "implementation-plan",
   "architecture": {
