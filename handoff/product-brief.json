@@ -2,10 +2,10 @@
   "$schema": "./handoff.schema.json",
   "schemaVersion": "1.5.0",
   "productId": "citymeter-arts-edutainment",
-  "productVersion": "0.1.4",
+  "productVersion": "0.1.5",
   "updatedOn": "2026-12-25",
   "documentType": "product-brief",
-  "releaseTag": "20261225-r5",
+  "releaseTag": "20261225-r6",
   "datasetReadOn": "2026-12-25",
   "language": "th (en draft from the Thai)",
   "productName": "CityMETER Arts and Edutainment",
@@ -424,7 +424,7 @@
     "site": "not published at the date of this document; prepared for GitHub Pages from main /root at https://montri-th.github.io/artsedutainment/",
     "handoff": "dist/CityMETER-ArtsEdutainment-Developer-Handoff.zip (START_HERE.md, RELEASE_RECEIPT.json, evidence/, source/)",
     "liveCheck": "npm run verify:live (after publishing)",
-    "cacheTag": "?v=20261225-r5 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; bump it with package.json version (tests/release.test.js)"
+    "cacheTag": "?v=20261225-r6 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; bump it with package.json version (tests/release.test.js)"
   },
   "namesContract": {
     "th": "the name as the source writes it (a telephone number or a street address a source wrote into a name is removed)",
