@@ -74,6 +74,7 @@ import {installMassing, outerRings} from './massing.js';
 import {presetFor, applyPreset, fitPitched, fitBuilding, twoPointBearing, screenBounds, groundAt, pieceGround, groundProbes, BUILDING_MAX_ZOOM} from './shell/camera.js';
 import {installVenueXray} from './shell/venue-xray.js';
 import {installSiteCampus} from './shell/venue-campus.js';
+import {createGrounds, framePoints, widthM, groundsCamera, groundsRegion, fitGrounds, buildingsInGrounds, installGroundsLayer, GROUNDS_MIN_ZOOM} from './grounds.js';
 import {guardRetainedTiles, guardElevationFreeze, mapBudget, budgetPixelRatio, watchContext} from './shell/maplibre-guard.js';
 import {buildBreadcrumb, renderBreadcrumb, breadcrumbText} from './breadcrumb.js';
 import {rampLegendHTML} from './scales.js';
@@ -82,6 +83,10 @@ import {installPlaceLabels} from './labels.js';
 import {installTerrain, terrainFacts, terrainChips, TERRAIN} from './shell/terrain.js';
 import {createCodec, createNavigator} from './shell/url.js';
 import {pageTitle} from './shell/title.js';
+import {createMarket} from './shell/market.js';
+import {pageFreshness} from './shell/fresh-line.js';
+
+const freshness = pageFreshness();        // which source waits for its next round (data/freshness.json)
 
 const $ = id => document.getElementById(id);
 const FIELDS = ['search', 'group', 'type', 'province'];
@@ -114,6 +119,8 @@ const state = {
   blueBuildings: false, lastPreset: '',
   // Building camera: the x-ray solid, what was framed last ({id, key, refits}) and whether the user moved the map since.
   xray: null, framed: null, userCamera: false,
+  // The grounds of places (js/grounds.js): the outlines, their layer, the drawn buildings inside the open one, and the outline whose surroundings the map was asked for and has read.
+  grounds: null, groundsLayer: null, groundsLit: null, groundsAsked: '', groundsRead: '',
 };
 
 /* ---------- address (citymeter-shell, js/shell/url.js) ---------- */
@@ -154,9 +161,22 @@ const currentBuilding = () => (state.panel.mode === 'building' ? state.buildingS
  * perspective, zoomed to fit). The reference point of a retail venue is not the place's own position: a place that
  * carries one is framed with its surroundings instead (fitPlacePoint).
  */
-const eyeRow = r => ownPoint(r);
+// A place whose grounds OpenStreetMap maps under its name is looked at as its whole site, wherever its point stands (js/grounds.js).
+const eyeRow = r => ownPoint(r) || Boolean(r && state.grounds?.has(r.id));
+/** The outline of the open listing's grounds: null without one, undefined while its file is on the way. */
+const openGrounds = () => (state.panel.mode === 'place' && state.grounds ? state.grounds.of(state.panel.id) : null);
+/** What the camera holds of the open grounds: the outline, and the listing's own point when that stands outside. */
+const heldOf = g => { const r = rowById(g.key); return framePoints(g, hasPoint(r) ? [r.longitude, r.latitude] : null); };
+/** The camera of the open grounds, by the width of what is framed and how far the buildings in them reach; '' without an outline. */
+const groundsView = () => {
+  const g = openGrounds();
+  if (g) return groundsCamera(widthM(heldOf(g)), widthM(g.outer), state.groundsRead === g.key ? state.groundsLit?.reachM || 0 : null);
+  return g === undefined && !ownPoint(rowById(state.panel.id)) ? 'model' : '';   // on its way to a point nobody checked: the ground round that point
+};
+/** What the panel says of the open grounds: null without an outline, {loading} while the file is on its way. */
+const groundsCtx = () => { const g = openGrounds(); return g === undefined ? {loading: true} : g && {sqm: g.sqm, pinM: g.pinM, day: state.grounds.day}; };
 const twoPoint = () => state.panel.mode === 'building' || (state.panel.mode === 'place' && eyeRow(rowById(state.panel.id)));
-const cameraPreset = () => presetFor({view3d: state.view3d, mode: state.panel.mode === 'overview' ? 'overview' : 'detail', twoPoint: twoPoint()});
+const cameraPreset = () => presetFor({view3d: state.view3d, mode: state.panel.mode === 'overview' ? 'overview' : 'detail', twoPoint: twoPoint() && groundsView() !== 'model'});
 
 function saveURL() {
   const f = values(), p = new URLSearchParams();
@@ -189,8 +209,8 @@ function applyTheme() {
 }
 
 function disposeSpatial() {
-  for (const k of ['placeLabels', 'terrain', 'campus', 'xray', 'massing', 'pins', 'stations']) { try { state[k]?.dispose(); } catch (e) { console.warn('dispose', k, e); } state[k] = null; }
-  state.areaLayers = null; state.provinceLayers = null; state.join = null; refreshJoin.key = ''; syncFocusBuilding.key = '';
+  for (const k of ['placeLabels', 'terrain', 'campus', 'xray', 'groundsLayer', 'massing', 'pins', 'stations']) { try { state[k]?.dispose(); } catch (e) { console.warn('dispose', k, e); } state[k] = null; }
+  state.areaLayers = null; state.provinceLayers = null; state.join = null; state.groundsLit = null; state.groundsRead = ''; refreshJoin.key = ''; syncFocusBuilding.key = '';
 }
 
 /* ---------- selection ---------- */
@@ -449,6 +469,14 @@ function explicitInsight() {
   return {...state.insight, areas, areaIds: areas.map(a => a.id), count: state.rows.length, value: areas.reduce((s, a) => s + a.value, 0)};
 }
 
+// Reading the market (shared shell, js/shell/market.js): the area on screen, or the whole country without one, or the place that is open.
+const market = createMarket({fetchJSON, dataset: 'artsedutainment'});
+function marketView() {
+  const {mode, id} = state.panel, r = mode === 'place' ? rowById(id) : mode === 'building' ? currentBuilding()?.rows.find(hasPoint) : null, a = mode === 'area' && areaById(id);
+  if (r) return hasPoint(r) ? {lon: r.longitude, lat: r.latitude, province: r.province, district: r.area || ''} : {code: r.area ? `${r.province}/D/${r.area}` : r.province};
+  return a ? {code: `${a.province}/D/${a.id}`} : mode === 'overview' ? {code: values().province || 'TH'} : null;
+}
+
 function renderPanel(summary = summarize(state.rows)) {
   const view = $('panel-view');
   const {mode, id} = state.panel;
@@ -461,7 +489,7 @@ function renderPanel(summary = summarize(state.rows)) {
   } else if (mode === 'station') html = renderStation(state.stationProfile, ctx);
   else if (mode === 'building') html = renderBuilding(buildBuildingProfile(currentBuilding(), state.index, groups, {metric}), ctx);
   else if (mode === 'place') {
-    html = renderPlace(buildPlaceDetail(rowById(id), {scopeRows: state.scopeRows, allRows: state.data.rows, index: state.index, groups, building: placeBuilding(id)}), ctx);
+    html = renderPlace(buildPlaceDetail(rowById(id), {scopeRows: state.scopeRows, allRows: state.data.rows, index: state.index, groups, building: placeBuilding(id)}), {...ctx, grounds: groundsCtx()});
   }
   state.renderedSig = panelSpatialSig();
   if (!html) {
@@ -478,6 +506,7 @@ function renderPanel(summary = summarize(state.rows)) {
     $('map-aha').hidden = true;
   }
   view.innerHTML = html;
+  market.mount(view, marketView(), {fold: '#ctx-trend'});
   view.dataset.mode = mode;
   if (mode === 'place') fillTerrain(rowById(id));
   $('panel').dataset.mode = mode;
@@ -653,7 +682,7 @@ function selectPlace(id, {fly = true, showPopup = false, fromPin = false} = {}) 
   if (state.loaded) {
     state.framed = null;
     if (eyeRow(r)) {
-      frameFocus();
+      if (!frameFocus()) { state.userCamera = false; fitPlacePoint(r); }   // its outline is on the way: the ground round its point first
       if (showPopup && !mobilePortrait()) {
         state.popup = new maplibregl.Popup({maxWidth: '280px', offset: 14, closeButton: true}).setLngLat([r.longitude, r.latitude]).setDOMContent(placePopup(r)).addTo(state.map);
       }
@@ -714,7 +743,7 @@ function selectBuilding(key) {
 function refreshJoin() {
   if (!state.loaded) return false;
   const pieces = state.massing?.buildings() || [];
-  const key = `${state.massing?.version ?? 0}|${state.scopeKey}`;
+  const g = openGrounds() || null, key = `${state.massing?.version ?? 0}|${state.scopeKey}|${g?.key || ''}`;
   if (key === refreshJoin.key && state.join) return false;
   refreshJoin.key = key;
   let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
@@ -722,8 +751,10 @@ function refreshJoin() {
   const within = x => x.longitude >= w && x.longitude <= e && x.latitude >= s && x.latitude <= n;
   // A venue's reference point, and a position the register has not checked, are not a building the listing stands in:
   // only a reference point the master selected joins a building.
-  const rows = pieces.length ? state.scopeAll.filter(r => eyeRow(r) && within(r)) : [];
+  const rows = pieces.length ? state.scopeAll.filter(r => ownPoint(r) && within(r)) : [];
   state.join = joinBuildings(pieces, rows, []);
+  // Every drawn building that stands in the open listing's outline is the place's, wherever the listing's point stands.
+  state.groundsLit = g ? buildingsInGrounds(pieces, g, state.join.keyOfPiece) : null;
   return true;
 }
 
@@ -788,7 +819,10 @@ function focusTarget() {
   }
   if (mode === 'place') {
     const r = rowById(id);
-    if (!eyeRow(r)) return null;
+    const g = openGrounds();
+    // The whole site: the buildings in its outline, round the middle of it; `hold` is what the camera keeps in view.
+    if (g) return {id: `place:${r.id}`, key: null, refs: state.groundsLit?.of === g.key ? state.groundsLit.refs : [], anchor: [(g.box[0] + g.box[2]) / 2, (g.box[1] + g.box[3]) / 2], near: false, hold: heldOf(g), grounds: g};
+    if (!ownPoint(r)) return null;
     const inside = j?.byRow.get(r.id) || null;
     const near = inside ? null : nearestOf(r)?.key || null;
     return {id: `place:${r.id}`, ...of(inside || near), anchor: [r.longitude, r.latitude], near: Boolean(near)};
@@ -808,7 +842,7 @@ function highlightIds() {
 function campusPlaces() {
   const rows = state.panel.mode === 'place' ? [rowById(state.panel.id)] : state.panel.mode === 'building' ? buildingRows(state.buildingSel?.key) : [], out = new Map();
   for (const r of rows) {
-    if (!r || !hasPoint(r) || !(r.venue?.id || ownPoint(r))) continue;
+    if (!r || !hasPoint(r) || !(r.venue?.id || ownPoint(r)) || state.grounds?.has(r.id)) continue;   // an outline of its own says which buildings are the place's
     const p = {id: String(r.venue?.id || r.id), ...(r.venue?.id ? {siteId: r.venue.id} : {}), label: '', lon: r.longitude, lat: r.latitude, province: r.province || '', rowIds: [String(r.id)]};
     if (!out.has(p.id)) out.set(p.id, p);
   }
@@ -821,6 +855,7 @@ function campusPlaces() {
  * In a mall with a checked site it is every building of the site.
  */
 function focusShape(target = focusTarget()) {
+  if (target?.grounds) return groundsShape(target);
   const site = target ? state.campus?.features() || [] : [];
   if (site.length) {
     const features = site.map(f => ({type: 'Feature', geometry: f.geometry, properties: {height: f.properties.display_height_m, base: f.properties.display_base_m}}));
@@ -851,6 +886,17 @@ function focusShape(target = focusTarget()) {
   return {features, rings, points, key: features.length ? features.map(f => f.id).sort((a, b) => a - b).join(',') : 'point'};
 }
 
+/** The drawn shape of an opened site: its buildings, and the points the camera fits — the outline on its own ground, the roofs (at most 900 of their corners). */
+function groundsShape(target) {
+  const map = state.map, terrain = Boolean(map?.terrain) && state.view3d, middle = terrain ? groundAt(map, target.anchor) : 0;
+  const features = target.refs.length ? state.massing?.featuresOf(target.refs) || [] : [];
+  const rings = features.flatMap(f => outerRings(f).map(ring => ({ring, height: Number(f.properties.height) || 3})));
+  const roofs = features.flatMap(f => { const h = Number(f.properties.height) || 3, on = terrain ? [pieceGrounds(f, middle).g] : []; return outerRings(f).flat().map(([x, y]) => [x, y, h, ...on]); });
+  const step = Math.max(1, Math.ceil(roofs.length / 900));
+  return {features, rings, points: [...target.hold.map(p => [p[0], p[1], 0, ...(terrain ? [groundAt(map, p) || middle] : [])]), ...roofs.filter((_, i) => i % step === 0)],
+    key: `${target.grounds.key}:${features.map(f => f.id).sort((a, b) => a - b).join(',')}`};
+}
+
 /** Theme colours of the x-ray: LDS map.activeLayer faces, map.selectedStroke edges (context, not a data scale). */
 const xrayColors = () => ({fill: cssVar('--map-active-layer', '#347DA8'), stroke: cssVar('--map-selected-stroke', '#176B82')});
 
@@ -863,7 +909,7 @@ const xrayColors = () => ({fill: cssVar('--map-active-layer', '#347DA8'), stroke
 function syncFocusBuilding() {
   if (!state.loaded) return;
   const shape = focusShape();
-  const eye = state.view3d && twoPoint() && shape.features.length > 0;
+  const eye = state.view3d && twoPoint() && (shape.features.length > 0 || Boolean(openGrounds()));
   state.massing?.setScene(eye ? 'eye' : 'default', eye ? shape.rings : []);
   // On terrain every piece stands on the ground at its centroid, as MapLibre lifts fill-extrusions; the x-ray is drawn
   // over the ground, so its walls go down to the lowest ground under the piece (0.3.2: a fixed 10 m into the slope
@@ -944,13 +990,17 @@ function frameFocus({instant = false} = {}) {
   // A site reaches past its pin: the ground is watched at its outermost points too (js/shell/camera.js#groundProbes).
   const probes = groundProbes(target.anchor, shape.points);
   const same = state.framed?.id === target.id;
-  state.framed = {id: target.id, key: shape.key, refits: same ? state.framed.refits : 0, groundRefits: same ? state.framed.groundRefits || 0 : 0,
+  state.framed = {id: target.id, key: shape.key, view: groundsView(), refits: same ? state.framed.refits : 0, groundRefits: same ? state.framed.groundRefits || 0 : 0,
     ground: groundAt(map, target.anchor), probes, grounds: probes.map(p => groundAt(map, p)), box};
   if (!state.view3d) {
     const [q0] = shape.points;
     const b = shape.points.reduce((acc, q) => acc.extend([q[0], q[1]]), new maplibregl.LngLatBounds([q0[0], q0[1]], [q0[0], q0[1]]));
     const W = map.getContainer().clientWidth, H = map.getContainer().clientHeight;
-    fitPitched(map, b, {preset: 'plan', padding: {top: box.top, left: box.left, right: W - box.right, bottom: H - box.bottom}, maxZoom: shape.rings.length ? BUILDING_MAX_ZOOM : 18, minZoom: 14, animate: animate() && !instant});
+    fitPitched(map, b, {preset: 'plan', padding: {top: box.top, left: box.left, right: W - box.right, bottom: H - box.bottom}, maxZoom: shape.rings.length ? BUILDING_MAX_ZOOM : 18, minZoom: target.grounds ? GROUNDS_MIN_ZOOM : 14, animate: animate() && !instant});
+    return true;
+  }
+  if (groundsView() === 'model') {
+    fitGrounds(map, shape.points, {box, maxZoom: 18, phoneZoom: mobilePortrait() ? state.budget?.focusZoom || 0 : 0, animate: animate() && !instant});
     return true;
   }
   const known = shape.rings.length > 0;
@@ -997,9 +1047,22 @@ function refitOnNewBox() {
 function refitOnNewBuilding() {
   const target = focusTarget();
   if (!target || !state.framed || state.framed.id !== target.id || state.userCamera || state.framed.refits >= MAX_REFITS) return;
-  if (focusShape(target).key === state.framed.key) return;
+  const shape = focusShape(target), view = groundsView();
+  if (shape.key === state.framed.key && view === state.framed.view) return;
+  // A site seen from above was framed by its outline: the buildings that arrive move the camera again only when one stands outside the free part of the map.
+  const b = view === 'model' && state.framed.view === 'model' && state.view3d ? screenBounds(state.map, shape.points) : null, f = state.framed.box;
+  if (b && b.minX >= f.left && b.maxX <= f.right && b.minY >= f.top && b.maxY <= f.bottom) { state.framed.key = shape.key; return; }
   state.framed.refits++;
   frameFocus();
+}
+
+/** The outlines arrived, or could not be read: the open listing is shown and framed by what is known now. */
+function onGrounds() {
+  if (state.panel.mode !== 'place') return;
+  renderPanel();
+  if (!state.loaded) return;
+  updateSpatialLayers();
+  if (openGrounds() && !state.userCamera) { state.framed = null; frameFocus(); state.lastPreset = cameraPreset(); }
 }
 
 function applyJoin() {
@@ -1008,7 +1071,7 @@ function applyJoin() {
   state.blueBuildings = n > 0 || site;
   document.querySelector('.map-panel')?.classList.toggle('has-open-building', state.blueBuildings);
   const label = $('legend-building-label');
-  if (label) label.textContent = site ? 'อาคารของศูนย์ทั้งไซต์' : currentBuilding() ? 'อาคารที่เปิด' : focusTarget()?.near ? 'อาคารใกล้หมุด' : 'อาคารที่หมุดอยู่';
+  if (label) label.textContent = site ? 'อาคารของศูนย์ทั้งไซต์' : currentBuilding() ? 'อาคารที่เปิด' : focusTarget()?.grounds ? 'อาคารในบริเวณ' : focusTarget()?.near ? 'อาคารใกล้หมุด' : 'อาคารที่หมุดอยู่';
   if (panelSpatialSig() !== state.renderedSig) renderPanel();
   syncFocusBuilding();
   refitOnNewBuilding();
@@ -1433,7 +1496,7 @@ function refreshLabelView() {
 }
 /** Screen box of the building being looked at (null when none is known or no building view is open). */
 function buildingScreenBox() {
-  if (!state.map || !twoPoint()) return null;
+  if (!state.map || !twoPoint() || groundsView() === 'model') return null;   // a site seen from above keeps the names that stand in it
   const shape = focusShape();
   return shape.features.length ? screenBounds(state.map, shape.points) : null;
 }
@@ -1480,7 +1543,8 @@ function massingRegions() {
     if (st) return [squareAround(st.lon, st.lat, STATION_RADIUS_M + 200)];
   }
   if (state.panel.mode === 'place') {
-    const r = rowById(state.panel.id);
+    const r = rowById(state.panel.id), g = openGrounds();
+    if (g) return [groundsRegion(heldOf(g))];
     if (hasPoint(r)) return [squareAround(r.longitude, r.latitude, ownPoint(r) ? Math.max(PLACE_REACH_M, 300) : PLACE_AREA_M)];
     const a = r?.area ? areaById(r.area) : null;
     if (a?.feature) return outerRings(a.feature);
@@ -1515,6 +1579,9 @@ function updateSpatialLayers() {
   const anchors = anchorPoints.length ? anchorPoints : [state.map.getCenter().toArray()];
   const regions = massingRegions();
   // Buildings come from OpenStreetMap everywhere: this demo carries no CityMETER building-unit files (DATA_METHOD.md §9).
+  const ground = openGrounds() || null;
+  state.groundsLayer?.show(ground);
+  state.groundsAsked = ground?.key || '';
   state.campus?.update({places: campusPlaces()});
   state.massing?.update({regions, hosts: (state.campus?.rings() || []).map(ring => ({ring, joined: true})), anchors, zones: [], enabled: true, city: state.view3d, zoom: state.map.getZoom(), latitude: state.map.getCenter().lat})?.catch(e => console.warn('Massing', e));
   applyJoin();
@@ -1625,10 +1692,14 @@ function installSpatialLayers() {
       status.dataset.massing = `${result.features || 0}`;
       status.dataset.cmBuildings = `${result.cm?.kept || 0}`;
       state.buildingSources = {osm: result.osm || 0, cm: result.cm?.kept || 0};
+      if (result.tiles) state.groundsRead = state.groundsAsked;   // the buildings round the open grounds are read
       applyJoin();
       renderLegend();
     },
   });
+  // The grounds of the open place and the line round them, under its buildings (js/grounds.js).
+  try { state.groundsLayer = installGroundsLayer(map, {lineBefore: state.massing.layerIds.city}); }
+  catch (e) { state.groundsLayer = null; console.warn('Grounds layer unavailable', e); }
   // The building being looked at, drawn over every other building and over road names (below place labels and pins).
   // The whole campus of the mall the open listing stands in: every building of its checked site (js/shell/venue-campus.js).
   state.campus = installSiteCampus(map, {fetchJSON, beforeId: MASSING_BEFORE, colors: xrayColors, onChange: () => updateSpatialLayers(), onError: e => console.warn('Venue sites unavailable', e?.message || e)});
@@ -1677,7 +1748,7 @@ function installSpatialLayers() {
     const r = state.panel.mode === 'place' ? rowById(state.panel.id) : null;
     // A deep link to a place with a reference point of its own opens on its building (a 90 m box until the tiles
     // arrive); a place on its venue's reference point on the ground round it; a station on its radius.
-    if (twoPoint()) frameFocus({instant: true});
+    if (twoPoint() && frameFocus({instant: true})) state.userCamera = false;
     else if (resume) state.map.jumpTo(resume);
     else if (state.panel.mode === 'station') fitStation(stationById(state.panel.id), {instant: true});
     else if (hasPoint(r)) fitPlacePoint(r, {instant: true});
@@ -2176,6 +2247,7 @@ function wireEvents() {
 const PARTIAL = {
   'trend': ['กราฟบริบทของพื้นที่ (จาก Administrative Area)', 'แผงไม่แสดงคนในทะเบียนของพื้นที่ ตัวเลขรายการและแผนที่ยังครบ', 'Area context chart (from Administrative Area)', 'The panel shows no registered population of the area; the listing figures and the map are complete'],
   'data/provinces.geojson': ['กรอบจังหวัด', 'แผนที่ไม่แสดงขอบจังหวัด', 'Province outlines', 'The map shows no province outlines'],
+  'grounds': ['ขอบเขตบริเวณของสถานที่ (OpenStreetMap)', 'แผนที่แสดงสถานที่จากหมุดอย่างเดียว ยังไม่มีเส้นขอบและขนาดบริเวณ', 'Outlines of the places’ grounds (OpenStreetMap)', 'The map shows a place by its pin only, without the outline and the size of its grounds'],
   'frames': ['เส้นขอบเขต/อำเภอ', 'บางจังหวัดไม่แสดงเส้นขอบเขต/อำเภอบนแผนที่', 'District outlines', 'Some provinces show no district outlines on the map'],
   'basemap': ['แผนที่ฐาน', 'ถนน แหล่งน้ำ และอาคารพื้นหลังอาจไม่แสดง ข้อมูลในแผงและตารางยังใช้ได้', 'Basemap', 'Roads, water and background buildings may be missing; the panel and the table still work'],
 };
@@ -2205,6 +2277,8 @@ async function init() {
     state.rowById = new Map(state.data.rows.map(r => [r.id, r]));
     state.frames = createFrameStore({index: state.index, fetchJSON, version: RELEASE, onLoad: onFramesLoaded,
       onError: (code, e) => { partial('frames'); console.warn('Province outlines unavailable', code, e); $('map-status').dataset.framesError = code; }});
+    state.grounds = createGrounds({version: RELEASE, fetchJSON, onLoad: onGrounds,
+      onError: e => { partial('grounds'); console.warn('Outlines of grounds unavailable', e); onGrounds(); }});
     restoreFromURL();
     $('toggle-3d').setAttribute('aria-pressed', String(state.view3d));
     try { $('theme').value = localStorage.getItem(THEME_KEY) || 'auto'; } catch {}

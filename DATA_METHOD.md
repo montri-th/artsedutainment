@@ -1,6 +1,6 @@
 # CityMETER · Arts and Edutainment — data and method
 
-รุ่น 0.1.7 · 25 ธันวาคม 2569 · ทะเบียนวิจัยอ่าน 25 ธันวาคม 2569 (แหล่งข้อมูลในทะเบียนตรวจ 8 พฤศจิกายน และ 25 ธันวาคม 2569)
+รุ่น 0.1.8 · 25 ธันวาคม 2569 · ทะเบียนวิจัยอ่าน 25 ธันวาคม 2569 (แหล่งข้อมูลในทะเบียนตรวจ 8 พฤศจิกายน และ 25 ธันวาคม 2569)
 
 หน้านี้แสดง **รายการ** ของพิพิธภัณฑ์ หอศิลป์ ศูนย์วิทยาศาสตร์ แหล่งเรียนรู้ สวนสัตว์ สถานแสดงพันธุ์สัตว์น้ำ สวนพฤกษศาสตร์ และการแสดงวัฒนธรรม ตามที่แหล่งข้อมูลระบุ ในทะเบียนวิจัยของ CityMETER รายการหนึ่งคือสิ่งที่แหล่งข้อมูลแห่งหนึ่งเขียนถึง ยังไม่ใช่สถานที่ที่มีคนไปตรวจหน้างาน และไม่ได้บอกว่าวันนี้เปิดให้เข้าชม
 
@@ -99,7 +99,7 @@ Every point the master records is drawn when it lies in the row’s province (2 
 
 - Accepted statuses are written out in `scripts/dataset.json` (`point`), never matched by a pattern.
 - Not drawn and reported in `data/build-report.json`: 5 directory positions that fall in another province than the one the source names, and 1 position the master marks as invalid.
-- No point is an entrance. The building camera, the building join and Street View are offered only at a reference point the register selected (`own`).
+- No point is an entrance. The building camera, the building join and Street View are offered only at a reference point the register selected (`own`). A listing with an outline of its grounds opens on its whole site instead (§14).
 - Of the listings that pass the count rule: 47 `own`, 6 `venue`, 1 `raw`, 34 without a point.
 - The district of a listing and its distance to a station are read from whichever point it has, verified or not; the panel names the kind of point.
 
@@ -135,7 +135,7 @@ For every listing with a point: the nearest operating station of CityMETER · Tr
 
 ## 9. Buildings
 
-Buildings are OpenStreetMap’s everywhere (through OpenFreeMap): this demo carries no CityMETER building-unit files. Choosing a listing with a selected reference point opens the building under the point, or the nearest drawn building: a camera choice, never a claim that the listing is in that building.
+Buildings are OpenStreetMap’s everywhere (through OpenFreeMap): this demo carries no CityMETER building-unit files. Choosing a listing with a selected reference point opens the building under the point, or the nearest drawn building: a camera choice, never a claim that the listing is in that building. A listing with an outline of its grounds opens on its whole site instead (§14).
 
 ## 10. The area’s context over time
 
@@ -180,3 +180,12 @@ npm test
 - **กติกา:** รายการที่ชีตผูกกับศูนย์ใช้รหัสศูนย์นั้น รายการที่มีจุดของตัวเองใช้อาคารที่จุดตั้งอยู่: ถ้าอาคารนั้นมีจุดไซต์ที่ตรวจแล้ว รายการอยู่ในไซต์นั้น · ไม่จับคู่ด้วยชื่อหรือด้วยอาคารที่ใกล้ที่สุด · อาคารที่จุดของสถานที่อื่นตั้งอยู่ไม่ถูกนับเป็นของไซต์
 - **ขอบเขต:** ศูนย์ที่ยังไม่มีไซต์ตรวจแล้วแสดงเฉพาะอาคารที่จุดของศูนย์หรือของร้านตั้งอยู่ · ความสูงเป็นค่าของแผนที่ฐานหรือแบบจำลอง ใช้ดูภาพ ไม่ใช่ค่าที่วัด · ตำแหน่งยูนิตของร้านในศูนย์ไม่ได้วาด · ถ้าไฟล์ไซต์โหลดไม่ได้ หน้านี้ยังทำงานและแสดงอาคารเท่าที่มีเหมือนเดิม
 - **โค้ด:** `js/shell/venue-campus.js` (ชุดกลาง citymeter-shell 0.7.8 ไบต์เดียวกันทุกเดโม)
+
+## 14. บริเวณของสถานที่ (OpenStreetMap)
+
+- **สิ่งที่แสดง:** รายการที่ OpenStreetMap วาดรูปบริเวณหรืออาคารไว้ในชื่อเดียวกันหรือสะกดต่างกันเล็กน้อย (122 รายการ) เปิดแล้วเห็นทั้งที่: เส้นขอบ พื้นสีเงียบ และอาคารทุกหลังที่จุดภายในอยู่ในเส้น กล้องเก็บครบทั้งบริเวณ และมองจากด้านบนเมื่อที่นั้นกว้างเกิน 300 ม. หรืออาคารกินความกว้างไม่ถึงครึ่งของภาพ (ตัวเลขของฉากมาจาก `js/look.js`)
+- **แหล่ง:** © OpenStreetMap contributors (ODbL 1.0) ข้อมูลวันที่ 24 ธ.ค. 2569 อยู่ใน `data/grounds.json` (รหัสรายการ รหัสรูปใน OpenStreetMap ตารางเมตร พิกัดเส้น ระยะจากหมุด) หน้าเว็บอ่านไฟล์นี้เมื่อเปิดรายการที่มีเส้นขอบเท่านั้น
+- **การจับคู่:** ใช้ชื่อและตำแหน่งของรูป แล้วอ่านทีละคู่ (25 ธ.ค. 2569) ไม่ได้ตรวจหน้างาน · เส้นขอบไม่เปลี่ยนยอดนับ เขต/อำเภอ สถานะ หรือหมุด
+- **หมุด:** อยู่ในเส้น 54 รายการ อยู่นอกเส้น 68 รายการ หมุดนอกเส้นคงอยู่ตามทะเบียน และแผงบอกระยะตรงจากหมุดถึงเส้น
+- **ขนาด:** คำนวณจากรูปในแผนที่ บอกเป็นไร่และตารางเมตร ไม่ใช่เนื้อที่ตามเอกสารสิทธิ์
+- **โค้ด:** `js/grounds.js` (มีรายชื่อรหัสที่มีเส้นขอบ เพื่อให้รู้ก่อนอ่านไฟล์) ทดสอบใน `tests/grounds.test.js` · `scripts/build-data.py` ไม่แตะไฟล์นี้ ถ้ารายการที่มีเส้นขอบถูกถอนออก ให้เอาแถวและรหัสออกทั้งสองที่
