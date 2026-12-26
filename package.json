@@ -1,6 +1,6 @@
 {
   "name": "citymeter-arts-edutainment",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "private": true,
   "type": "module",
   "description": "CityMETER · Arts and Edutainment — district-first 3D map of the museums, galleries, science and learning centres, zoos, aquariums, botanic gardens and cultural shows that sources name in the CityMETER research register for Thailand: every listing with its status in the register (passes the count rule, or waits for a check and why), by province and district, with straight-line distance to rail stations.",
