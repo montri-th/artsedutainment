@@ -1,5 +1,7 @@
 # CityMETER Arts and Edutainment — verification
 
+**Release 0.1.9 (2026-12-26, cache tag `20261226-r1`):** citymeter-shell 0.10.1: the dataset picker lists Non-bank, in Location. No data file changes. This demo's own tests pass.
+
 **Release 0.1.3 (2026-12-25, cache tag `20261225-r4`):** citymeter-shell 0.8.0 (23 files in `js/shell/`, `subareas.css` and the shared test; the page does not use the new parts yet). `npm test`: 245 pass, 0 fail. The data files and the page are those of release 0.1.2; everything below was recorded for that release unless it says otherwise.
 
 **Release 0.1.2 (2026-12-25, cache tag `20261225-r3`):** the register’s later round is in: 100 listings pass its count rule (88 before), 1,207 wait, every listing keeps the day it was last checked. Rebuilt from the export of 2026-12-25 (SHA-256 `e8943754a615dbff57c488ce18a97c59ff8854d2d90bdf3f1c54dab9a294c02e`): `data/arts-edutainment.json` 482,519 bytes, SHA-256 `b91144136d3a2acd517a4d278abab6ae033ae5a98eca6915e51fe73054c3d923`. The count view and the decisions of the register were compared with its rows cell by cell before the build; `scripts/check-withheld.py` passes; `npm test`: 225 pass, 0 fail, 1 skipped. The other listings, their names, points and links are those of 0.1.0. Not verified before publication: the live page.
