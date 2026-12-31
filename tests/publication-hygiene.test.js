@@ -131,9 +131,9 @@ test('no contact detail in any published text file: no telephone number, e-mail 
     assert.ok(!phone, `${rel}: a telephone number (${phone?.[0].replace(/\d/g, '#')})`);
     for (const link of text.match(LINK_IN_TEXT) || []) assert.ok(!phoneAtLinkEnd(link), `${rel}: a link to ${hostOf(link)} ends with a telephone number`);
     if (rel.startsWith('tests/') || rel.startsWith('scripts/')) continue;      // patterns, not contacts
-    const mail = decoded(text).match(new RegExp(EMAIL.source, 'gi'))?.find(x => !/@\dx\./.test(x));
+    const mail = decoded(text).match(new RegExp(EMAIL.source, 'gi'))?.find(x => !/@\dx\./.test(x) && x !== 'hello@landometer.com');        // the team's own public address (js/shell/keep.js)
     assert.ok(!mail, `${rel}: an e-mail address`);
-    assert.ok(!LINE_PAGE.test(decoded(text)), `${rel}: a LINE account page`);
+    assert.ok(!LINE_PAGE.test(decoded(text).replaceAll('social-plugins.line.me/lineit/share', '')), `${rel}: a LINE account page`);        // the share button's address is nobody's page (js/shell/share.js)
   }
 });
 
