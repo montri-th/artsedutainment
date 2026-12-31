@@ -118,7 +118,7 @@ export const subName = r => (r?.nameEn && r.nameEn !== r.name ? r.nameEn : '');
  * Decode data/arts-edutainment.json into row objects plus dictionaries.
  * `index` is the area index (js/areas.js#buildAreaIndex): every placed district code must exist there.
  */
-export function decodeDataset(json, index) {
+export function decodeDataset(json, index, only = null) {
   if (!json?.cols || !Array.isArray(json.cols.key)) throw new Error('Invalid arts and edutainment dataset');
   const c = json.cols, n = c.key.length, V = json.vocab || {};
   const kinds = (json.kinds || []).map((k, i) => ({...k, index: i}));
@@ -134,7 +134,7 @@ export function decodeDataset(json, index) {
   const siteOnly = json.siteOnly || {};
   const rows = [], at = new Map();
   let dropped = 0;
-  for (let i = 0; i < n; i++) {
+  for (const i of only || Array(n).keys()) { // `only`: the rows a part has brought (js/shell/parts.js)
     const area = c.district[i] >= 0 ? json.districts[c.district[i]] : '';
     const province = c.province[i] >= 0 ? json.provinces[c.province[i]] : '';
     if (area && !index?.byId.has(area)) { dropped++; continue; }
