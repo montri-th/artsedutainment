@@ -53,7 +53,7 @@
  * per level (the back button goes up a level).
  */
 import {registerDataNames} from './lang.js';
-import {provinces as provinceList, provinceByCode, provinceCodeFrom, setProvinces, decodeDataset, filterRows, summarize, hasPoint, ownPoint, unitWords, rowValue, additiveRows, pinRadius, KIND_IDS, METRICS, DEFAULT_METRIC, STATUS_TH, RELATION_TH, NOT_ADDED_TH, UNVERIFIED_TH, groupsOf} from './model.js';
+import {provinces as provinceList, provinceByCode, provinceCodeFrom, setProvinces, decodeDataset, filterRows, summarize, hasPoint, ownPoint, unverifiedPoint, unitWords, rowValue, additiveRows, pinRadius, KIND_IDS, METRICS, DEFAULT_METRIC, STATUS_TH, RELATION_TH, NOT_ADDED_TH, UNVERIFIED_TH, groupsOf} from './model.js';
 import {buildAreaIndex, areaWord, areaLocator, recordBounds} from './areas.js';
 import {summarizeAreaInsight, filterAreaRows} from './area-insight.js';
 import {renderInsightChart, DETAIL_VIEW, chartLevel} from './charts.js';
@@ -83,6 +83,10 @@ import {installPlaceLabels} from './labels.js';
 import {installTerrain, terrainFacts, terrainChips, TERRAIN} from './shell/terrain.js';
 import {createCodec, createNavigator} from './shell/url.js';
 import {pageTitle} from './shell/title.js';
+import {installFinder} from './shell/finder.js';
+import {installLitPlaces} from './shell/lit-places.js';
+import {LOOK} from './look.js';
+import * as FIND from './find.js';
 import {createMarket} from './shell/market.js';
 import {pageFreshness} from './shell/fresh-line.js';
 
@@ -162,7 +166,9 @@ const currentBuilding = () => (state.panel.mode === 'building' ? state.buildingS
  * carries one is framed with its surroundings instead (fitPlacePoint).
  */
 // A place whose grounds OpenStreetMap maps under its name is looked at as its whole site, wherever its point stands (js/grounds.js).
-const eyeRow = r => ownPoint(r) || Boolean(r && state.grounds?.has(r.id));
+/** A point of its own, checked or not: tied to the building it stands in, or the nearest one. An unchecked one keeps its hollow mark and its words (“ตำแหน่งยังไม่ยืนยัน”). */
+const tied = r => Boolean(r) && (ownPoint(r) || unverifiedPoint(r));
+const eyeRow = r => tied(r) || Boolean(r && state.grounds?.has(r.id));
 /** The outline of the open listing's grounds: null without one, undefined while its file is on the way. */
 const openGrounds = () => (state.panel.mode === 'place' && state.grounds ? state.grounds.of(state.panel.id) : null);
 /** What the camera holds of the open grounds: the outline, and the listing's own point when that stands outside. */
@@ -171,7 +177,7 @@ const heldOf = g => { const r = rowById(g.key); return framePoints(g, hasPoint(r
 const groundsView = () => {
   const g = openGrounds();
   if (g) return groundsCamera(widthM(heldOf(g)), widthM(g.outer), state.groundsRead === g.key ? state.groundsLit?.reachM || 0 : null);
-  return g === undefined && !ownPoint(rowById(state.panel.id)) ? 'model' : '';   // on its way to a point nobody checked: the ground round that point
+  return g === undefined && !tied(rowById(state.panel.id)) ? 'model' : '';   // on its way to the point of a venue: the ground round that point
 };
 /** What the panel says of the open grounds: null without an outline, {loading} while the file is on its way. */
 const groundsCtx = () => { const g = openGrounds(); return g === undefined ? {loading: true} : g && {sqm: g.sqm, pinM: g.pinM, day: state.grounds.day}; };
@@ -652,8 +658,7 @@ function fitPlacePoint(r, {instant = false} = {}) {
  * Open a record. A place with a reference point of its own is looked at like a building: the building its pin falls
  * in, else the drawn building nearest its pin within PLACE_REACH_M, else the ground round the pin — in two-point
  * perspective, zoomed to fit, from every way in (pin, building, list, table, search, URL). A place that carries the
- * reference point of its retail venue, or a position the register has not checked, opens on the ground round that
- * point. A record without a point frames its province. A record the current read does not hold (a listing that waits,
+ * reference point of its retail venue opens on the ground round that point. A record without a point frames its province. A record the current read does not hold (a listing that waits,
  * while the map reads the ones that pass the count rule) moves the read to every listing, keeping the area.
  */
 function selectPlace(id, {fly = true, showPopup = false, fromPin = false} = {}) {
@@ -749,9 +754,8 @@ function refreshJoin() {
   let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
   for (const b of pieces) { const [bw, bs, be, bn] = b.bbox; if (bw < w) w = bw; if (be > e) e = be; if (bs < s) s = bs; if (bn > n) n = bn; }
   const within = x => x.longitude >= w && x.longitude <= e && x.latitude >= s && x.latitude <= n;
-  // A venue's reference point, and a position the register has not checked, are not a building the listing stands in:
-  // only a reference point the master selected joins a building.
-  const rows = pieces.length ? state.scopeAll.filter(r => ownPoint(r) && within(r)) : [];
+  // A venue's reference point is not a building the listing stands in; a point of its own is, checked or not.
+  const rows = pieces.length ? state.scopeAll.filter(r => tied(r) && within(r)) : [];
   state.join = joinBuildings(pieces, rows, []);
   // Every drawn building that stands in the open listing's outline is the place's, wherever the listing's point stands.
   state.groundsLit = g ? buildingsInGrounds(pieces, g, state.join.keyOfPiece) : null;
@@ -785,6 +789,8 @@ function panelSpatialSig() {
  * hills) — the reach is never widened to a building farther away, which would read as the place's building.
  */
 const PLACE_REACH_M = 150;
+/** … and how far round a point nobody has checked: the family's reach for a likely building. */
+const RAW_REACH_M = 25;
 /** Refits of one frame: the building may arrive in steps (the nearest drawn, then the one holding the pin) and the
  *  ground may move once when its DEM tile arrives; never after the user has moved the map. */
 const MAX_REFITS = 3;
@@ -794,10 +800,10 @@ const MAX_GROUND_REFITS = 3;
 
 /** The drawn building nearest a pin that falls in none (js/shell/building-join.js#nearestBuilding), per join and pieces. */
 function nearestOf(r) {
-  const pieces = state.massing?.buildings() || [], join = state.join, key = `${r.id}|${PLACE_REACH_M}`;
+  const pieces = state.massing?.buildings() || [], join = state.join, reach = ownPoint(r) ? PLACE_REACH_M : RAW_REACH_M, key = `${r.id}|${reach}`;
   if (nearestOf.key !== key || nearestOf.join !== join || nearestOf.pieces !== pieces) {
     Object.assign(nearestOf, {key, join, pieces});
-    nearestOf.value = join ? nearestBuilding(pieces, [r.longitude, r.latitude], {keyOfPiece: join.keyOfPiece, maxM: PLACE_REACH_M}) : null;
+    nearestOf.value = join ? nearestBuilding(pieces, [r.longitude, r.latitude], {keyOfPiece: join.keyOfPiece, maxM: reach}) : null;
   }
   return nearestOf.value;
 }
@@ -822,7 +828,7 @@ function focusTarget() {
     const g = openGrounds();
     // The whole site: the buildings in its outline, round the middle of it; `hold` is what the camera keeps in view.
     if (g) return {id: `place:${r.id}`, key: null, refs: state.groundsLit?.of === g.key ? state.groundsLit.refs : [], anchor: [(g.box[0] + g.box[2]) / 2, (g.box[1] + g.box[3]) / 2], near: false, hold: heldOf(g), grounds: g};
-    if (!ownPoint(r)) return null;
+    if (!tied(r)) return null;
     const inside = j?.byRow.get(r.id) || null;
     const near = inside ? null : nearestOf(r)?.key || null;
     return {id: `place:${r.id}`, ...of(inside || near), anchor: [r.longitude, r.latitude], near: Boolean(near)};
@@ -842,7 +848,7 @@ function highlightIds() {
 function campusPlaces() {
   const rows = state.panel.mode === 'place' ? [rowById(state.panel.id)] : state.panel.mode === 'building' ? buildingRows(state.buildingSel?.key) : [], out = new Map();
   for (const r of rows) {
-    if (!r || !hasPoint(r) || !(r.venue?.id || ownPoint(r)) || state.grounds?.has(r.id)) continue;   // an outline of its own says which buildings are the place's
+    if (!r || !hasPoint(r) || !(r.venue?.id || tied(r)) || state.grounds?.has(r.id)) continue;   // an outline of its own says which buildings are the place's
     const p = {id: String(r.venue?.id || r.id), ...(r.venue?.id ? {siteId: r.venue.id} : {}), label: '', lon: r.longitude, lat: r.latitude, province: r.province || '', rowIds: [String(r.id)]};
     if (!out.has(p.id)) out.set(p.id, p);
   }
@@ -1068,7 +1074,7 @@ function onGrounds() {
 function applyJoin() {
   refreshJoin();
   const n = state.massing?.setHighlight(highlightIds()) || 0, site = (state.campus?.features() || []).length > 0;
-  state.blueBuildings = n > 0 || site;
+  state.blueBuildings = (state.lit?.features() || []).length > 0 || n > 0 || site;
   document.querySelector('.map-panel')?.classList.toggle('has-open-building', state.blueBuildings);
   const label = $('legend-building-label');
   if (label) label.textContent = site ? 'อาคารของศูนย์ทั้งไซต์' : currentBuilding() ? 'อาคารที่เปิด' : focusTarget()?.grounds ? 'อาคารในบริเวณ' : focusTarget()?.near ? 'อาคารใกล้หมุด' : 'อาคารที่หมุดอยู่';
@@ -1545,7 +1551,7 @@ function massingRegions() {
   if (state.panel.mode === 'place') {
     const r = rowById(state.panel.id), g = openGrounds();
     if (g) return [groundsRegion(heldOf(g))];
-    if (hasPoint(r)) return [squareAround(r.longitude, r.latitude, ownPoint(r) ? Math.max(PLACE_REACH_M, 300) : PLACE_AREA_M)];
+    if (hasPoint(r)) return [squareAround(r.longitude, r.latitude, tied(r) ? Math.max(PLACE_REACH_M, 300) : PLACE_AREA_M)];
     const a = r?.area ? areaById(r.area) : null;
     if (a?.feature) return outerRings(a.feature);
   }
@@ -1555,6 +1561,7 @@ function massingRegions() {
 
 function updateSpatialLayers() {
   if (!state.loaded) return;
+  state.lit?.update();
   // Terrain mode reads the land at hilly sites — also round a building or record being looked at (buildings are shown
   // on the terrain): the building camera and the x-ray stand on the drawn ground (js/shell/camera.js).
   state.terrain?.setEnabled(state.view3d && state.budget.terrain);
@@ -1583,7 +1590,7 @@ function updateSpatialLayers() {
   state.groundsLayer?.show(ground);
   state.groundsAsked = ground?.key || '';
   state.campus?.update({places: campusPlaces()});
-  state.massing?.update({regions, hosts: (state.campus?.rings() || []).map(ring => ({ring, joined: true})), anchors, zones: [], enabled: true, city: state.view3d, zoom: state.map.getZoom(), latitude: state.map.getCenter().lat})?.catch(e => console.warn('Massing', e));
+  state.massing?.update({regions, hosts: [...(state.campus?.rings() || []), ...litRings()].map(ring => ({ring, joined: true})), anchors, zones: [], enabled: true, city: state.view3d, zoom: state.map.getZoom(), latitude: state.map.getCenter().lat})?.catch(e => console.warn('Massing', e));
   applyJoin();
   state.pins?.layout();
 }
@@ -1619,12 +1626,16 @@ function buildingTarget(point) {
  * district. A click on another เขต/อำเภอ moves there at any zoom from AREA_MIN_ZOOM; a click inside the selected one
  * changes nothing (pan and tilt freely).
  */
+/** The places whose buildings are coloured: those that pass the filters, while none is open. The grey buildings leave them out. */
+const litPlaces = v => (focusTarget() ? [] : (state.selectedArea ? state.rows : state.scopeAll).filter(r => r.longitude >= v.west && r.longitude <= v.east && r.latitude >= v.south && r.latitude <= v.north && hasPoint(r)).map(r => ({id: r.id, lon: r.longitude, lat: r.latitude, province: r.province, points: r.site?.points})));
+const litRings = () => state.lit?.rings() || [];
 function onMapClick(e) {
   const point = e.point;
   const r = state.pins?.hitTest(point);
   if (r) { selectPlace(r.id, {fly: false, showPopup: true, fromPin: true}); return; }
   // The building being looked at is drawn over every other building (x-ray): a tap on it frames it again.
   if (state.xray?.hitTest([point.x, point.y]) && frameFocus()) return;
+  if (state.lit?.at(point)) return;                       // a coloured building opens its own place
   const hit = buildingTarget(point);
   if (hit?.kind === 'place') { selectPlace(hit.id, {fly: false, showPopup: true, fromPin: true}); return; }
   if (hit?.kind === 'building') { selectBuilding(hit.key); return; }
@@ -1680,6 +1691,9 @@ function installSpatialLayers() {
   const palette = basemapPalette(theme());
   state.provinceLayers = state.provincesGeo?.features?.length ? installProvinceLayers(map, state.provincesGeo) : null;
   state.areaLayers = installAreaLayers(map, {areas: state.frames.areas()});
+  // While nothing is open, the places of a close view stand in their buildings (js/shell/lit-places.js); the grey ones leave them out.
+  try { state.lit = installLitPlaces(map, {places: litPlaces, fetchJSON, scene: LOOK, beforeId: MASSING_BEFORE, onChange: () => updateSpatialLayers(), onSelect: ({id}) => selectPlace(id, {fly: false, showPopup: true, fromPin: true})}); }
+  catch (e) { state.lit = null; console.warn('Place buildings unavailable', e); }
   state.massing = installMassing(map, {
     beforeId: MASSING_BEFORE,
     // The open building is drawn in the data colour (LDS map.activeLayer), read from the theme.
@@ -2284,6 +2298,8 @@ async function init() {
     try { $('theme').value = localStorage.getItem(THEME_KEY) || 'auto'; } catch {}
     applyTheme();
     wireEvents();
+    // A name typed opens what it names (js/shell/finder.js; the names of this page: js/find.js).
+    state.finder = installFinder({register: FIND, context: () => ({data: state.data, index: state.index}), rows: text => filterRows(state.data.rows, {...values(), search: text}).length, unit: 'แห่ง'});
     update();
     if (state.panel.mode !== 'overview') openMobilePanel();
     window.dispatchEvent(new CustomEvent('citymeter:ready'));
