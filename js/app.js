@@ -88,6 +88,7 @@ import {installLitPlaces} from './shell/lit-places.js';
 import {LOOK} from './look.js';
 import * as FIND from './find.js';
 import {createMarket} from './shell/market.js';
+import {zoneOpen, watchZone} from './shell/zones.js';
 import {pageFreshness} from './shell/fresh-line.js';
 
 const freshness = pageFreshness();        // which source waits for its next round (data/freshness.json)
@@ -234,7 +235,7 @@ function update({fit = false} = {}) {
   state.baseRows = area ? state.scopeRows.filter(r => r.area === area.id) : state.scopeRows;
   const baseAll = area ? state.scopeAll.filter(r => r.area === area.id) : state.scopeAll;
   state.insight = summarizeAreaInsight(state.scopeRows, state.index, {metric: state.metric});
-  state.focusIds = state.focusAreaIds.length ? state.focusAreaIds : (state.autoFocus && !area && !station ? state.insight.areaIds : []);
+  state.focusIds = state.focusAreaIds.length ? state.focusAreaIds : (state.autoFocus && !zoneOpen() && !area && !station ? state.insight.areaIds : []);
   const focusSet = new Set(state.focusIds);
   state.rows = state.focusIds.length ? filterAreaRows(state.baseRows, focusSet) : state.baseRows;
   state.listRows = state.focusIds.length ? filterAreaRows(baseAll, focusSet) : baseAll;
@@ -2300,6 +2301,8 @@ async function init() {
     wireEvents();
     // A name typed opens what it names (js/shell/finder.js; the names of this page: js/find.js).
     state.finder = installFinder({register: FIND, context: () => ({data: state.data, index: state.index}), rows: text => filterRows(state.data.rows, {...values(), search: text}).length, unit: 'แห่ง'});
+    // A neighbourhood of this kind lies over the view: every place it counts is on the map, whatever the page put in focus by itself.
+    watchZone(() => { update(); });
     update();
     if (state.panel.mode !== 'overview') openMobilePanel();
     window.dispatchEvent(new CustomEvent('citymeter:ready'));
