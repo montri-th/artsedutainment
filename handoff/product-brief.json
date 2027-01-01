@@ -2,11 +2,11 @@
   "$schema": "./handoff.schema.json",
   "schemaVersion": "1.5.0",
   "productId": "citymeter-arts-edutainment",
-  "productVersion": "0.1.13",
+  "productVersion": "0.1.14",
   "updatedOn": "2027-01-01",
   "documentType": "product-brief",
-  "releaseTag": "20270101-r1",
-  "datasetReadOn": "2026-12-25",
+  "releaseTag": "20270101-r4",
+  "datasetReadOn": "2027-01-01",
   "language": "th (en draft from the Thai)",
   "productName": "CityMETER Arts and Edutainment",
   "repository": "https://github.com/montri-th/artsedutainment",
@@ -61,9 +61,9 @@
     "model": "js/area-insight.js#summarizeAreaInsight; js/app.js#registerCounts for the headline",
     "filter": "js/model.js#filterRows (kind, search, group, type, province)",
     "defaultSnapshot": {
-      "all": "1,307 รายการในทะเบียนวิจัย · 100 รายการผ่านกติกานับ; 25% ของรายการในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · สัมพันธวงศ์ · ปทุมวัน, 63 จาก 255 รายการ; ใกล้รถไฟฟ้า 29% (18/63) vs 23% (30/128); อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 27 รายการ",
-      "listed": "100 รายการผ่านกติกานับของทะเบียน · จาก 1,307 รายการในทะเบียนวิจัย; 42% ของรายการที่ผ่านกติกานับในกรุงเทพมหานคร อยู่ใน 2 เขตนี้ — ปทุมวัน · พระนคร, 10 จาก 24 รายการ; ใกล้รถไฟฟ้า 7/10 vs 4/12; อันดับ 1 นอกกรุงเทพฯ: อำเภอบางละมุง 5 รายการ",
-      "review": "1,207 รายการรอตรวจ · จาก 1,307 รายการในทะเบียนวิจัย; 24% ของรายการรอตรวจในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · สัมพันธวงศ์ · จตุจักร, 55 จาก 231 รายการ; อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 24 รายการ"
+      "all": "1,307 รายการในทะเบียนวิจัย · 506 รายการผ่านกติกานับ; 29% ของรายการในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · ปทุมวัน · สัมพันธวงศ์, 69 จาก 241 รายการ; ใกล้รถไฟฟ้า 28% (22/80) vs 23% (34/150); อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 28 รายการ",
+      "listed": "506 รายการผ่านกติกานับของทะเบียน · จาก 1,307 รายการในทะเบียนวิจัย; 39% ของรายการที่ผ่านกติกานับในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — ปทุมวัน · สัมพันธวงศ์ · พระนคร, 51 จาก 131 รายการ; ใกล้รถไฟฟ้า 27% (14/51) vs 28% (19/69); อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 15 รายการ",
+      "review": "801 รายการรอตรวจ · จาก 1,307 รายการในทะเบียนวิจัย; 26% ของรายการรอตรวจในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ — พระนคร · ดุสิต · จตุจักร, 29 จาก 110 รายการ; อันดับ 1 นอกกรุงเทพฯ: อำเภอเมืองเชียงใหม่ 13 รายการ"
     },
     "fallbacks": {
       "empty": "ไม่พบ…ตามตัวกรองนี้ + clear filters",
@@ -102,7 +102,7 @@
       "no_data": "hatch and “ยังไม่มี” — no listing of the read is placed there under the filters: not covered yet, never a measured zero",
       "out_of_scope": "not drawn"
     },
-    "unplaced": "listings without a point keep the source’s province and no district (360), counted apart and said; listings without a province (2) stay in the national list and table"
+    "unplaced": "listings without a point keep the source’s province and no district (229), counted apart and said; listings without a province (2) stay in the national list and table"
   },
   "categoricalCueContract": {
     "registry": "landometer-series-10-v8",
@@ -121,11 +121,12 @@
     "status": "words and position only (ผ่านกติกานับ · รอตรวจ · the reasons); a linked listing is indented under the listing it is linked to; never a colour of its own, never a coloured rail"
   },
   "pointContract": {
-    "own": "the reference point of the OpenStreetMap element or address point the master matched and selected (47): filled symbol; building camera, building join and Street View allowed",
-    "raw": "a position a source directory publishes that the master keeps as evidence and has not selected or checked (862): open symbol, “ตำแหน่งยังไม่ยืนยัน”; no building camera, no join, no Street View; scripts/dataset.json point.raw.draw switches it off",
-    "venue": "the reference point of the CityMETER retail venue the listing stands in, link confirmed by venue id in the master (38): filled symbol; a reference, never the listing’s own position or entrance",
-    "none": "no point (360): in its province’s list, on no district",
-    "province": "a point is drawn only inside the row’s province (2 km tolerance at a border); 5 directory positions in another province and 1 the master marks invalid are not drawn (data/build-report.json)",
+    "own": "the reference point of the OpenStreetMap element or address point the master matched and selected (389): filled symbol; building camera, building join and Street View allowed",
+    "cited": "a point the place or the agency responsible for it publishes, or the directory’s point inside the mapped grounds of the named host, checked by the master (99): filled symbol; not an entrance",
+    "raw": "a position a source directory publishes that the master keeps as evidence and has not selected or checked (553): open symbol, “ตำแหน่งยังไม่ยืนยัน”; no building camera, no join, no Street View; scripts/dataset.json point.raw.draw switches it off",
+    "venue": "the reference point of the CityMETER retail venue the listing stands in, link confirmed by venue id in the master (37): filled symbol; a reference, never the listing’s own position or entrance",
+    "none": "no point (229): in its province’s list, on no district",
+    "province": "a point is drawn only inside the row’s province (2 km tolerance at a border); 5 points in another province and 1 the master marks invalid are not drawn (data/build-report.json)",
     "precedence": "own → raw → venue"
   },
   "rightsContract": {
@@ -298,28 +299,29 @@
     "report": "data/build-report.json",
     "rows": 1307,
     "kinds": {
-      "listed": 100,
-      "review": 1207
+      "listed": 506,
+      "review": 801
     },
     "counts": {
       "masterRows": 2902,
       "withheld": 1595,
-      "added": 1208,
-      "notAdded": 99,
-      "pointOwn": 47,
-      "pointRaw": 862,
-      "pointVenue": 38,
-      "noPoint": 360,
+      "added": 1156,
+      "notAdded": 151,
+      "pointOwn": 389,
+      "pointCited": 99,
+      "pointRaw": 553,
+      "pointVenue": 37,
+      "noPoint": 229,
       "provinces": 76,
-      "districts": 320,
-      "provincesListed": 30,
-      "districtsListed": 36
+      "districts": 338,
+      "provincesListed": 70,
+      "districtsListed": 201
     },
     "registryId": "research.TH.arts_edutainment",
-    "exportSha256": "85db4dfd3ada8e801088627adc2f2141bfa02992818c4b0ea02ce95487f1a47b",
-    "sourcesCheckedOn": "2026-11-08",
-    "readOn": "2026-12-25",
-    "builtOn": "2026-12-25",
+    "exportSha256": "ff3e68c7fb94014ac4f315e7f4b54ed6871fedfdce17b0db3e939ebb7659c994",
+    "sourcesCheckedOn": "2027-01-01",
+    "readOn": "2027-01-01",
+    "builtOn": "2027-01-01",
     "stations": 301,
     "groups": 6,
     "types": 15,
@@ -426,7 +428,7 @@
     "site": "not published at the date of this document; prepared for GitHub Pages from main /root at https://montri-th.github.io/artsedutainment/",
     "handoff": "dist/CityMETER-ArtsEdutainment-Developer-Handoff.zip (START_HERE.md, RELEASE_RECEIPT.json, evidence/, source/)",
     "liveCheck": "npm run verify:live (after publishing)",
-    "cacheTag": "?v=20270101-r1 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; bump it with package.json version (tests/release.test.js)"
+    "cacheTag": "?v=20270101-r4 on every entry file and, through the import map in index.html, on every ES module; the frame files take the same tag from import.meta.url; bump it with package.json version (tests/release.test.js)"
   },
   "namesContract": {
     "th": "the name as the source writes it (a telephone number or a street address a source wrote into a name is removed)",

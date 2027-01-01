@@ -6,12 +6,12 @@
 
 ## วิธีนับ — อ่านตัวเลขในหน้าอย่างไร
 
-- **สองตัวเลขคู่กันเสมอ:** 1,307 รายการในทะเบียนวิจัย · 100 รายการผ่านกติกานับของทะเบียน อีก 1,207 รายการรอตรวจ ทุกรายการมีป้ายสถานะ และรายการที่รอตรวจบอกเหตุทุกข้อ
+- **สองตัวเลขคู่กันเสมอ:** 1,307 รายการในทะเบียนวิจัย · 506 รายการผ่านกติกานับของทะเบียน อีก 801 รายการรอตรวจ ทุกรายการมีป้ายสถานะ และรายการที่รอตรวจบอกเหตุทุกข้อ
 - **กติกานับของทะเบียน:** นับหนึ่งรายการต่อสถานที่เข้าชมอิสระที่แหล่งหลักของสถานที่นั้นระบุ ในขอบเขตที่ทะเบียนวิจัยรับไว้ ไม่นับคู่ที่อาจซ้ำหรือที่อยู่ขัดกัน บันทึกย้อนหลัง โครงการ ส่วนประกอบของสถานที่อื่น จุดบริการของเครือข่าย และรายการที่มีแต่ในสารบบ
-- **แสดงทุกรายการตามที่เจ้าของขอ** (24 ธันวาคม 2569): หน้าแรกจึงรวมรายการที่ยังไม่ได้ตรวจและตำแหน่งที่ยังไม่ยืนยันด้วย โดยติดป้ายทุกจุด ตัวเลข 100 ยังเป็นยอดตามกติกาของทะเบียน กดดูได้ในปุ่ม “ผ่านกติกานับ”
-- **ยอดของพื้นที่นับรายการละครั้ง:** 1,208 จาก 1,307 รายการอยู่ในยอดพื้นที่ อีก 99 รายการไม่นับซ้ำ เพราะทะเบียนผูกไว้กับรายการอื่น (อาจซ้ำ 82 · เป็นส่วนหนึ่งของรายการอื่น 15 · เป็นชื่อเครือข่ายที่แต่ละแห่งมีรายการแยก 2) รายการเหล่านี้ยังเห็นในรายชื่อและบนแผนที่ พร้อมป้าย “ไม่นับซ้ำในยอดพื้นที่”
-- **สถานที่เดียวอาจมีมากกว่าหนึ่งรายการ:** ทะเบียนจับคู่รายการที่อาจซ้ำไว้เพียงบางส่วน หน้านี้ไม่ตัดรายการซ้ำเองจากชื่อหรือระยะทาง จำนวนรายการจึงไม่ใช่จำนวนสถานที่
-- **จุดบนแผนที่มีสามแบบ:** สัญลักษณ์ทึบคือจุดอ้างอิงที่ทะเบียนเลือกแล้ว (47 รายการ) หรือจุดอ้างอิงของศูนย์การค้าที่รายการระบุว่าตั้งอยู่ (38 รายการ) สัญลักษณ์โปร่งคือ “ตำแหน่งยังไม่ยืนยัน” ตามที่สารบบต้นทางระบุ (862 รายการ) อีก 360 รายการยังไม่มีจุด ระบุได้แค่จังหวัด ไม่มีจุดใดเป็นทางเข้า
+- **แสดงทุกรายการตามที่เจ้าของขอ** (24 ธันวาคม 2569): หน้าแรกจึงรวมรายการที่ยังไม่ได้ตรวจและตำแหน่งที่ยังไม่ยืนยันด้วย โดยติดป้ายทุกจุด ตัวเลข 506 เป็นยอดตามกติกาของทะเบียน กดดูได้ในปุ่ม “ผ่านกติกานับ”
+- **ยอดของพื้นที่นับรายการละครั้ง:** 1,156 จาก 1,307 รายการอยู่ในยอดพื้นที่ อีก 151 รายการไม่นับซ้ำ เพราะทะเบียนผูกไว้กับรายการอื่น (ที่เดียวกันแต่แหล่งเรียกคนละชื่อ 131 · เป็นส่วนหนึ่งของรายการอื่น 17 · เป็นชื่อเครือข่ายที่แต่ละแห่งมีรายการแยก 2 · อาจซ้ำ 1) รายการเหล่านี้ยังเห็นในรายชื่อและบนแผนที่ พร้อมป้าย “ไม่นับซ้ำในยอดพื้นที่”
+- **สถานที่เดียวอาจมีมากกว่าหนึ่งรายการ:** ทะเบียนตัดสินคู่ที่ซ้ำไว้เท่าที่พบ หน้านี้ไม่ตัดรายการซ้ำเองจากชื่อหรือระยะทาง จำนวนรายการจึงไม่ใช่จำนวนสถานที่
+- **จุดบนแผนที่มีสี่แบบ:** สัญลักษณ์ทึบคือจุดอ้างอิงที่ทะเบียนเลือกแล้ว (389 รายการ) จุดที่สถานที่หรือหน่วยงานเผยแพร่และทะเบียนตรวจแล้ว (99 รายการ) หรือจุดอ้างอิงของศูนย์การค้าที่รายการระบุว่าตั้งอยู่ (37 รายการ) สัญลักษณ์โปร่งคือ “ตำแหน่งยังไม่ยืนยัน” ตามที่สารบบต้นทางระบุ (553 รายการ) อีก 229 รายการยังไม่มีจุด ระบุได้แค่จังหวัด ไม่มีจุดใดเป็นทางเข้า
 - **ไม่มีไม่ใช่ศูนย์:** จังหวัดหรือเขต/อำเภอที่ไม่มีรายการ แปลว่าทะเบียนยังไปไม่ถึง ไม่ใช่ว่าไม่มีสถานที่
 - **ไม่เผยแพร่ 1,595 แถว** ที่มีเนื้อหาจากแหล่งซึ่งมีเงื่อนไขสิทธิ์ (ใช้เพื่อวิจัยและการศึกษา) ทั้งชื่อ ลิงก์ และจุด
 - **ระยะถึงสถานีรถไฟฟ้าเป็นระยะตรง** ไม่ใช่เส้นทางหรือเวลาเดินทาง และจำนวนรายการไม่ใช่จำนวนผู้เข้าชม ยอดขายบัตร หรือความต้องการ
@@ -22,7 +22,7 @@
 
 | What | Source | Date | How it enters |
 |---|---|---|---|
-| Listings | The research master “CityMETER Arts and Edutainment Thailand — Research Master” (dataset registry `research.TH.arts_edutainment`, group Living), tab `02_STORES` with its count view, decisions, sources, observations, venue links, closed list, merge review and policy tabs | sources checked 2026-11-08 and, for 18 of the published rows, 2026-12-25; master exported 2026-12-25 (xlsx, SHA-256 `e8943754a615dbff57c488ce18a97c59ff8854d2d90bdf3f1c54dab9a294c02e`, 2,902 rows) | `scripts/build-data.py` with `scripts/dataset.json`; the export stays outside the repository |
+| Listings | The research master “CityMETER Arts and Edutainment Thailand — Research Master” (dataset registry `research.TH.arts_edutainment`, group Living), tab `02_STORES` with its count view, decisions, sources, observations, venue links, closed list, merge review and policy tabs | sources checked 2026-11-08, 2026-12-25, 2026-12-31, 2027-01-01 (each listing keeps its own day); master exported 2027-01-01 (xlsx, SHA-256 `ff3e68c7fb94014ac4f315e7f4b54ed6871fedfdce17b0db3e939ebb7659c994`, 2,902 rows) | `scripts/build-data.py` with `scripts/dataset.json`; the export stays outside the repository |
 | Provinces and districts | CityMETER production frames (77 provinces, 928 เขต/อำเภอ) as the demo family publishes them | read 2026-10-23 (outlines) and 2026-11-01 (base info) | `scripts/build-frames.py`, carried unchanged from CityMETER · Tourist Destination 0.3.5 (`montri-th/touristdestination` @ `9c922c89e54681979b6de45f4b5d33152fb94df7`); each file names the file and SHA-256 it was copied from |
 | Rail stations | CityMETER · Transit, release `transit-data-2026-10-31-r1` (`montri-th/transit` @ `7b8b1fc5c32f95c6a7d5272ba9eff7279f9f7b0c`): 195 operating stations and 106 under construction | 2026-10-31 | read at build time |
 | Retail venues | The CityMETER retail venue registry as CityMETER · Shopping Center publishes it (`montri-th/shoppingcenter` @ `35d9c2c7c77ec5ab941e0b9e36cbe9dcf41cb797`, `data/venues.json`) | 2026-12-14 | read at build time, joined by venue id only |
@@ -35,56 +35,57 @@ Every row of the file is a row of the master. Nothing is added from another sour
 
 **Grain.** One row is one listing: a place or a part of a place as a source names it. It is a source observation. It is not a field-verified place and it is not a statement that a place is open today.
 
-**The register’s count rule (the master’s own).** One count per independently visitable place that its own primary source lists, within the scope the research master has accepted. The master keeps a count view (100 rows) and a decision for every other row (2,802 rows) with reason codes; the two partition its 2,902 rows. This repository reads that partition; it does not decide what counts.
+**The register’s count rule (the master’s own).** One count per independently visitable place that its own primary source lists, within the scope the research master has accepted. The master keeps a count view (506 rows) and a decision for every other row (2,396 rows) with reason codes; the two partition its 2,902 rows. This repository reads that partition; it does not decide what counts.
 
-**Check days.** The master checks its rows in rounds and every listing keeps its own day (`meta.checkedDays`: 1,289 on 2026-11-08, 18 on 2026-12-25). In the later round the museums’ and learning places’ own pages were read: 12 of them state who runs the place and that it receives visitors, and moved from “waits” to the count (88 → 100); 6 turned out to be a part of another place and wait for that reason alone. The country, a province and a district read “ตรวจแหล่ง 8 พ.ย. – 25 ธ.ค. 2569”; a listing reads its own day.
+**Check days.** The master checks its rows in rounds and every listing keeps its own day (`meta.checkedDays`: 332 on 2026-11-08 · 12 on 2026-12-25 · 297 on 2026-12-31 · 666 on 2027-01-01). In the round of 31 December 2026 and 1 January 2027 the pages of the places themselves and of the agencies that run them were read for every published listing that waited. A listing passed when all of this held: the page belongs to the place or to the agency responsible for it (a news item, a travel guide or a tourism listing was not enough); the page says that the public may visit, or may visit by appointment; the place is not reported closed; its kind is one the register has accepted; it is not inside another place that is counted; and it is not the same place as another counted listing. 506 pass, 406 more than before. Three of the listings that had passed since the first round turned out to name a place a better documented listing already holds, and wait as the same place. The country, a province and a district read “ตรวจแหล่ง 8 พ.ย. 2569 – 1 ม.ค. 2570”; a listing reads its own day.
 
 **Every listing is shown, at the owner’s request (2026-12-24).** The default read holds every publishable listing, with its status:
 
 | Read (`?m=`) | Listings | What it is |
 |---|---:|---|
 | ทุกรายการ (default) | 1,307 | every publishable listing of the register |
-| ผ่านกติกานับ (`m=listed`) | 100 | the listings that pass the register’s count rule: the register’s own count |
-| รอตรวจ (`m=review`) | 1,207 | the listings that wait for a check, each with every reason the master records |
+| ผ่านกติกานับ (`m=listed`) | 506 | the listings that pass the register’s count rule: the register’s own count |
+| รอตรวจ (`m=review`) | 801 | the listings that wait for a check, each with every reason the master records |
 
-The headline always gives both numbers (“1,307 รายการในทะเบียนวิจัย · 100 รายการผ่านกติกานับ”). The page never says the country has a number of places: the register is a research subset, not a census.
+The headline always gives both numbers (“1,307 รายการในทะเบียนวิจัย · 506 รายการผ่านกติกานับ”). The page never says the country has a number of places: the register is a research subset, not a census.
 
-**Reasons a listing waits** (a listing can carry several; counts over the 1,207):
+**Reasons a listing waits** (a listing can carry several; counts over the 801):
 
 | Reason | Listings |
 |---|---:|
-| ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป (public visiting not settled) | 973 |
-| มีในสารบบเท่านั้น ยังไม่มีแหล่งหลักยืนยัน (listed by a directory only) | 820 |
-| อาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน (possible duplicate or address conflict) | 485 |
-| เป็นส่วนหนึ่งหรือจุดบริการในสถานที่อื่น (part of, or a service point inside, another place) | 206 |
-| รอตรวจตัวตนหรือการเปิดบริการ (identity or operation under review) | 60 |
-| อยู่นอกขอบเขตที่นับ (outside the counted scope) | 32 |
+| มีในสารบบเท่านั้น ยังไม่มีแหล่งหลักยืนยัน (listed by a directory only) | 474 |
+| ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป (public visiting not settled) | 378 |
+| ซ้ำหรืออาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน (the same place as another listing, a possible duplicate, or an address conflict) | 180 |
+| เป็นส่วนหนึ่งหรือจุดบริการในสถานที่อื่น (part of, or a service point inside, another place) | 105 |
+| รอตรวจตัวตนหรือการเปิดบริการ (identity or operation under review) | 20 |
+| อยู่นอกขอบเขตที่นับ (outside the counted scope) | 20 |
 | โครงการหรือยังไม่เปิด (planned or not yet open) | 18 |
-| บันทึกย้อนหลัง ไม่นับเป็นสถานที่ของวันนี้ (historical record) | 10 |
-| แหล่งระบุว่าปิดหรือปิดชั่วคราว (reported closed or temporarily closed) | 6 |
+| แหล่งระบุว่าปิดหรือปิดชั่วคราว (reported closed or temporarily closed) | 11 |
+| บันทึกย้อนหลัง ไม่นับเป็นสถานที่ของวันนี้ (historical record) | 4 |
 | แหล่งยังไม่ระบุจังหวัด (province not given by the source) | 2 |
 
 The reason labels are this page’s wording of the master’s reason codes and count roles; `scripts/dataset.json` (`reviewReasons`) lists every code and role under its label, and the build stops on a code the config does not place.
 
-**What an area total adds.** A total, a rank, the map’s colour and the first finding add a listing once. Three kinds of listing are linked by id to another published listing and are not added (they stay in the lists, in the table and on the map with the label “ไม่นับซ้ำในยอดพื้นที่”):
+**What an area total adds.** A total, a rank, the map’s colour and the first finding add a listing once. Four kinds of listing are linked by id to another published listing and are not added (they stay in the lists, in the table and on the map with the label “ไม่นับซ้ำในยอดพื้นที่”):
 
 | Link (by id, from the master) | Listings | Rule |
 |---|---:|---|
-| อาจซ้ำกับ … (possible duplicate) | 82 | the master’s merge review pairs two rows; among the published rows of one group of pairs, the row the pairs are matched against stands for the place and every other one is listed under it |
-| ส่วนหนึ่งของ … (part) | 15 | the row’s parent site is another published row |
+| ที่เดียวกับ … (the same place) | 131 | the master’s merge review settled the pair after both pages were read: one place under two names or two sources; the better documented row stands for it |
+| อาจซ้ำกับ … (possible duplicate) | 1 | the pair is not settled; among the published rows of one group of pairs, the row the pairs are matched against stands for the place and every other one is listed under it |
+| ส่วนหนึ่งของ … (part) | 17 | the row’s parent site is another published row |
 | ชื่อเครือข่าย (network entry) | 2 | the row is the entry of a network whose sites are rows that pass the count rule; the sites are added, the entry is not |
 
-So 1,208 of the 1,307 listings are added (1,206 in a province, 2 without one), and 99 are not. A row whose pair or parent is not published stands for its place itself and is added.
+So 1,156 of the 1,307 listings are added (1,154 in a province, 2 without one), and 151 are not. A row whose pair or parent is not published stands for its place itself and is added.
 
-**One place can still be listed more than once.** The merge review holds 444 pairs; it does not pair every possible duplicate (a listing from a place’s own site and a listing of the same place from a directory can both be in the file, unpaired). The page never removes a duplicate by a name or by a distance, so a count of listings is not a count of places.
+**One place can still be listed more than once.** The merge review holds 494 pairs; it may not pair every possible duplicate (a listing from a place’s own site and a listing of the same place from a directory can both be in the file, unpaired). The page never removes a duplicate by a name or by a distance, so a count of listings is not a count of places.
 
 **Rows without a province** (2) stay in the national list and the table, labelled “ยังไม่ระบุจังหวัด”, and are in no province total.
 
 ## 3. Province and district
 
 - **Province:** the master’s own label, matched to the CityMETER production province by its exact Thai name. Never a guess.
-- **District (เขต/อำเภอ):** decided at build time from the listing’s point: the district of the row’s own province whose outline holds the point (945 listings); when the point lies outside every outline and a district of its province is within 1,500 m, that district (2 listings); a listing without a point is in its province and in no district (360 listings). The master itself has not checked districts, and the page says so beside every district.
-- 76 of 77 provinces hold a listing (30 hold one that passes the count rule); 320 of 928 districts hold a listing a total adds (36 for the listings that pass the count rule). The others are “not covered yet”, never a measured zero.
+- **District (เขต/อำเภอ):** decided at build time from the listing’s point: the district of the row’s own province whose outline holds the point (1,076 listings); when the point lies outside every outline and a district of its province is within 1,500 m, that district (2 listings); a listing without a point is in its province and in no district (229 listings). The master itself has not checked districts, and the page says so beside every district.
+- 76 of 77 provinces hold a listing (70 hold one that passes the count rule); 338 of 928 districts hold a listing a total adds (201 for the listings that pass the count rule). The others are “not covered yet”, never a measured zero.
 
 ## 4. Points
 
@@ -92,20 +93,21 @@ Every point the master records is drawn when it lies in the row’s province (2 
 
 | Kind | Listings | What it is | On the map |
 |---|---:|---|---|
-| `own` | 47 | the reference point of the OpenStreetMap element (46) or of the address point (1) the master matched to the listing and selected | filled symbol |
-| `raw` | 862 | a position a source directory publishes for the listing; the master keeps it as evidence and has not selected or checked it (all 862 from one directory, museumthailand.com) | open symbol and the words “ตำแหน่งยังไม่ยืนยัน” |
-| `venue` | 38 | the reference point of the CityMETER retail venue the listing stands in, when the master confirmed the link by venue id; never the listing’s own position | filled symbol; the panel says it is the venue’s point |
-| none | 360 | no point recorded | not on the map; in its province’s list |
+| `own` | 389 | the reference point of the OpenStreetMap element, or of the address point, the master matched to the listing and selected | filled symbol |
+| `cited` | 99 | a point the place itself or the agency responsible for it publishes, or the directory’s point where it stands inside the grounds OpenStreetMap maps for the host the listing is named after; checked by the master | filled symbol |
+| `raw` | 553 | a position a source directory publishes for the listing; the master keeps it as evidence and has not selected or checked it (all 553 from one directory, museumthailand.com) | open symbol and the words “ตำแหน่งยังไม่ยืนยัน” |
+| `venue` | 37 | the reference point of the CityMETER retail venue the listing stands in, when the master confirmed the link by venue id; never the listing’s own position | filled symbol; the panel says it is the venue’s point |
+| none | 229 | no point recorded | not on the map; in its province’s list |
 
 - Accepted statuses are written out in `scripts/dataset.json` (`point`), never matched by a pattern.
-- Not drawn and reported in `data/build-report.json`: 5 directory positions that fall in another province than the one the source names, and 1 position the master marks as invalid.
+- Not drawn and reported in `data/build-report.json`: 5 points that fall in another province than the one the source names (3 of them directory positions), and 1 position the master marks as invalid.
 - No point is an entrance. The building camera, the building join and Street View are offered only at a reference point the register selected (`own`). A listing with an outline of its grounds opens on its whole site instead (§14).
-- Of the listings that pass the count rule: 47 `own`, 6 `venue`, 1 `raw`, 34 without a point.
+- Of the listings that pass the count rule: 201 `own`, 42 `cited`, 23 `venue`, 163 `raw`, 77 without a point. Passing the rule is about the place and its page; a listing can pass while its position still waits for a check, and its symbol stays open.
 - The district of a listing and its distance to a station are read from whichever point it has, verified or not; the panel names the kind of point.
 
 ## 5. Rail (straight lines, build time)
 
-For every listing with a point: the nearest operating station of CityMETER · Transit and the nearest station under construction, each up to 2,000 m, as a straight line between reference points (192 listings have an operating station within 2,000 m, 19 of them pass the count rule). “ใกล้รถไฟฟ้า” in the first finding means within 500 m of an operating station. Never a route, a travel time or a catchment.
+For every listing with a point: the nearest operating station of CityMETER · Transit and the nearest station under construction, each up to 2,000 m, as a straight line between reference points (217 listings have an operating station within 2,000 m, 114 of them pass the count rule). “ใกล้รถไฟฟ้า” in the first finding means within 500 m of an operating station. Never a route, a travel time or a catchment.
 
 ## 6. What the page computes
 
@@ -127,7 +129,7 @@ For every listing with a point: the nearest operating station of CityMETER · Tr
 ## 8. Not published
 
 - **Rows with rights conditions: 1,595 of the master’s 2,902 rows.** The master records that one source’s metadata is licensed CC BY-NC for research and education use and that the retained copy’s rights information is inconsistent, so a rights check is required before publication or commercial use; its rights gate excludes that material from this dataset. 1,590 rows are marked by the master (source type, source kind, observation kind and hold reason); 5 more carry a link on that source’s host in a record the master keeps for them and are withheld by the same rule. Nothing of these rows is in any file: no id, no name, no link, no point. One published listing’s “stands in” text is left out because it would name a withheld row.
-- **Rights of the other sources, as the master records them:** 3,143 of its 3,258 source records are marked a research reference, not a publication licence (the other 115 carry no mark). Its rights rule allows minimal facts of identity, location and status with attribution, and no pictures, descriptions, telephone or personal data, or bulk text of a source. This file keeps to those facts. The 862 unverified positions are coordinates one directory publishes; the master has not selected them, and they are drawn at the owner’s request. `point.raw.draw` in `scripts/dataset.json` switches them off at the next build.
+- **Rights of the other sources, as the master records them:** 3,143 of its 3,258 source records are marked a research reference, not a publication licence (the other 115 carry no mark). Its rights rule allows minimal facts of identity, location and status with attribution, and no pictures, descriptions, telephone or personal data, or bulk text of a source. This file keeps to those facts. The 553 unverified positions are coordinates one directory publishes; the master has not selected them, and they are drawn at the owner’s request. `point.raw.draw` in `scripts/dataset.json` switches them off at the next build.
 - **Fields never read into the file:** telephone numbers, street addresses, e-mail addresses, operators and organisations, contact persons, opening hours and access notes, descriptions, research notes, brand and institution profiles, review texts, pictures, and every tab the config does not name.
 - A listing carries: its id, its name as the source writes it, its group and category, the province the source names, its status and reasons, one https link to its source, and its point with the kind of point.
 - **Links that carry a contact detail.** A link is published only when its own text — percent-decoded up to three rounds, Thai digits read as ASCII digits, zero-width characters removed — holds no telephone number, e-mail address, LINE account page or personal account handle. Otherwise the listing names the site and says why there is no link (“ชื่อเว็บไซต์ของแหล่งที่ทะเบียนอ้าง” · “ไม่แสดงลิงก์ เพราะที่อยู่ของหน้านั้นมีข้อมูลติดต่อ”). In this release: 2 listings, 3 links — one listing’s source page and position page (the directory files the page under a telephone number) and one listing’s source page (a LINE account page). E-mail addresses 0, account handles 0. `data/build-report.json` `linksWithheld` lists the rows by reason, never the link; `tests/publication-hygiene.test.js` runs the same patterns over every text file.
@@ -154,11 +156,11 @@ It is context for the area: people registered at an address there, not people wh
 
 ## 11. For the research sheet (reported, not patched in `data/`)
 
-- 1,207 listings wait for a check; the reasons above say what the sheet would have to record for each to pass the count rule.
-- 862 positions come from one directory and are not selected or checked; 5 of them fall in another province than the one the source names, and 1 is marked invalid.
-- 360 listings have no point; 34 of them pass the count rule.
-- The merge review does not pair every possible duplicate (§2).
-- One listing carries no source link (its only link is not https), and two listings need another source link: the address of one is a LINE account page, the address of the other carries a telephone number (§8). One district of the frames has no English name.
+- 801 listings wait for a check; the reasons above say what the sheet would have to record for each to pass the count rule.
+- 553 positions come from one directory and are not selected or checked; 3 of the points that fall in another province than the one the source names come from it, and 1 position is marked invalid.
+- 229 listings have no point; 77 of them pass the count rule.
+- The merge review may not pair every possible duplicate (§2).
+- Two listings need another source link: their addresses are LINE account pages (§8). One district of the frames has no English name.
 - Another CityMETER register, the tourist attraction register behind CityMETER · Tourist Destination, also lists museums and learning centres. It is a different register with different sources and no shared id; this page does not add, compare or reconcile the two.
 
 ## 12. Rebuild and checks
@@ -183,10 +185,10 @@ npm test
 
 ## 14. บริเวณของสถานที่ (OpenStreetMap)
 
-- **สิ่งที่แสดง:** รายการที่ OpenStreetMap วาดรูปบริเวณหรืออาคารไว้ในชื่อเดียวกันหรือสะกดต่างกันเล็กน้อย (122 รายการ) เปิดแล้วเห็นทั้งที่: เส้นขอบ พื้นสีเงียบ และอาคารทุกหลังที่จุดภายในอยู่ในเส้น กล้องเก็บครบทั้งบริเวณ และมองจากด้านบนเมื่อที่นั้นกว้างเกิน 300 ม. หรืออาคารกินความกว้างไม่ถึงครึ่งของภาพ (ตัวเลขของฉากมาจาก `js/look.js`)
-- **แหล่ง:** © OpenStreetMap contributors (ODbL 1.0) ข้อมูลวันที่ 24 ธ.ค. 2569 อยู่ใน `data/grounds.json` (รหัสรายการ รหัสรูปใน OpenStreetMap ตารางเมตร พิกัดเส้น ระยะจากหมุด) หน้าเว็บอ่านไฟล์นี้เมื่อเปิดรายการที่มีเส้นขอบเท่านั้น
-- **การจับคู่:** ใช้ชื่อและตำแหน่งของรูป แล้วอ่านทีละคู่ (25 ธ.ค. 2569) ไม่ได้ตรวจหน้างาน · เส้นขอบไม่เปลี่ยนยอดนับ เขต/อำเภอ สถานะ หรือหมุด
-- **หมุด:** อยู่ในเส้น 54 รายการ อยู่นอกเส้น 68 รายการ หมุดนอกเส้นคงอยู่ตามทะเบียน และแผงบอกระยะตรงจากหมุดถึงเส้น
+- **สิ่งที่แสดง:** รายการที่ OpenStreetMap วาดรูปบริเวณหรืออาคารไว้ในชื่อเดียวกันหรือสะกดต่างกันเล็กน้อย (152 รายการ) เปิดแล้วเห็นทั้งที่: เส้นขอบ พื้นสีเงียบ และอาคารทุกหลังที่จุดภายในอยู่ในเส้น กล้องเก็บครบทั้งบริเวณ และมองจากด้านบนเมื่อที่นั้นกว้างเกิน 300 ม. หรืออาคารกินความกว้างไม่ถึงครึ่งของภาพ (ตัวเลขของฉากมาจาก `js/look.js`)
+- **แหล่ง:** © OpenStreetMap contributors (ODbL 1.0) ข้อมูลวันที่ 24 ธ.ค. 2569 (122 รายการ) และ 24 พ.ย. 2569 (30 รายการที่เพิ่มในรอบ 1 ม.ค. 2570 แถวมีวันที่ของตัวเอง) อยู่ใน `data/grounds.json` (รหัสรายการ รหัสรูปใน OpenStreetMap ตารางเมตร พิกัดเส้น ระยะจากหมุด) หน้าเว็บอ่านไฟล์นี้เมื่อเปิดรายการที่มีเส้นขอบเท่านั้น
+- **การจับคู่:** ใช้ชื่อและตำแหน่งของรูป แล้วอ่านทีละคู่ (25 ธ.ค. 2569 และ 1 ม.ค. 2570) ไม่ได้ตรวจหน้างาน · เส้นขอบไม่เปลี่ยนยอดนับ เขต/อำเภอ สถานะ หรือหมุด
+- **หมุด:** อยู่ในเส้น 130 รายการ อยู่นอกเส้น 22 รายการ หมุดนอกเส้นคงอยู่ตามทะเบียน และแผงบอกระยะตรงจากหมุดถึงเส้น
 - **ขนาด:** คำนวณจากรูปในแผนที่ บอกเป็นไร่และตารางเมตร ไม่ใช่เนื้อที่ตามเอกสารสิทธิ์
 - **โค้ด:** `js/grounds.js` (มีรายชื่อรหัสที่มีเส้นขอบ เพื่อให้รู้ก่อนอ่านไฟล์) ทดสอบใน `tests/grounds.test.js` · `scripts/build-data.py` ไม่แตะไฟล์นี้ ถ้ารายการที่มีเส้นขอบถูกถอนออก ให้เอาแถวและรหัสออกทั้งสองที่
 

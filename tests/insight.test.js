@@ -16,19 +16,19 @@ const of = (data, kind, f = {}) => additiveRows(all(data, kind, f));
 test('first Aha (snapshot fixture, every listing): the three เขต above the next one in the province holding the most listings', () => {
   const {data, index} = load();
   const rows = of(data, 'all');
-  assert.deepEqual([all(data, 'all').length, rows.length], [1307, 1208], 'every listing, and the listings a total adds');
+  assert.deepEqual([all(data, 'all').length, rows.length], [1307, 1156], 'every listing, and the listings a total adds');
   const a = summarizeAreaInsight(rows, index, {metric: 'all'});
   assert.equal(a.metric, 'all');
   assert.equal(a.home, 'BKK');
-  assert.deepEqual(a.areas.map(x => [x.id, x.name, x.value]), [['1001', 'พระนคร', 25], ['1013', 'สัมพันธวงศ์', 20], ['1007', 'ปทุมวัน', 18]]);
-  assert.deepEqual([a.value, a.homePlacedValue, a.homeValue, Math.round(a.share)], [63, 191, 255, 25], 'the share is of the province’s whole total, with the 64 listings that have no point');
+  assert.deepEqual(a.areas.map(x => [x.id, x.name, x.value]), [['1001', 'พระนคร', 28], ['1007', 'ปทุมวัน', 21], ['1013', 'สัมพันธวงศ์', 20]]);
+  assert.deepEqual([a.value, a.homePlacedValue, a.homeValue, Math.round(a.share)], [69, 206, 241, 29], 'the share is of the province’s whole total, with the 64 listings that have no point');
   // Rail (CityMETER · Transit): within 500 m of an operating station, straight line; both bases stated.
   assert.equal(RAIL_M, 500);
-  assert.deepEqual([a.rail.focus.within, a.rail.focus.base, a.rail.focus.noPoint], [18, 63, 0]);
-  assert.deepEqual([a.rail.rest.within, a.rail.rest.base, a.rail.rest.noPoint], [30, 128, 0]);
-  assert.deepEqual([a.outside.id, a.outside.name, a.outside.province, a.outside.value], ['5001', 'เมืองเชียงใหม่', 'CMI', 27]);
+  assert.deepEqual([a.rail.focus.within, a.rail.focus.base, a.rail.focus.noPoint], [18, 69, 0]);
+  assert.deepEqual([a.rail.rest.within, a.rail.rest.base, a.rail.rest.noPoint], [32, 137, 0]);
+  assert.deepEqual([a.outside.id, a.outside.name, a.outside.province, a.outside.value], ['5001', 'เมืองเชียงใหม่', 'CMI', 28]);
   assert.equal(filterAreaRows(rows, new Set(a.areaIds)).length, a.count);
-  assert.deepEqual([a.totalRows, a.placedRows], [1208, 853]);
+  assert.deepEqual([a.totalRows, a.placedRows], [1156, 944]);
 });
 
 test('one filter away: the listings that pass the count rule, and the listings that wait, each read by itself', () => {
@@ -36,15 +36,15 @@ test('one filter away: the listings that pass the count rule, and the listings t
   const l = summarizeAreaInsight(of(data, 'listed'), index, {metric: 'listed'});
   assert.equal(l.home, 'BKK');
   // ปทุมวัน 7 and พระนคร 3, then several เขต tied at 2: the focus never cuts through a tie.
-  assert.deepEqual(l.areas.map(x => [x.id, x.name, x.value]), [['1007', 'ปทุมวัน', 7], ['1001', 'พระนคร', 3]]);
-  assert.deepEqual([l.value, l.homePlacedValue, l.homeValue, Math.round(l.share)], [10, 22, 24, 42]);
-  assert.deepEqual([l.rail.focus.within, l.rail.focus.base, l.rail.rest.within, l.rail.rest.base], [7, 10, 4, 12]);
-  assert.deepEqual([l.outside.id, l.outside.name, l.outside.province, l.outside.value], ['2004', 'บางละมุง', 'CBI', 5]);
-  assert.deepEqual([l.totalRows, l.placedRows], [100, 66]);
+  assert.deepEqual(l.areas.map(x => [x.id, x.name, x.value]), [['1007', 'ปทุมวัน', 20], ['1013', 'สัมพันธวงศ์', 16], ['1001', 'พระนคร', 15]]);
+  assert.deepEqual([l.value, l.homePlacedValue, l.homeValue, Math.round(l.share)], [51, 120, 131, 39]);
+  assert.deepEqual([l.rail.focus.within, l.rail.focus.base, l.rail.rest.within, l.rail.rest.base], [14, 51, 19, 69]);
+  assert.deepEqual([l.outside.id, l.outside.name, l.outside.province, l.outside.value], ['5001', 'เมืองเชียงใหม่', 'CMI', 15]);
+  assert.deepEqual([l.totalRows, l.placedRows], [506, 429]);
   const r = summarizeAreaInsight(of(data, 'review'), index, {metric: 'review'});
-  assert.deepEqual([all(data, 'review').length, r.totalRows, r.placedRows], [1207, 1108, 787], 'the listings that wait: all of them, those a total adds, those with a point');
-  assert.deepEqual(r.areas.map(x => [x.id, x.value]), [['1001', 22], ['1013', 18], ['1030', 15]]);
-  assert.deepEqual([r.value, r.homeValue, Math.round(r.share), r.outside.id, r.outside.value], [55, 231, 24, '5001', 24]);
+  assert.deepEqual([all(data, 'review').length, r.totalRows, r.placedRows], [801, 650, 515], 'the listings that wait: all of them, those a total adds, those with a point');
+  assert.deepEqual(r.areas.map(x => [x.id, x.value]), [['1001', 13], ['1002', 9], ['1030', 7]]);
+  assert.deepEqual([r.value, r.homeValue, Math.round(r.share), r.outside.id, r.outside.value], [29, 110, 26, '5001', 13]);
   // The three reads are one register: what passes and what waits add up to every listing, in the totals too.
   assert.equal(of(data, 'listed').length + of(data, 'review').length, of(data, 'all').length);
 });
@@ -68,11 +68,11 @@ test('the Aha follows the filters: a province, a group, nothing', () => {
   const pkt = summarizeAreaInsight(of(data, 'all', {province: 'PKT'}), index, {metric: 'all'});
   assert.equal(pkt.home, 'PKT');
   assert.equal(pkt.outside, null, 'a one-province selection has no outside finding');
-  assert.deepEqual([pkt.homeValue, pkt.areas.map(a => [a.id, a.value])], [31, [['8301', 14], ['8302', 5]]]);
+  assert.deepEqual([pkt.homeValue, pkt.areas.map(a => [a.id, a.value])], [29, [['8301', 14], ['8302', 5]]]);
   const pktListed = summarizeAreaInsight(of(data, 'listed', {province: 'PKT'}), index, {metric: 'listed'});
-  assert.deepEqual([pktListed.homeValue, pktListed.areas, pktListed.spread], [12, [], {areas: 2, value: 4}], 'two districts with the same number: spread, no focus');
+  assert.deepEqual([pktListed.homeValue, pktListed.areas.map(a => [a.id, a.value]), pktListed.spread], [17, [['8301', 8], ['8302', 4]], null], 'one district stands above the rest');
   const art = summarizeAreaInsight(of(data, 'all', {group: 'art'}), index, {metric: 'all'});
-  assert.deepEqual([art.home, art.homeValue, art.areas[0].id, art.areas[0].value], ['BKK', 63, '1013', 16]);
+  assert.deepEqual([art.home, art.homeValue, art.areas[0].id, art.areas[0].value], ['BKK', 58, '1013', 16]);
   const none = summarizeAreaInsight([], index, {metric: 'all'});
   assert.deepEqual([none.areas.length, none.share, none.home], [0, 0, '']);
 });
@@ -82,27 +82,27 @@ test('district model: EVID-05 — a district without a listing is “no data” 
   const m = buildAreaModel(of(data, 'all'), index, {metric: 'all'});
   assert.equal(m.areas.length, 928);
   assert.equal(m.zeroCount, 0, 'no district is drawn as a zero');
-  assert.equal(m.noDataCount, 608);
-  assert.equal(m.areas.filter(a => a.state === 'measured').length, 320);
+  assert.equal(m.noDataCount, 590);
+  assert.equal(m.areas.filter(a => a.state === 'measured').length, 338);
   assert.equal(m.ramp.scaleId, COUNT_SCALE.scaleId);
-  assert.deepEqual([m.ramp.min, m.ramp.max, m.ramp.steps], [1, 27, 41]);
+  assert.deepEqual([m.ramp.min, m.ramp.max, m.ramp.steps], [1, 28, 41]);
   assert.equal(COUNT_SCALE.lut.length, 41, 'all 41 samples of the LDS count scale');
   assert.equal(m.byId.get('5001').fill, COUNT_SCALE.lut[40], 'the maximum closes the ramp on sample 40');
   assert.ok(m.areas.filter(a => a.state === 'no_data').every(a => a.value === 0 && a.fill == null));
   assert.ok(!m.areas.some(a => a.state === 'measured_zero'));
-  assert.equal(m.areas.reduce((s, a) => s + a.value, 0), 853, 'the districts add the listings a total adds that have a point');
+  assert.equal(m.areas.reduce((s, a) => s + a.value, 0), 944, 'the districts add the listings a total adds that have a point');
   const listed = buildAreaModel(of(data, 'listed'), index, {metric: 'listed'});
-  assert.deepEqual([listed.noDataCount, listed.areas.filter(a => a.state === 'measured').length, listed.ramp.min, listed.ramp.max, listed.ramp.steps], [887, 41, 1, 7, 41]);
+  assert.deepEqual([listed.noDataCount, listed.areas.filter(a => a.state === 'measured').length, listed.ramp.min, listed.ramp.max, listed.ramp.steps], [727, 201, 1, 20, 41]);
   assert.equal(listed.byId.get('1007').fill, COUNT_SCALE.lut[40]);
   const waits = buildAreaModel(of(data, 'review'), index, {metric: 'review'});
-  assert.deepEqual([waits.noDataCount, waits.areas.filter(a => a.state === 'measured').length, waits.ramp.max], [611, 317, 24]);
+  assert.deepEqual([waits.noDataCount, waits.areas.filter(a => a.state === 'measured').length, waits.ramp.max], [667, 261, 13]);
 });
 
 test('a listing the register links to another one never raises an area total, whichever rows a model is handed', () => {
   const {data, index, provincesGeo} = load();
   const every = all(data, 'all'), added = of(data, 'all');
   const linked = every.filter(r => !r.additive);
-  assert.equal(linked.length, 99);
+  assert.equal(linked.length, 151);
   assert.ok(linked.every(r => rowValue(r) === 0) && added.every(r => rowValue(r) === 1));
   assert.ok(linked.some(r => r.area), 'some of them have a point in a district: they are drawn, and add nothing');
   const a = buildAreaModel(added, index, {metric: 'all'}), b = buildAreaModel(every, index, {metric: 'all'});
@@ -114,7 +114,7 @@ test('a listing the register links to another one never raises an area total, wh
 
 test('province frames add the read per province; a province without a listing is “no data”', () => {
   const {data, provincesGeo} = load();
-  for (const [kind, top, max, empty, total] of [['all', 'BKK', 255, 1, 1206], ['listed', 'BKK', 24, 46, 100], ['review', 'BKK', 231, 1, 1106]]) {
+  for (const [kind, top, max, empty, total] of [['all', 'BKK', 241, 1, 1154], ['listed', 'BKK', 131, 7, 506], ['review', 'BKK', 110, 2, 648]]) {
     const rows = of(data, kind);
     const m = buildProvinceModel(rows, provincesGeo, {metric: kind});
     assert.equal(m.provinces.length, 77);

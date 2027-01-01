@@ -38,9 +38,9 @@ export const listOrder = (a, b) => {
 const breakdown = (rows, metric, ctypes, limit = 8) => typesOf(rows, {limit, ctypes, reasons: metric === 'review'});
 /** The reasons of the rows of a selection that wait for a check (a row can carry several). */
 const reasonsOf = (rows, ctypes, limit = 10) => typesOf(rows.filter(r => r.kind === 'review'), {limit, ctypes, reasons: true});
-/** Points of a selection by kind: {points, own, raw, venue} (js/model.js: own · raw “ตำแหน่งยังไม่ยืนยัน” · venue). */
+/** Points of a selection by kind: {points, own, cited, raw, venue} (js/model.js: own · cited · raw “ตำแหน่งยังไม่ยืนยัน” · venue). */
 export function pointKinds(rows) {
-  const out = {points: 0, own: 0, raw: 0, venue: 0};
+  const out = {points: 0, own: 0, cited: 0, raw: 0, venue: 0};
   for (const r of rows) if (hasPoint(r)) { out.points++; if (out[r.point] !== undefined) out[r.point]++; }
   return out;
 }

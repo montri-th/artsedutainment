@@ -75,7 +75,7 @@ import {presetFor, applyPreset, fitPitched, fitBuilding, twoPointBearing, screen
 import {installVenueXray} from './shell/venue-xray.js';
 import {installSiteCampus} from './shell/venue-campus.js';
 import {createGrounds, framePoints, widthM, groundsCamera, groundsRegion, fitGrounds, buildingsInGrounds, installGroundsLayer, GROUNDS_MIN_ZOOM} from './grounds.js';
-import {guardRetainedTiles, guardElevationFreeze, mapBudget, budgetPixelRatio, watchContext} from './shell/maplibre-guard.js';
+import {guardRetainedTiles, guardElevationFreeze, mapBudget, budgetPixelRatio, watchContext, mapTrouble} from './shell/maplibre-guard.js';
 import {buildBreadcrumb, renderBreadcrumb, breadcrumbText} from './breadcrumb.js';
 import {rampLegendHTML} from './scales.js';
 import {cueMarkup} from './cues.js';
@@ -182,7 +182,7 @@ const groundsView = () => {
   return g === undefined && !tied(rowById(state.panel.id)) ? 'model' : '';   // on its way to the point of a venue: the ground round that point
 };
 /** What the panel says of the open grounds: null without an outline, {loading} while the file is on its way. */
-const groundsCtx = () => { const g = openGrounds(); return g === undefined ? {loading: true} : g && {sqm: g.sqm, pinM: g.pinM, day: state.grounds.day}; };
+const groundsCtx = () => { const g = openGrounds(); return g === undefined ? {loading: true} : g && {sqm: g.sqm, pinM: g.pinM, day: g.day}; };
 const twoPoint = () => state.panel.mode === 'building' || (state.panel.mode === 'place' && eyeRow(rowById(state.panel.id)));
 const cameraPreset = () => presetFor({view3d: state.view3d, mode: state.panel.mode === 'overview' ? 'overview' : 'detail', twoPoint: twoPoint() && groundsView() !== 'model'});
 
@@ -2002,7 +2002,7 @@ async function startMap() {
   try { await loadMapLibrary(); await forParts(near); el.hidden = true; initMap(); }
   catch (e) {
     el.hidden = false;
-    el.innerHTML = `<p>โหลดแผนที่ไม่สำเร็จ ข้อมูล ตาราง และกราฟยังใช้งานได้</p><p class="hint">${esc(e.message || '')}</p><button type="button" class="btn">ลองโหลดแผนที่ใหม่</button>`;
+    el.innerHTML = `<p>โหลดแผนที่ไม่สำเร็จ ข้อมูล ตาราง และกราฟยังใช้งานได้</p><p class="hint">${esc(mapTrouble(e))}</p><button type="button" class="btn">ลองโหลดแผนที่ใหม่</button>`;
     el.querySelector('button').onclick = event => { event.target.disabled = true; startMap(); };
     console.warn(e);
   }

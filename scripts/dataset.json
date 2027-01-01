@@ -7,7 +7,7 @@
  "nameTh": "ศิลปะและแหล่งเรียนรู้",
  "group": "Living",
  "masterTitle": "CityMETER Arts and Edutainment Thailand — Research Master",
- "asOf": "2026-11-08",
+ "asOf": "2027-01-01",
  "tabs": {
   "stores": "02_STORES",
   "counted": "MCP_COUNT_VIEW",
@@ -213,10 +213,11 @@
   },
   {
    "id": "duplicate",
-   "th": "อาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน",
-   "en": "Possible duplicate or address conflict",
+   "th": "ซ้ำหรืออาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน",
+   "en": "A duplicate, a possible duplicate or an address conflict",
    "codes": [
-    "unresolved_duplicate_or_address_conflict"
+    "unresolved_duplicate_or_address_conflict",
+    "duplicate_of_another_row"
    ],
    "roles": []
   },
@@ -224,7 +225,9 @@
    "id": "planned",
    "th": "โครงการหรือยังไม่เปิด",
    "en": "Planned or not yet open",
-   "codes": [],
+   "codes": [
+    "planned_or_not_yet_open"
+   ],
    "roles": [
     "pipeline",
     "planned_visit_site_not_in_current_active_count",
@@ -251,7 +254,8 @@
    "th": "เป็นส่วนหนึ่งหรือจุดบริการในสถานที่อื่น",
    "en": "Part of, or a service point inside, another place",
    "codes": [
-    "possible_overlap_with_museum_master"
+    "possible_overlap_with_museum_master",
+    "part_of_another_place"
    ],
    "roles": [
     "hosted_partner_service_point",
@@ -358,6 +362,20 @@
     ]
    }
   ],
+  "cited": {
+   "about": "A point the responsible agency or the place itself publishes, or the source directory’s point where it stands inside the grounds OpenStreetMap maps for the host (a temple, a school, an office) the listing is named after. Checked against the row by the research master; not an entrance.",
+   "rules": [
+    {
+     "geometry_status": [
+      "published_point_cited"
+     ],
+     "geometry_role": [
+      "published_point_not_field_verified",
+      "directory_point_inside_the_named_host"
+     ]
+    }
+   ]
+  },
   "raw": {
    "about": "A point the source directory publishes for the row and the master keeps as evidence without having selected or checked it: drawn as “position not verified”.",
    "draw": true,
@@ -448,7 +466,13 @@
    "status": [
     "held_not_merged"
    ],
-   "rule": "the rows of the pairs are grouped by id; in a group the row the pairs are matched against (right) stands for the place when it is published, else the first published row in the master’s order; every other published row of the group is a possible duplicate of it"
+   "rule": "a settled pair says the left row is the same place as the right one, which stands for it; a pair settled as two places links nothing. The rows of the pairs still held are grouped by id: a row that passes the count rule stands for the place, else the row the pairs are matched against (right) when it is published, else the first published row in the master’s order; every other published row of the group is a possible duplicate of it",
+   "same": [
+    "settled_same_place"
+   ],
+   "apart": [
+    "settled_two_places"
+   ]
   },
   "parent": {
    "column": "parent_site_candidate_id",
