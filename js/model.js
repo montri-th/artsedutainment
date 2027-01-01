@@ -39,6 +39,7 @@ export const DEFAULT_METRIC = 'all';
 export const STATUS_TH = Object.freeze({listed: 'ผ่านกติกานับของทะเบียน', review: 'รอตรวจ'});
 /** What the master links a listing to (row.relation), as the page says it; such a listing is not added into an area total. */
 export const RELATION_TH = Object.freeze({
+  same: 'ที่เดียวกับ',
   duplicate: 'อาจซ้ำกับ',
   part: 'ส่วนหนึ่งของ',
   network: 'ชื่อเครือข่าย · แต่ละแห่งอยู่ในรายการแยก',
@@ -95,11 +96,12 @@ export const provinceCodeFrom = value => {
 export const hasPoint = r => Number.isFinite(r?.latitude) && Number.isFinite(r?.longitude) &&
   r.latitude >= 5 && r.latitude <= 21 && r.longitude >= 97 && r.longitude <= 106;
 /**
- * A row whose point is its own site's reference point (an OpenStreetMap element the master matched to the listing): it
+ * A row whose point is its own site's reference point (`own`: an OpenStreetMap element the master matched to the listing;
+ * `cited`: a point the agency, the place or the directory publishes and the master checked against the listing): it
  * is looked at like a building. A position the master has not checked, and a venue reference point (the centre the
  * listing stands in), are never joined to a building: they open on the ground round them.
  */
-export const ownPoint = r => hasPoint(r) && r.point === 'own';
+export const ownPoint = r => hasPoint(r) && (r.point === 'own' || r.point === 'cited');
 /** A point the register has not checked: drawn as an open symbol and named “ตำแหน่งยังไม่ยืนยัน”. */
 export const unverifiedPoint = r => hasPoint(r) && r.point === 'raw';
 
@@ -207,16 +209,16 @@ export function filterRows(rows, f = {}) {
 
 /** Totals for a selection: listings, how many pass the count rule and how many wait, points by kind, placement. */
 export function summarize(rows) {
-  let points = 0, placed = 0, provinced = 0, listed = 0, review = 0, own = 0, raw = 0, venue = 0;
+  let points = 0, placed = 0, provinced = 0, listed = 0, review = 0, own = 0, cited = 0, raw = 0, venue = 0;
   const areas = new Set(), provinces = new Set(), groups = new Set();
   for (const r of rows) {
     if (r.kind === 'listed') listed++; else review++;
-    if (hasPoint(r)) { points++; if (r.point === 'own') own++; else if (r.point === 'raw') raw++; else if (r.point === 'venue') venue++; }
+    if (hasPoint(r)) { points++; if (r.point === 'own') own++; else if (r.point === 'cited') cited++; else if (r.point === 'raw') raw++; else if (r.point === 'venue') venue++; }
     if (r.area) { placed++; areas.add(r.area); }
     if (r.province) { provinced++; provinces.add(r.province); }
     groups.add(r.groupId);
   }
-  return {count: rows.length, listed, review, points, own, raw, venue, placed, provinced, areas: areas.size, provinces: provinces.size, groups: groups.size};
+  return {count: rows.length, listed, review, points, own, cited, raw, venue, placed, provinced, areas: areas.size, provinces: provinces.size, groups: groups.size};
 }
 
 /** How a selection of listings reads by status: [{id, th, count}] — passes the count rule, then waits for a check. */

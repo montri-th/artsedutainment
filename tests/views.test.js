@@ -19,13 +19,15 @@ const SOURCE = {all: 'ทะเบียนวิจัย CityMETER · แห�
 const BACC = 'ART-POS-bf83e19b9a92';      // หอศิลปวัฒนธรรมแห่งกรุงเทพมหานคร (เขตปทุมวัน): passes the count rule, a reference point of its own
 const SEALIFE = 'ART-POS-f7430a1e1a45';   // SEA LIFE Bangkok Ocean World: passes the count rule, the reference point of the retail venue it stands in
 const DIB = 'ART-POS-bf3154014be9';       // Dib Bangkok: passes the count rule, no point
-const HELD = 'ART-POS-369359e3727a';      // waits; the register pairs another listing with it as a possible duplicate; no point
-const DUPLICATE = 'ART-POS-7f8eeefa4d40'; // waits: the possible duplicate of HELD, on a position the register has not checked
-const RIPLEY = 'ART-POS-66e95a1b55bb';    // passes the count rule; eleven parts are listed under it
+const HELD = 'ART-POS-da4e3f0b1fc9';      // passes the count rule; the register still holds another listing beside it as a possible duplicate; no point
+const DUPLICATE = 'ART-POS-5d149070c0f8'; // waits: the possible duplicate of HELD, on a position the register has not checked
+const KEPT = 'ART-POS-6e6780a769e4';      // waits; the register has settled that another listing is the same place
+const SAME = 'ART-POS-740677206502';      // that other listing: the same place as KEPT
+const RIPLEY = 'ART-POS-66e95a1b55bb';    // passes the count rule; twelve parts are listed under it
 const PART = 'ART-POS-791b9dd34e62';      // a part of RIPLEY
 const NETWORK = 'ART-POS-c9ab66a15065';   // a network's entry: its site passes the count rule
 const SITE = 'ART-POS-a531517a3271';      // that site
-const PLACE = {all: BACC, listed: BACC, review: HELD};
+const PLACE = {all: BACC, listed: BACC, review: KEPT};
 
 /** A read as the page builds it: the rows a total adds, and every listing of the same selection for the lists. */
 function scope(kind, f = {}) {
@@ -66,7 +68,7 @@ test('every panel view ends with one provenance line — dataset · source · da
       assert.ok(t.includes('ชุดข้อมูล CityMETER Arts and Edutainment'), `${where}: dataset`);
       // A record reads as a listing of the register whatever read it was opened from.
       assert.ok(t.includes(`แหล่ง จาก ${SOURCE[name === 'place' ? 'all' : kind]}`), `${where}: source`);
-      assert.ok(t.includes(`วันที่ ตรวจแหล่ง ${name === 'place' ? '8 พ.ย. 2569' : '8 พ.ย. – 25 ธ.ค. 2569'} · อ่านทะเบียน 25 ธ.ค. 2569`), `${where}: date — the days the sources were checked (a listing: its own day) and the day the master was read`);
+      assert.ok(t.includes(`วันที่ ตรวจแหล่ง ${name === 'place' ? (kind === 'review' ? '1 ม.ค. 2570' : '8 พ.ย. 2569') : '8 พ.ย. 2569 – 1 ม.ค. 2570'} · อ่านทะเบียน 1 ม.ค. 2570`), `${where}: date — the days the sources were checked (a listing: its own day) and the day the master was read`);
       assert.ok(/ขอบเขต \S/.test(t), `${where}: boundary`);
       assert.ok(html.includes('<span class="prov-part prov-method"><a href="DATA_METHOD.md"'), `${where}: the method link`);
       assert.equal((html.match(/class="hint panel-foot provenance"/g) || []).length, 1, `${where}: exactly one provenance line`);
@@ -80,53 +82,53 @@ test('every panel view ends with one provenance line — dataset · source · da
 
 test('first screen: both numbers side by side — the listings of the register and how many pass its count rule — then the district finding; never “the country has N”', () => {
   const html = views('all').overview, o = text(html);
-  assert.ok(o.includes('1,307 รายการในทะเบียนวิจัย · 100 รายการผ่านกติกานับ'), o.slice(0, 300));
-  assert.ok(o.includes('อีก 1,207 รายการรอตรวจ · ทุกรายการแสดงพร้อมสถานะ'), 'how many wait');
-  assert.ok(o.indexOf('1,307 รายการในทะเบียนวิจัย') < o.indexOf('25% ของรายการในกรุงเทพมหานคร'), 'the two numbers come before the finding');
-  assert.match(o, /25% ของรายการในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ ?: พระนคร · สัมพันธวงศ์ · ปทุมวัน \( ?63 จาก 255 รายการ\)/, 'the finding with numerator and denominator');
-  assert.ok(o.includes('ใกล้รถไฟฟ้า ≤ 500 ม. 3 เขตนี้ 29% 18 จาก 63 รายการที่มีจุดบนแผนที่') && o.includes('เขตอื่น 23% 30 จาก 128 รายการที่มีจุดบนแผนที่'), 'both bases');
-  assert.ok(o.includes('อันดับ 1 นอกกรุงเทพมหานคร: อำเภอเมืองเชียงใหม่ เชียงใหม่ 27 รายการ'));
-  assert.ok(o.includes('นับในยอดพื้นที่ 1,208 จาก 1,307 รายการ · 99 รายการไม่นับซ้ำในยอดพื้นที่'), 'what the totals add, out of every listing');
-  assert.ok(o.includes('มีจุดบนแผนที่ 853 จาก 1,208 รายการ · ทะเบียนเลือกแล้ว 47 · จุดอ้างอิงศูนย์การค้า 26 · ตำแหน่งยังไม่ยืนยัน 780 · อีก 355 รายการระบุได้แค่จังหวัด'), 'the base of everything the map shows, by the kind of point');
-  assert.ok(o.includes('สถานะในทะเบียน') && o.includes('ผ่านกติกานับของทะเบียน 100') && o.includes('รอตรวจ 1,207'), 'the two statuses add up to the headline');
-  assert.ok(o.includes('เหตุที่รอตรวจ') && o.includes('ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป 973') && o.includes('อาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน 485'));
+  assert.ok(o.includes('1,307 รายการในทะเบียนวิจัย · 506 รายการผ่านกติกานับ'), o.slice(0, 300));
+  assert.ok(o.includes('อีก 801 รายการรอตรวจ · ทุกรายการแสดงพร้อมสถานะ'), 'how many wait');
+  assert.ok(o.indexOf('1,307 รายการในทะเบียนวิจัย') < o.indexOf('29% ของรายการในกรุงเทพมหานคร'), 'the two numbers come before the finding');
+  assert.match(o, /29% ของรายการในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ ?: พระนคร · ปทุมวัน · สัมพันธวงศ์ \( ?69 จาก 241 รายการ\)/, 'the finding with numerator and denominator');
+  assert.ok(o.includes('ใกล้รถไฟฟ้า ≤ 500 ม. 3 เขตนี้ 26% 18 จาก 69 รายการที่มีจุดบนแผนที่') && o.includes('เขตอื่น 23% 32 จาก 137 รายการที่มีจุดบนแผนที่'), 'both bases');
+  assert.ok(o.includes('อันดับ 1 นอกกรุงเทพมหานคร: อำเภอเมืองเชียงใหม่ เชียงใหม่ 28 รายการ'));
+  assert.ok(o.includes('นับในยอดพื้นที่ 1,156 จาก 1,307 รายการ · 151 รายการไม่นับซ้ำในยอดพื้นที่'), 'what the totals add, out of every listing');
+  assert.ok(o.includes('มีจุดบนแผนที่ 944 จาก 1,156 รายการ · ทะเบียนเลือกแล้ว 418 · จุดอ้างอิงศูนย์การค้า 26 · ตำแหน่งยังไม่ยืนยัน 500 · อีก 212 รายการระบุได้แค่จังหวัด'), 'the base of everything the map shows, by the kind of point');
+  assert.ok(o.includes('สถานะในทะเบียน') && o.includes('ผ่านกติกานับของทะเบียน 506') && o.includes('รอตรวจ 801'), 'the two statuses add up to the headline');
+  assert.ok(o.includes('เหตุที่รอตรวจ') && o.includes('ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป 378') && o.includes('ซ้ำหรืออาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน 180'));
   assert.ok(o.includes('ยังไม่ระบุจังหวัด 2 รายการ · อยู่ในรายชื่อและตาราง ไม่อยู่ในยอดของจังหวัดใด'), 'the rows without a province are said, in no area');
-  assert.ok(o.includes('จังหวัดที่มีรายการมากที่สุด 76 จังหวัด') && o.includes('กรุงเทพมหานคร 255 รายการ'), 'the provinces, by what a total adds');
-  assert.ok(o.includes('ประวัติศาสตร์และวัฒนธรรม 756') && o.includes('ประวัติศาสตร์ วัฒนธรรม ชุมชน 711'), 'group and category bars');
+  assert.ok(o.includes('จังหวัดที่มีรายการมากที่สุด 76 จังหวัด') && o.includes('กรุงเทพมหานคร 241 รายการ'), 'the provinces, by what a total adds');
+  assert.ok(o.includes('ประวัติศาสตร์และวัฒนธรรม 733') && o.includes('ประวัติศาสตร์ วัฒนธรรม ชุมชน 689'), 'group and category bars');
   assert.match(html, /data-action="set-metric" data-value="listed"/, 'the listings that pass the count rule are one filter away');
   assert.doesNotMatch(o, /ประเทศไทยมี|ทั่วประเทศมี|ไทยมี/, 'never “the country has N”');
 });
 
 test('the other two reads: the read’s own number stands against every listing of the register', () => {
   const l = text(views('listed').overview);
-  assert.ok(l.includes('100 รายการผ่านกติกานับของทะเบียน · จาก 1,307 รายการในทะเบียนวิจัย') && l.includes('อีก 1,207 รายการรอตรวจ'), l.slice(0, 300));
-  assert.match(l, /42% ของรายการที่ผ่านกติกานับในกรุงเทพมหานคร อยู่ใน 2 เขตนี้ ?: ปทุมวัน · พระนคร \( ?10 จาก 24 รายการ\)/);
-  assert.ok(l.includes('2 เขตนี้ 70% 7 จาก 10 รายการที่มีจุดบนแผนที่') && l.includes('เขตอื่น 33% 4 จาก 12 รายการที่มีจุดบนแผนที่'));
-  assert.ok(l.includes('อันดับ 1 นอกกรุงเทพมหานคร: อำเภอบางละมุง ชลบุรี 5 รายการ'));
-  assert.ok(l.includes('มีจุดบนแผนที่ 66 จาก 100 รายการ · ทะเบียนเลือกแล้ว 47 · จุดอ้างอิงศูนย์การค้า 6 · ตำแหน่งยังไม่ยืนยัน 13 · อีก 34 รายการระบุได้แค่จังหวัด'));
+  assert.ok(l.includes('506 รายการผ่านกติกานับของทะเบียน · จาก 1,307 รายการในทะเบียนวิจัย') && l.includes('อีก 801 รายการรอตรวจ'), l.slice(0, 300));
+  assert.match(l, /39% ของรายการที่ผ่านกติกานับในกรุงเทพมหานคร อยู่ใน 3 เขตนี้ ?: ปทุมวัน · สัมพันธวงศ์ · พระนคร \( ?51 จาก 131 รายการ\)/);
+  assert.ok(l.includes('3 เขตนี้ 27% 14 จาก 51 รายการที่มีจุดบนแผนที่') && l.includes('เขตอื่น 28% 19 จาก 69 รายการที่มีจุดบนแผนที่'));
+  assert.ok(l.includes('อันดับ 1 นอกกรุงเทพมหานคร: อำเภอเมืองเชียงใหม่ เชียงใหม่ 15 รายการ'));
+  assert.ok(l.includes('มีจุดบนแผนที่ 429 จาก 506 รายการ · ทะเบียนเลือกแล้ว 243 · จุดอ้างอิงศูนย์การค้า 23 · ตำแหน่งยังไม่ยืนยัน 163 · อีก 77 รายการระบุได้แค่จังหวัด'));
   assert.ok(!l.includes('นับในยอดพื้นที่ 100 จาก'), 'every listing that passes the count rule is added: no totals line');
-  assert.ok(l.includes('สัตว์และพฤกษศาสตร์ 34') && l.includes('สวนสัตว์ สัตว์ป่า ช้าง 21'));
+  assert.ok(l.includes('สัตว์และพฤกษศาสตร์ 61') && l.includes('สวนสัตว์ สัตว์ป่า ช้าง 36'));
   const r = text(views('review').overview);
-  assert.ok(r.includes('1,207 รายการรอตรวจ · จาก 1,307 รายการในทะเบียนวิจัย') && r.includes('100 รายการผ่านกติกานับ · ทุกรายการที่รอมีเหตุกำกับ'), r.slice(0, 300));
-  assert.ok(r.includes('นับในยอดพื้นที่ 1,108 จาก 1,207 รายการ · 99 รายการไม่นับซ้ำในยอดพื้นที่'));
-  assert.ok(r.includes('เหตุที่รอตรวจ') && r.includes('ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป 973') && r.includes('อาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน 485'), 'the reasons count every listing that waits, as the filter and the default read do');
+  assert.ok(r.includes('801 รายการรอตรวจ · จาก 1,307 รายการในทะเบียนวิจัย') && r.includes('506 รายการผ่านกติกานับ · ทุกรายการที่รอมีเหตุกำกับ'), r.slice(0, 300));
+  assert.ok(r.includes('นับในยอดพื้นที่ 650 จาก 801 รายการ · 151 รายการไม่นับซ้ำในยอดพื้นที่'));
+  assert.ok(r.includes('เหตุที่รอตรวจ') && r.includes('ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป 378') && r.includes('ซ้ำหรืออาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน 180'), 'the reasons count every listing that waits, as the filter and the default read do');
 });
 
 test('district and station panels: ranks, shares, statuses, points by kind, straight-line context, the list with every listing', () => {
   const html = views('all').area, a = text(html);
-  assert.ok(a.includes('เขตปทุมวัน') && a.includes('อันดับ 4 จาก 320 ทั่วประเทศ · 3 จาก 42 ในกรุงเทพมหานคร'), a.slice(0, 260));
-  assert.ok(a.includes('7% ของกรุงเทพมหานคร 18 จาก 255 รายการของกรุงเทพมหานคร'), 'the share tile carries numerator and denominator');
-  assert.ok(a.includes('56% ใกล้รถไฟฟ้า 10 จาก 18 รายการที่มีจุดบนแผนที่'));
-  assert.ok(a.includes('ผ่านกติกานับ 7 · รอตรวจ 13'), 'the statuses of every listing in the district');
-  assert.ok(a.includes('นับในยอดพื้นที่ 18 จาก 20 รายการ · 2 รายการไม่นับซ้ำในยอดพื้นที่'));
-  assert.ok(a.includes('มีจุดบนแผนที่ 18 จาก 18 รายการ · ทะเบียนเลือกแล้ว 3 · จุดอ้างอิงศูนย์การค้า 3 · ตำแหน่งยังไม่ยืนยัน 12'));
+  assert.ok(a.includes('เขตปทุมวัน') && a.includes('อันดับ 3 จาก 338 ทั่วประเทศ · 2 จาก 45 ในกรุงเทพมหานคร'), a.slice(0, 260));
+  assert.ok(a.includes('9% ของกรุงเทพมหานคร 21 จาก 241 รายการของกรุงเทพมหานคร'), 'the share tile carries numerator and denominator');
+  assert.ok(a.includes('52% ใกล้รถไฟฟ้า 11 จาก 21 รายการที่มีจุดบนแผนที่'));
+  assert.ok(a.includes('ผ่านกติกานับ 20 · รอตรวจ 6'), 'the statuses of every listing in the district');
+  assert.ok(a.includes('นับในยอดพื้นที่ 21 จาก 26 รายการ · 5 รายการไม่นับซ้ำในยอดพื้นที่'));
+  assert.ok(a.includes('มีจุดบนแผนที่ 21 จาก 21 รายการ · ทะเบียนเลือกแล้ว 14 · จุดอ้างอิงศูนย์การค้า 3 · ตำแหน่งยังไม่ยืนยัน 4'));
   assert.ok(a.includes('ประเภทย่อย') && a.includes('ดูใน CityMETER'));
-  assert.equal((html.match(/data-action="select-place"/g) || []).length, 20, 'the list holds every listing, linked rows included');
+  assert.equal((html.match(/data-action="select-place"/g) || []).length, 26, 'the list holds every listing, linked rows included');
   const l = text(views('listed').area);
-  assert.ok(l.includes('อันดับ 1 จาก 41 ทั่วประเทศ · 1 จาก 12 ในกรุงเทพมหานคร') && l.includes('29% ของกรุงเทพมหานคร 7 จาก 24 รายการของกรุงเทพมหานคร') && l.includes('86% ใกล้รถไฟฟ้า 6 จาก 7 รายการที่มีจุดบนแผนที่'));
+  assert.ok(l.includes('อันดับ 1 จาก 201 ทั่วประเทศ · 1 จาก 39 ในกรุงเทพมหานคร') && l.includes('15% ของกรุงเทพมหานคร 20 จาก 131 รายการของกรุงเทพมหานคร') && l.includes('50% ใกล้รถไฟฟ้า 10 จาก 20 รายการที่มีจุดบนแผนที่'));
   const s = text(views('all').station);
-  assert.ok(s.includes('สถานีสยาม') && s.includes('4 รายการ') && s.includes('500 ม. รอบสถานี'));
-  assert.ok(s.includes('SEA LIFE Bangkok Ocean World') && s.includes('ทะเบียนศูนย์การค้า CityMETER 14 ธ.ค. 2569'), 'a venue point names the venue registry in the provenance');
+  assert.ok(s.includes('สถานีสยาม') && s.includes('5 รายการ') && s.includes('500 ม. รอบสถานี'));
+  assert.ok(s.includes('SEA LIFE Bangkok Ocean World') && s.includes('ทะเบียนศูนย์การค้า CityMETER 31 ธ.ค. 2569'), 'a venue point names the venue registry in the provenance');
 });
 
 test('every listing says its status; a linked row stands under the row it is linked to with the label and is not added; a network’s sites stand under its entry', () => {
@@ -134,7 +136,7 @@ test('every listing says its status; a linked row stands under the row it is lin
   const by = id => data.rows.find(r => r.id === id);
   // In a list: status on every line, the label on a linked row.
   const list = placeList([by(HELD), by(DUPLICATE), by(BACC)].sort(listOrder)), lt = text(list);
-  assert.ok(lt.includes('ผ่านกติกานับ') && lt.includes('รอตรวจ: อาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน'));
+  assert.ok(lt.includes('ผ่านกติกานับ') && lt.includes('รอตรวจ: ซ้ำหรืออาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน'));
   assert.ok(lt.includes(`ไม่นับซ้ำ · อาจซ้ำกับ ${by(HELD).name}`), lt);
   assert.equal((list.match(/<li class="is-linked">/g) || []).length, 1);
   assert.ok(list.indexOf(HELD) < list.indexOf(DUPLICATE), 'the linked row stands under the row it is linked to');
@@ -143,17 +145,23 @@ test('every listing says its status; a linked row stands under the row it is lin
   assert.equal(by(DUPLICATE).additive, false);
   assert.ok(d.t.includes('รอตรวจ') && d.t.includes(`${NOT_ADDED_TH} · อาจซ้ำกับ ${by(HELD).name}`) && d.html.includes(`data-id="${HELD}"`), 'the label and the way to the row it is linked to');
   assert.ok(d.t.includes(UNVERIFIED_TH) && d.t.includes('ตำแหน่งตามที่สารบบต้นทางระบุ · ทะเบียนวิจัยยังไม่ได้เลือกหรือตรวจ · ไม่ใช่ทางเข้า'));
-  for (const why of ['อาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน', 'มีในสารบบเท่านั้น ยังไม่มีแหล่งหลักยืนยัน', 'ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป']) assert.ok(d.t.includes(why), `a listing that waits says every reason: ${why}`);
+  for (const why of ['ซ้ำหรืออาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน']) assert.ok(d.t.includes(why), `a listing that waits says every reason: ${why}`);
   assert.ok(d.t.includes('ที่มาของตำแหน่ง: museumthailand.com') && !d.html.includes('streetview') && !d.html.includes('terrain-section'), 'no Street View and no building reading at a position that is not verified');
   assert.ok(d.html.includes(`class="cue-shape category-${by(DUPLICATE).series} is-unverified"`), 'the open cue of the group’s own series');
   // The row it is linked to lists it.
   const h = placeView(HELD);
   assert.ok(h.t.includes('รายการที่ทะเบียนผูกกับรายการนี้ 1 รายการ') && h.html.includes(`data-id="${DUPLICATE}"`));
-  assert.ok(h.t.includes('รอตรวจ') && h.t.includes('อาจซ้ำกับรายการอื่น หรือที่อยู่ขัดกัน') && h.t.includes('ยังไม่มีจุดบนแผนที่') && h.t.includes('ระบุได้แค่จังหวัด'), 'every reason the register gives, and that the row has no point');
+  assert.ok(h.t.includes('ผ่านกติกานับของทะเบียน') && h.t.includes('ยังไม่มีจุดบนแผนที่') && h.t.includes('ระบุได้แค่จังหวัด'), 'the row it stands beside passes the count rule, and has no point');
+  // A pair the register has settled: the same place, which one of the two stands for.
+  const same = placeView(SAME), kept = placeView(KEPT);
+  assert.deepEqual([by(SAME).relation, by(SAME).additive, by(SAME).parent.id, by(KEPT).additive], ['same', false, KEPT, true]);
+  assert.ok(same.t.includes(`${NOT_ADDED_TH} · ที่เดียวกับ ${by(KEPT).name}`) && same.html.includes(`data-id="${KEPT}"`));
+  assert.ok(kept.html.includes(`data-id="${SAME}"`));
+  for (const why of ['มีในสารบบเท่านั้น ยังไม่มีแหล่งหลักยืนยัน', 'ยังไม่ชัดว่าเปิดให้เข้าชมทั่วไป']) assert.ok(kept.t.includes(why), `a listing that waits says every reason: ${why}`);
   // Parts under a listing that passes the count rule.
   const rp = placeView(RIPLEY);
-  assert.equal(by(RIPLEY).children.length, 11);
-  assert.ok(rp.t.includes('รายการที่ทะเบียนผูกกับรายการนี้ 11 รายการ') && rp.t.includes('ผ่านกติกานับของทะเบียน'));
+  assert.equal(by(RIPLEY).children.length, 12);
+  assert.ok(rp.t.includes('รายการที่ทะเบียนผูกกับรายการนี้ 12 รายการ') && rp.t.includes('ผ่านกติกานับของทะเบียน'));
   assert.ok(placeView(PART).t.includes(`${NOT_ADDED_TH} · ส่วนหนึ่งของ ${by(RIPLEY).name}`));
   // A network's entry is the row left out; its site passes the count rule, is added and points back to the entry.
   const n = placeView(NETWORK);
@@ -173,7 +181,7 @@ test('one record: its status, category and district, the nearest stations, its s
   assert.ok(html.includes('href="https://www.bacc.or.th/about"') && w.includes('bacc.or.th แหล่งหลักของรายการ'), 'the source link of the record, by its host');
   assert.ok(w.includes('จุดอ้างอิงที่ทะเบียนวิจัยเลือกแล้ว จาก OpenStreetMap · ไม่ใช่ทางเข้า') && html.includes('href="https://www.openstreetmap.org/way/48966995"'), 'a point says what it is');
   assert.ok(w.includes('เขต/อำเภอที่จุดของรายการตกอยู่ · ทะเบียนวิจัยยังไม่ได้ตรวจเขต/อำเภอ'), 'the district is this build’s, and says so');
-  assert.ok(w.includes(`รอบ ๆ ${meters(NEARBY_RADIUS_M)}`) && w.includes('รายการอื่น 10 รายการ'));
+  assert.ok(w.includes(`รอบ ๆ ${meters(NEARBY_RADIUS_M)}`) && w.includes('รายการอื่น 9 รายการ'));
   assert.ok(html.includes('streetview') && html.includes('terrain-section'), 'Street View and the terrain at a reference point the register selected');
   // A venue reference point: the venue is named and linked by id; never Street View, never the building camera's subject.
   const sea = placeView(SEALIFE);
@@ -186,7 +194,7 @@ test('one record: its status, category and district, the nearest stations, its s
   const bacc = data.rows.find(r => r.id === BACC);
   const nb = nearbyOf(bacc, data.rows);
   assert.equal(nb.radius, 1000);
-  assert.deepEqual(nb.kinds.map(k => [k.kind, k.count]), [['all', 10]]);
+  assert.deepEqual(nb.kinds.map(k => [k.kind, k.count]), [['all', 9]]);
   for (const kind of nb.kinds) {
     assert.ok(kind.rows.every(x => x.row.id !== bacc.id && x.m <= 1000 && x.row.additive));
     for (let i = 1; i < kind.rows.length; i++) assert.ok(kind.rows[i - 1].m <= kind.rows[i].m);
@@ -210,8 +218,8 @@ test('a source or a position whose link is withheld is named by its site, with t
     assert.equal(r.pointRef, '');
     assert.ok(t.includes(`ที่มาของตำแหน่ง: ${r.pointSite} ${why}`), t.slice(0, 900));
   }
-  // The one listing whose only source link is not https still says so.
-  assert.ok(placeView('ART-POS-af07f70c0d67').t.includes('ไม่มีลิงก์แหล่งแบบ https'));
+  // Every listing carries a source link now, or the name of its site.
+  assert.ok(data.rows.every(r => r.source || r.sourceSite));
 });
 
 test('on the map an unchecked position is the open variant of its group’s cue: the same shape and series, no other colour', () => {
@@ -233,12 +241,12 @@ test('missing stays missing: a district without a listing says “ยังไ�
   const {data, index} = load();
   const ctx = {meta: data.meta, unit: unitWords('listed'), index};
   const listed = filterRows(data.rows, {kind: 'listed'});
-  assert.deepEqual(unplacedOf(listed), {noArea: 34, noProvince: 0, total: 34});
-  assert.deepEqual(unplacedOf(additiveRows(data.rows)), {noArea: 353, noProvince: 2, total: 355});
-  const empty = buildAreaProfile(listed, '1002', index, data.groups, {metric: 'listed', listRows: listed});
+  assert.deepEqual(unplacedOf(listed), {noArea: 77, noProvince: 0, total: 77});
+  assert.deepEqual(unplacedOf(additiveRows(data.rows)), {noArea: 210, noProvince: 2, total: 212});
+  const empty = buildAreaProfile(listed, '1038', index, data.groups, {metric: 'listed', listRows: listed});
   assert.equal(empty.coverageState, 'no_data');
   const html = renderArea(empty, () => '#000', ctx), t = text(html);
-  assert.ok(t.includes('ยังไม่มีรายการที่ผ่านกติกานับที่มีจุดในเขตดุสิต') && t.includes('กรุงเทพมหานคร มีอีก 2 รายการที่ระบุได้แค่จังหวัด'), t.slice(0, 400));
+  assert.ok(t.includes('ยังไม่มีรายการที่ผ่านกติกานับที่มีจุดในเขตลาดพร้าว') && t.includes('กรุงเทพมหานคร มีอีก 11 รายการที่ระบุได้แค่จังหวัด'), t.slice(0, 400));
   assert.ok(html.includes('<strong class="data-number">—</strong><span>รายการ</span>'), 'the tile shows a dash, not 0');
   assert.doesNotMatch(t, /(^| )0 รายการ/);
   const none = data.rows.find(r => !r.province);
@@ -252,25 +260,25 @@ test('charts: provinces for the country, a province’s districts inside it, are
   const all = scope('all').rows;
   const m = buildChartModel(all, index, data.groups, {metric: 'all', level: 'province'});
   assert.equal(m.areas.length, 20);
-  assert.deepEqual([m.totalAreas, m.unplacedValue, m.placedRows], [76, 2, 1206], 'every listing a total adds, by the province its source names');
+  assert.deepEqual([m.totalAreas, m.unplacedValue, m.placedRows], [76, 2, 1154], 'every listing a total adds, by the province its source names');
   for (let i = 1; i < m.areas.length; i++) assert.ok(m.areas[i - 1].value >= m.areas[i].value);
-  assert.deepEqual(m.areas.slice(0, 3).map(a => [a.id, a.name, a.value, a.level]), [['BKK', 'กรุงเทพมหานคร', 255, 'province'], ['CMI', 'เชียงใหม่', 81, 'province'], ['CBI', 'ชลบุรี', 41, 'province']]);
-  assert.equal(rankProvinces(all).reduce((s, p) => s + p.value, 0), 1206);
+  assert.deepEqual(m.areas.slice(0, 3).map(a => [a.id, a.name, a.value, a.level]), [['BKK', 'กรุงเทพมหานคร', 241, 'province'], ['CMI', 'เชียงใหม่', 71, 'province'], ['NMA', 'นครราชสีมา', 40, 'province']]);
+  assert.equal(rankProvinces(all).reduce((s, p) => s + p.value, 0), 1154);
   const mx = areaMatrix(m);
   assert.equal(mx.cells.length, 12 * 6, 'six groups');
   for (const a of mx.areas) assert.equal(mx.cells.filter(c => c.areaId === a.id).reduce((s, c) => s + c.value, 0), a.value, 'cells add up to the area');
   const listed = scope('listed').rows;
   const lm = buildChartModel(listed, index, data.groups, {metric: 'listed', level: 'province'});
-  assert.deepEqual([lm.totalAreas, lm.unplacedValue, lm.placedRows, lm.areas[0].id, lm.areas[0].value], [31, 0, 100, 'BKK', 24], 'one filter away: the register’s own count');
+  assert.deepEqual([lm.totalAreas, lm.unplacedValue, lm.placedRows, lm.areas[0].id, lm.areas[0].value], [70, 0, 506, 'BKK', 131], 'one filter away: the register’s own count');
   const bkk = buildChartModel(scope('listed', {province: 'BKK'}).rows, index, data.groups, {metric: 'listed', level: 'district'});
-  assert.deepEqual([bkk.totalAreas, bkk.unplacedValue, bkk.areas[0].name, bkk.areas[0].value], [12, 2, 'ปทุมวัน', 7], 'inside a province: its districts, and the listings placed by province only are said');
+  assert.deepEqual([bkk.totalAreas, bkk.unplacedValue, bkk.areas[0].name, bkk.areas[0].value], [39, 11, 'ปทุมวัน', 20], 'inside a province: its districts, and the listings placed by province only are said');
   const types = detailRanking(listed, {metric: 'listed'});
   assert.equal(types.kind, 'type');
-  assert.equal(types.total, 12, 'twelve of the fifteen categories hold a listing that passes the count rule');
-  assert.deepEqual([types.items[0].th, types.items[0].count], ['สวนสัตว์ สัตว์ป่า ช้าง', 21]);
-  assert.deepEqual(detailRanking(all, {metric: 'all'}).items.slice(0, 2).map(t => [t.id, t.count]), [['history_culture_community', 711], ['art_gallery', 98]]);
+  assert.equal(types.total, 14, 'twelve of the fifteen categories hold a listing that passes the count rule');
+  assert.deepEqual([types.items[0].th, types.items[0].count], ['ประวัติศาสตร์ วัฒนธรรม ชุมชน', 259]);
+  assert.deepEqual(detailRanking(all, {metric: 'all'}).items.slice(0, 2).map(t => [t.id, t.count]), [['history_culture_community', 689], ['art_gallery', 91]]);
   const reasons = detailRanking(scope('review').list, {metric: 'review', ctypes: data.ctypes});
-  assert.deepEqual(reasons.items.slice(0, 3).map(t => [t.id, t.count]), [['access', 973], ['directory', 820], ['duplicate', 485]]);
+  assert.deepEqual(reasons.items.slice(0, 3).map(t => [t.id, t.count]), [['directory', 474], ['access', 378], ['duplicate', 180]]);
   assert.deepEqual(Object.keys(DETAIL_VIEW), ['all', 'listed', 'review']);
 });
 

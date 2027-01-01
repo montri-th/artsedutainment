@@ -112,6 +112,7 @@ export const ADMIN_TH = Object.freeze({
 /** What the point of a record is (row.point): never an entrance; `raw` is a position the register has not checked. */
 export const POINT_ROLE_TH = Object.freeze({
   own: 'จุดอ้างอิงที่ทะเบียนวิจัยเลือกแล้ว จาก OpenStreetMap · ไม่ใช่ทางเข้า',
+  cited: 'จุดที่หน่วยงาน เจ้าของสถานที่ หรือสารบบเผยแพร่ · ทะเบียนวิจัยตรวจกับชื่อและบริเวณแล้ว · ไม่ใช่ทางเข้า',
   raw: 'ตำแหน่งตามที่สารบบต้นทางระบุ · ทะเบียนวิจัยยังไม่ได้เลือกหรือตรวจ · ไม่ใช่ทางเข้า',
   venue: 'จุดอ้างอิงของศูนย์การค้าที่รายการระบุว่าตั้งอยู่ · ไม่ใช่ตำแหน่งหรือทางเข้าของรายการ',
 });
@@ -129,11 +130,12 @@ const SOURCE_TH = Object.freeze({
  * area's context series join the source part when the view shows them. The date part says when the register checked its
  * evidence (`checked`: the day of the one listing a view is about; else the days of its rounds) and when it was read.
  */
-export function provenance(ctx = {}, boundary = '', {rail = false, terrain = false, points = false, raw = false, venue = false, checked = ''} = {}) {
+export function provenance(ctx = {}, boundary = '', {rail = false, terrain = false, points = false, cited = false, raw = false, venue = false, checked = ''} = {}) {
   const meta = ctx.meta || {};
   const unit = ctx.unit || METRICS.all;
   const sources = [SOURCE_TH[unit.id] || SOURCE_TH.all,
     points ? `จุดอ้างอิง OpenStreetMap ${thaiDate(meta.point?.readOn || '')}`.trim() : '',
+    cited ? 'จุดที่หน่วยงาน เจ้าของสถานที่ หรือสารบบเผยแพร่' : '',
     raw ? `${UNVERIFIED_TH}: ตามที่สารบบต้นทางระบุ` : '',
     venue ? `ทะเบียนศูนย์การค้า CityMETER ${thaiDate(meta.context?.venues?.asOf || '')}`.trim() : '',
     rail ? `CityMETER Transit ${thaiDate(meta.context?.rail?.asOf || '')}`.trim() : '',
@@ -146,7 +148,7 @@ export function provenance(ctx = {}, boundary = '', {rail = false, terrain = fal
   return `<p class="hint panel-foot provenance"><span class="prov-part" data-prov="dataset">${pic('dataset')}<span class="sr-only">ชุดข้อมูล </span>CityMETER Arts and Edutainment</span> <span class="prov-part" data-prov="source"><span class="sr-only">แหล่ง</span>จาก ${esc(sources.join(' · '))}</span><span class="prov-part" data-prov="date">${pic('date')}<span class="sr-only">วันที่ </span>${esc(date)}</span><span class="prov-part" data-prov="boundary">${pic('area')}<span class="sr-only">ขอบเขต </span>${esc(boundary)}</span><span class="prov-part prov-method"><a href="${METHOD_URL}" target="_blank" rel="noopener">วิธีนับ</a></span></p>`;
 }
 /** Which point sources a set of rows brings to the provenance line. */
-const pointSources = rows => ({points: rows.some(r => r.point === 'own'), raw: rows.some(r => r.point === 'raw'), venue: rows.some(r => r.point === 'venue')});
+const pointSources = rows => ({points: rows.some(r => r.point === 'own'), cited: rows.some(r => r.point === 'cited'), raw: rows.some(r => r.point === 'raw'), venue: rows.some(r => r.point === 'venue')});
 
 /* ---------- shared fragments ---------- */
 
@@ -289,7 +291,7 @@ function kindSwitch(current) {
  */
 function totalsLine(p, unit) {
   if (!p.linked || !p.listings) return '';
-  return `<p class="rank-line totals-line" title="รายการที่ทะเบียนวิจัยระบุว่าอาจซ้ำกับอีกรายการ เป็นส่วนหนึ่งของอีกรายการ หรือเป็นชื่อเครือข่ายที่แต่ละแห่งมีรายการแยก ยังแสดงในรายชื่อพร้อมป้าย แต่ไม่บวกในยอด">${pic('dataset')}นับในยอดพื้นที่ ${num(p.count)} จาก ${num(p.listings)} ${esc(unit.one)} · ${nw(`${num(p.linked)} ${esc(unit.one)}${esc(NOT_ADDED_TH)}`)}</p>`;
+  return `<p class="rank-line totals-line" title="รายการที่ทะเบียนวิจัยระบุว่าซ้ำหรืออาจซ้ำกับอีกรายการ เป็นส่วนหนึ่งของอีกรายการ หรือเป็นชื่อเครือข่ายที่แต่ละแห่งมีรายการแยก ยังแสดงในรายชื่อพร้อมป้าย แต่ไม่บวกในยอด">${pic('dataset')}นับในยอดพื้นที่ ${num(p.count)} จาก ${num(p.listings)} ${esc(unit.one)} · ${nw(`${num(p.linked)} ${esc(unit.one)}${esc(NOT_ADDED_TH)}`)}</p>`;
 }
 
 /**
@@ -300,7 +302,8 @@ function totalsLine(p, unit) {
 function placementLine(p, unit) {
   if (!p.count) return '';
   const without = p.count - p.points;
-  const kinds = [p.own ? `ทะเบียนเลือกแล้ว ${num(p.own)}` : '', p.venue ? `จุดอ้างอิงศูนย์การค้า ${num(p.venue)}` : '', p.raw ? `${UNVERIFIED_TH} ${num(p.raw)}` : ''].filter(Boolean).join(' · ');
+  const chosen = p.own + (p.cited || 0);
+  const kinds = [chosen ? `ทะเบียนเลือกแล้ว ${num(chosen)}` : '', p.venue ? `จุดอ้างอิงศูนย์การค้า ${num(p.venue)}` : '', p.raw ? `${UNVERIFIED_TH} ${num(p.raw)}` : ''].filter(Boolean).join(' · ');
   return `<p class="rank-line placement-line">${pic('maps')}มีจุดบนแผนที่ ${num(p.points)} จาก ${num(p.count)} ${esc(unit.one)}${kinds ? ` · ${esc(kinds)}` : ''}${without ? ` · อีก ${num(without)} ${esc(unit.one)}ระบุได้แค่จังหวัด` : ''}</p>`;
 }
 
@@ -614,8 +617,9 @@ export function renderPlace(d, ctx = {}) {
   const pointChip = r.point === 'raw'
     ? `<span class="fact-chip is-unverified" title="${esc(POINT_ROLE_TH.raw)}">${cueMarkup(r.series, {className: 'is-unverified'})}${esc(UNVERIFIED_TH)}</span>`
     : coords ? '' : '<span class="fact-chip is-quiet" title="ทะเบียนวิจัยยังไม่มีจุดของรายการนี้ จึงอยู่ในจังหวัดเท่านั้น">ยังไม่มีจุดบนแผนที่</span>';
-  const refLabel = r.point === 'raw' ? `ที่มาของตำแหน่ง: ${hostOf(r.pointRef) || 'สารบบต้นทาง'}` : 'ดูจุดนี้ใน OpenStreetMap';
-  const refNote = r.point === 'own' ? ' <span class="hint">© OpenStreetMap contributors (ODbL)</span>' : '';
+  const onOSM = /^https:\/\/www\.openstreetmap\.org\//.test(r.pointRef || '');
+  const refLabel = r.point === 'cited' && onOSM ? 'ดูบริเวณที่จุดนี้ตั้งอยู่ใน OpenStreetMap' : r.point === 'own' ? 'ดูจุดนี้ใน OpenStreetMap' : `ที่มาของตำแหน่ง: ${hostOf(r.pointRef) || 'สารบบต้นทาง'}`;
+  const refNote = onOSM && r.point !== 'raw' ? ' <span class="hint">© OpenStreetMap contributors (ODbL)</span>' : '';
   const point = coords
     ? `<span class="data-number">${esc(coords)}</span><br><span class="hint">${esc(POINT_ROLE_TH[r.point] || '')}</span>${r.pointRef ? `<br>${link(r.pointRef, refLabel)}${refNote}`
       : r.pointSite ? `<br><span>ที่มาของตำแหน่ง:</span> ${siteName(r.pointSite)}<br><span class="hint">${esc(LINK_WITHHELD_TH)}</span>` : ''}`
@@ -651,7 +655,7 @@ export function renderPlace(d, ctx = {}) {
     ${nearbySection(d.nearby)}
     ${terrain ? `<section class="panel-section terrain-section"><div class="section-heading">${heading('elevation', 'ภูมิประเทศ')}</div>
       <div class="fact-chips terrain-chips" data-terrain-for="${esc(r.id)}"><span class="hint">กำลังอ่านภูมิประเทศ</span></div></section>` : ''}
-    ${provenance({...ctx, unit, trendSource: ''}, d.area ? `${w.area}${d.area.name} ${prov}` : prov || 'ยังไม่ระบุจังหวัด', {rail: Boolean(r.rail || r.railNext), terrain, points: r.point === 'own', raw: r.point === 'raw', venue: r.point === 'venue', checked: r.checkedOn})}`;
+    ${provenance({...ctx, unit, trendSource: ''}, d.area ? `${w.area}${d.area.name} ${prov}` : prov || 'ยังไม่ระบุจังหวัด', {rail: Boolean(r.rail || r.railNext), terrain, points: r.point === 'own', cited: r.point === 'cited', raw: r.point === 'raw', venue: r.point === 'venue', checked: r.checkedOn})}`;
 }
 
 /** Terrain chips (js/shell/terrain.js#terrainChips) as fact chips; '' when nothing is known. */

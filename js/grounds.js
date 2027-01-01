@@ -2,7 +2,8 @@
  * Arts and Edutainment · the grounds of a place: the outline OpenStreetMap maps under the listing's name (or another spelling of it).
  *
  *   data/grounds.json   {schema, licence, osmDataDate, rows: [[key, OpenStreetMap element, square metres, MultiPolygon rings
- *                       in lon/lat, metres from the listing's point to the outline (0: the point stands in it)], …]}. Read
+ *                       in lon/lat, metres from the listing's point to the outline (0: the point stands in it), the day of the
+ *                       OpenStreetMap data when it is not the file's], …]}. Read
  *                       once, when a listing that has an outline is opened (OUTLINED names them), never at start.
  *
  * An opened listing with an outline is its whole site: a line round a quiet ground, both in foundation tones (never a data
@@ -28,7 +29,7 @@ const SOURCE = 'site-grounds';
 const NOTHING = Object.freeze({type: 'FeatureCollection', features: []});
 
 /** The listings that have an outline: the keys of data/grounds.json (tests/grounds.test.js compares the two), known at start so that the file is asked for only when one of them is opened. */
-export const OUTLINED = Object.freeze('0245f6c1ea73 02932fdee117 03cdda286851 052518b3eec2 0582e3bfa2d2 089527e7556d 09022d4906c9 091078fd7586 0bd5db52e0d1 1440378d50f5 145bd799d240 14abcec07c46 186c62bcac69 1a63331d3c6f 1cbd60399106 1d7593b18add 1e0cd5f769db 20bc5ef389cf 217ae30f725a 218d7451cccc 2301eb68ff38 275547987d35 29fb0cb72f6d 2abc46824269 2ccd8542b6fa 2d9ca5a0dade 2eb15890ef96 3307e7b9e5ec 33ff3d1c279f 36c0268bfe3d 3790512a76bf 39201ff65482 3ac9bcb9524c 3b4ad98a71cb 3b4e265cf01d 3d9e8b756c25 42b9762c8a66 42ea8c169fb7 43c73b53f435 43f4b6809c3f 46430a55bfbb 4a75896657a7 4a7a7a5b9164 4bb5b7dfc716 4c5f665a4988 5089097147f2 5105fb28581f 51e93a94e2d3 664f707e0e8c 6813c8f1624c 6f6a6b2bbfb7 708a519712b7 719220787691 72c948e11b2a 7784489b35be 7a158970e03c 7a193b1d7ab3 7f30ba9fdb9a 853d7761d6d4 85c3e60d9b8f 8abe25a5354a 8f525682b1a4 90f62179d8a0 91c1f250937f 92a15c76a136 948b1dc5e711 9530f1759ddb 9554c79369f1 96369105cab8 96f8f97c50fb 979cc3e224ff 9b1f6ee8a1ef 9ea8b29bdbd2 9f3aefc5d3cb a119f25d1f98 a2bcb6e7e17a a2ccaa755c78 a3328b08e7ef a352cba54a27 a379c95cb1fa a3bd432eba91 a41b62bd477e a6027db52cfb a7d5867e518b a8405ec02697 aa49719cdf4e ad5fca18b245 af0cd6ff2d94 b42dbebee35e b4b6f873d1cd b5d479bf00d3 b7c8c943bfc0 bbd0f284befd bd97448794fa bdf963b97414 bf83e19b9a92 c03fca43d367 c088a8bb6850 c0a74007114e c39d866fb7af c3a1005e47f2 c60f948970d6 cb1c53adc94c cd8ca633510c cdb39349c58a d4b48137d590 dac5fac4d649 dc207f71ab6c dd61ecaf0eb2 e01dda191f8d e16107479a6e e7b5f1596db4 ec2c1315846a f067b5681dac f4503df9a98d f485c65309f3 f4910b475a53 f6508963eaa4 fa0e96b3dfb4 fada530a65c1 fc3749ab5435 fd49a4dd5b8b'.split(' ').map(id => `ART-POS-${id}`));
+export const OUTLINED = Object.freeze('0245f6c1ea73 02932fdee117 03cdda286851 042b2ba9a0cc 052518b3eec2 0582e3bfa2d2 085c3e31a9f6 089527e7556d 09022d4906c9 091078fd7586 0ae8bc0b5086 0bd5db52e0d1 0dd4479f957b 1440378d50f5 145bd799d240 14abcec07c46 14fc8947c7bd 186c62bcac69 1a63331d3c6f 1b8e098898ce 1cbd60399106 1d7593b18add 1e0cd5f769db 20bc5ef389cf 217ae30f725a 218d7451cccc 2301eb68ff38 275547987d35 29fb0cb72f6d 2abc46824269 2ccd8542b6fa 2d9ca5a0dade 2e13e5ede2b2 2eb15890ef96 32248d4213cc 3307e7b9e5ec 3397d1dc895f 33ff3d1c279f 36c0268bfe3d 3790512a76bf 39201ff65482 3ac9bcb9524c 3b4ad98a71cb 3b4e265cf01d 3d9e8b756c25 42b9762c8a66 42ea8c169fb7 43c73b53f435 43f4b6809c3f 46430a55bfbb 4a75896657a7 4a7a7a5b9164 4bb5b7dfc716 4c5f665a4988 5089097147f2 5105fb28581f 51e93a94e2d3 5968ba77a9bc 664f707e0e8c 6813c8f1624c 6f6a6b2bbfb7 708a519712b7 719220787691 71f9fbe2f08e 72c948e11b2a 7784489b35be 7a158970e03c 7a193b1d7ab3 7f30ba9fdb9a 81fe92fd52be 853d7761d6d4 85c3e60d9b8f 88c5cb8326c9 8abe25a5354a 8de65fdd1cea 8f525682b1a4 90f62179d8a0 91c1f250937f 92a15c76a136 948b1dc5e711 9530f1759ddb 9554c79369f1 96369105cab8 96f8f97c50fb 979cc3e224ff 9a1d23bfe517 9b1f6ee8a1ef 9d6ca207569e 9ea8b29bdbd2 9f3aefc5d3cb a119f25d1f98 a2bcb6e7e17a a2ccaa755c78 a3328b08e7ef a352cba54a27 a379c95cb1fa a3bd432eba91 a41b62bd477e a6027db52cfb a7d5867e518b a8405ec02697 aa49719cdf4e ad5fca18b245 aee063b7bf7e af0cd6ff2d94 af6943d3df1d b3903d823c7b b42dbebee35e b4b6f873d1cd b5d479bf00d3 b7c8c943bfc0 bbd0f284befd bd97448794fa bdf963b97414 be249752fbb4 bf83e19b9a92 c03fca43d367 c088a8bb6850 c0a74007114e c39d866fb7af c3a1005e47f2 c60f948970d6 c708a87f69b2 cb1c53adc94c cd8ca633510c cdb39349c58a d4b48137d590 d6e1ed1ffb53 d730f25d1aec dac5fac4d649 dc207f71ab6c dd61ecaf0eb2 e01dda191f8d e16107479a6e e1c74b42dcb6 e64021c99bfc e7b5f1596db4 ec2c1315846a ee5b4050b563 f04036822db5 f067b5681dac f4503df9a98d f485c65309f3 f4910b475a53 f6508963eaa4 f6a2a45cde14 fa0e96b3dfb4 fada530a65c1 fc3749ab5435 fc7d0ee8dea8 fd49a4dd5b8b fe7efd4a8d36'.split(' ').map(id => `ART-POS-${id}`));
 
 const boxOf = points => points.reduce(([w, s, e, n], [x, y]) => [Math.min(w, x), Math.min(s, y), Math.max(e, x), Math.max(n, y)], [Infinity, Infinity, -Infinity, -Infinity]);
 /** The larger side of what these points cover, in metres. */
@@ -38,13 +39,13 @@ export function widthM(points) {
   return Math.max((e - w) * 111320 * Math.cos((((s + n) / 2) * Math.PI) / 180), (n - s) * 110574);
 }
 
-/** The file as Map(key → {key, osm, sqm, rings, pinM, outer: the vertices of its outer rings, box}). Throws for another shape of file or one without its licence line. Pure. */
+/** The file as Map(key → {key, osm, sqm, rings, pinM, day, outer: the vertices of its outer rings, box}). Throws for another shape of file or one without its licence line. Pure. */
 export function readGrounds(json) {
   if (json?.schema !== GROUNDS_SCHEMA || json.licence !== GROUNDS_LICENCE || !Array.isArray(json.rows)) throw new Error('Invalid grounds file');
   const out = new Map();
-  for (const [key, osm, sqm, rings, pinM] of json.rows) {
+  for (const [key, osm, sqm, rings, pinM, day] of json.rows) {
     const outer = (rings || []).flatMap(polygon => polygon[0]);
-    if (typeof key === 'string' && sqm > 0 && outer.length) out.set(key, {key, osm, sqm, rings, pinM: pinM > 0 ? pinM : 0, outer, box: boxOf(outer)});
+    if (typeof key === 'string' && sqm > 0 && outer.length) out.set(key, {key, osm, sqm, rings, pinM: pinM > 0 ? pinM : 0, day: day || json.osmDataDate || '', outer, box: boxOf(outer)});
   }
   return out;
 }

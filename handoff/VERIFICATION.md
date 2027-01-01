@@ -1,5 +1,7 @@
 # CityMETER Arts and Edutainment — verification
 
+**Release 0.1.14 (2027-01-01, cache tag `20270101-r4`):** The round of January checks the register against its own rule (a page or a map entry that names the place and its point): 100 → 506 of 1,307 records count, 801 still wait. citymeter-shell 0.15.0. A map that cannot start says why in plain words, a part of the page whose files a site does not hold leaves itself out, the market section says where a register does not reach, and a new block in it lists what opens, grows or closes near the place, each row with its year and the page it was read from. This demo's own tests pass.
+
 **Release 0.1.13 (2027-01-01, cache tag `20270101-r1`):** citymeter-shell 0.14.0. Where the page is published its register arrives in parts: the whole country at once, with every point to about a kilometre, and the exact point and the sources of a place when a reader looks at its province. A place opens on its exact point as before, and every count, name and link is the same. The line under the answer that says use is counted also names the page of terms of use of the data. This demo's own tests pass.
 
 **Release 0.1.12 (2026-12-31, cache tag `20261231-r7`):** citymeter-shell 0.13.0. The page shows the 6 neighbourhoods where 26 of its places gather. This demo's own tests pass.

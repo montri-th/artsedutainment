@@ -46,7 +46,7 @@ test('the file holds outlines and nothing else of OpenStreetMap, each of one pub
   assert.equal(new Set(doc.rows.map(r => r[1])).size, doc.rows.length, 'an outline belongs to one listing');
   for (const row of doc.rows) {
     const [key, osm, sqm, rings] = row;
-    assert.equal(row.length, 5, key);
+    assert.ok(row.length === 5 || (row.length === 6 && /^\d{4}-\d{2}-\d{2}$/.test(row[5]) && row[5] !== doc.osmDataDate), `${key}: its own day only when it is not the file’s`);
     assert.ok(rowOf.has(key), `${key} is a published listing`);
     assert.match(osm, /^(way|relation)\/\d+$/, key);
     for (const ring of rings.flat()) {

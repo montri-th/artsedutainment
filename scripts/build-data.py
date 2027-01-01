@@ -101,7 +101,7 @@ PERSON = re.compile(r'^\s*(?:นาย|นางสาว|นาง|น\.ส\.|�
                     r'|^\s*(?:Mr|Mrs|Ms|Miss)\.?\s+[A-Z][a-z]+\s+[A-Z][a-z]+\s*$')
 PLACE_MAX = 120
 ADMIN = ['point', 'near', 'province']
-POINT = ['', 'own', 'venue', 'raw']
+POINT = ['', 'own', 'venue', 'raw', 'cited']
 
 
 def sha256_file(path):
@@ -483,12 +483,34 @@ def main():
     pub = set(published)
 
     # ---- rows the master links to another row by id (config `relations`): visible under that label, out of area totals --
-    REL = ['', 'duplicate', 'part', 'network']
+    REL = ['', 'duplicate', 'part', 'network', 'same']
     # rel: what a row is to another row (such a row is not added) · parent_of: the row a possible duplicate or a part
     # is listed under · site_of_network: a site that passes the count rule → the entry of its network (listed under it,
     # and added itself)
     rel, parent_of, children, site_of_network = {}, {}, defaultdict(list), {}
     D = C['relations']['duplicate']
+    pairs = {'held': [], 'same': []}
+    for m in merge_tab:
+        status = text(m.get(D['column']))
+        if status not in D['status'] + D['same'] + D['apart']:
+            sys.exit(f'{tabs["merge"]}: a pair in a state the config does not name: {status!r}')
+        left, right = text(m.get(D['left'])), text(m.get(D['right']))
+        if left not in by_id or right not in by_id or left == right:
+            sys.exit(f'{tabs["merge"]}: a pair names a row the master does not hold: {left} · {right}')
+        if status in D['same']:
+            pairs['same'].append((left, right))
+        elif status in D['status']:
+            pairs['held'].append((left, right))
+    dup_report = Counter()
+    # a pair the master has settled: the left row is the same place as the right one, which stands for it
+    for left, right in pairs['same']:
+        if left in counted:
+            sys.exit(f'{tabs["merge"]}: a countable row is settled as another row: {left}')
+        if left in pub and right in pub:
+            rel[left], parent_of[left] = 'same', right
+        dup_report[f'settled: {(left in pub) + (right in pub)} published'] += 1
+    # the pairs that are still held: the rows are grouped by id; a row that passes the count rule stands for the place,
+    # else the row the pairs are matched against
     link_up = {}
     def find(x):
         link_up.setdefault(x, x)
@@ -496,35 +518,33 @@ def main():
             link_up[x] = link_up[link_up[x]]
             x = link_up[x]
         return x
-    rights_of = defaultdict(set)
-    for m in merge_tab:
-        if text(m.get(D['column'])) not in D['status']:
-            sys.exit(f'{tabs["merge"]}: a pair in a state the config does not name: {text(m.get(D["column"]))!r}')
-        left, right = text(m.get(D['left'])), text(m.get(D['right']))
-        if left not in by_id or right not in by_id or left == right:
-            sys.exit(f'{tabs["merge"]}: a pair names a row the master does not hold: {left} · {right}')
+    rights_of, beside = defaultdict(set), defaultdict(list)
+    for left, right in pairs['held']:
         a_, b_ = find(left), find(right)
         if a_ != b_:
             link_up[a_] = b_
-    for m in merge_tab:
-        rights_of[find(text(m.get(D['right'])))].add(text(m.get(D['right'])))
+        beside[left].append(right)
+        beside[right].append(left)
+    for _, right in pairs['held']:
+        rights_of[find(right)].add(right)
     groups_of = defaultdict(list)
     for oid in link_up:
         groups_of[find(oid)].append(oid)
-    dup_report = Counter()
     for root, members in groups_of.items():
-        if set(members) & set(counted):
-            sys.exit(f'{tabs["merge"]}: a countable row is in a pair: {sorted(set(members) & set(counted))[:3]}')
-        shown = sorted((m for m in members if m in pub), key=order.get)
-        dup_report[f'{len(shown)} published · {len(members) - len(shown)} withheld'] += 1
+        shown = sorted((m for m in members if m in pub and m not in rel), key=order.get)
+        dup_report[f'{sum(1 for m in members if m in pub)} published · {sum(1 for m in members if m not in pub)} withheld'] += 1
         if len(shown) < 2:
             continue
-        anchors = sorted((m for m in rights_of[root] if m in pub), key=order.get)
-        anchor = anchors[0] if anchors else shown[0]
+        standing = [m for m in shown if m in counted]
+        anchors = sorted((m for m in rights_of[root] if m in shown), key=order.get)
+        anchor = (standing or anchors or shown)[0]
         for m in shown:
-            if m != anchor:
-                rel[m], parent_of[m] = 'duplicate', anchor
-                children[anchor].append(m)
+            if m == anchor or m in counted:
+                continue
+            under = next((x for x in sorted(beside[m], key=order.get) if x in counted), anchor)
+            rel[m], parent_of[m] = 'duplicate', under
+    for m, under in parent_of.items():
+        children[under].append(m)
     Pn = C['relations']['parent']
     site_row = {text(r.get(Pn['site'])): oid for oid, r in by_id.items() if text(r.get(Pn['site']))}
     part_report = Counter()
@@ -548,7 +568,8 @@ def main():
             # The part passes the count rule and its parent does not: the parent is the entry of a network whose sites
             # are listed themselves, and it is the parent that is left out of the totals.
             if rel.get(target) not in (None, 'network'):
-                sys.exit(f'{target}: a network entry that is also a {rel[target]}')
+                part_report[f'parent is itself a {rel[target]}'] += 1
+                continue
             rel[target] = 'network'
             children[target].append(oid)
             site_of_network[oid] = target
@@ -710,11 +731,11 @@ def main():
         lat = lon = None
         placed, venue_id, ref, ref_site, ref_why = '', '', '', '', ''
         gs, role = text(r.get('geometry_status')), text(r.get('geometry_role'))
-        if any(holds(r, rule) for rule in P['own']):
+        if any(holds(r, rule) for rule in P['own'] + P['cited']['rules']):
             lat, lon = num(r.get('latitude')), num(r.get('longitude'))
             if not in_box(lat, lon):
                 sys.exit(f'{oid}: a selected point without usable coordinates')
-            placed, (ref, ref_site, ref_why) = 'own', shown_link(r.get('point_source_ref'))
+            placed, (ref, ref_site, ref_why) = 'own' if any(holds(r, rule) for rule in P['own']) else 'cited', shown_link(r.get('point_source_ref'))
         elif any(holds(r, rule) for rule in P['raw']['rules']):
             lat, lon = num(r.get(P['raw']['lat'])), num(r.get(P['raw']['lon']))
             if not in_box(lat, lon):
@@ -905,9 +926,10 @@ def main():
                    'groups': dict(report['group:listed']), 'reviewGroups': dict(report['group:review']), 'reasons': dict(report['reasons']), 'mainReason': dict(main_reason),
                    'reviewProvinces': len(report['province:review']), 'reviewWithoutProvince': sum(1 for k, p in zip(cols['kind'], cols['province']) if k == 1 and p < 0)},
         'point': {'own': 'the reference point of the OpenStreetMap element the research master matched to the listing (a point inside its outline, or its node): selected by the master, not an entrance',
+                  'cited': 'a point the responsible agency or the place itself publishes, or the source directory’s point where it stands inside the grounds OpenStreetMap maps for the host the listing is named after: checked by the master, not an entrance',
                   'raw': 'a position the source directory publishes for the listing; the master keeps it as evidence and has not selected or checked it: position not verified',
                   'venue': 'the reference point of the CityMETER retail venue the listing stands in, when the master confirmed the link by id (demo family rule of 2026-11-29): not the listing’s own position or entrance',
-                  'statuses': P['own'], 'rawStatuses': P['raw']['rules'], 'rejectedStatuses': P['rejected']['rules'], 'venueLinkStatuses': P['venue']['ok'],
+                  'statuses': P['own'], 'citedStatuses': P['cited']['rules'], 'rawStatuses': P['raw']['rules'], 'rejectedStatuses': P['rejected']['rules'], 'venueLinkStatuses': P['venue']['ok'],
                   'rawSources': dict(raw_hosts), 'readOn': point_read[-1] if point_read else '',
                   'license': point_license[0] if len(point_license) == 1 else '© OpenStreetMap contributors, ODbL 1.0',
                   'borderToleranceM': tolerance, 'notInProvince': point_out, 'notUsed': point_dropped, 'rejected': point_rejected},
